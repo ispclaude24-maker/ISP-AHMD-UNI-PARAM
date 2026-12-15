@@ -29,6 +29,12 @@ GST and ledger data also matter to the people who lend to MSMEs. When a borrower
 
 It is the first working part of LedgerLens: see [src/agent/detective/README.md](src/agent/detective/README.md) to run it.
 
+It is built: see [src/agent/reconcile/](src/agent/reconcile/) and try the sample month in the Streamlit page. Matching, classification and claim/defer are fixed rules; Claude only explains, ranks and drafts the supplier emails, and nothing is sent until a person approves it ([ADR 0002](docs/adr/0002-deterministic-matching-claude-drafts.md)).
+
+```powershell
+.venv\Scripts\reconcile data\sample\itc\march_2026\purchase_register.csv data\sample\itc\march_2026\gstr2b.json --company "Your Company"
+```
+
 ## Why agentic
 
 A fixed script can match rows. The agent adds the judgment around it: choosing which matching rule to try when the obvious one fails, explaining why it flagged an invoice, deciding who to chase and in what tone, and remembering which suppliers are repeat offenders from month to month.
@@ -55,11 +61,13 @@ GSTR-2B JSON ──────┘                 │                  │
 ```
 ISP-AHMD-UNI-PARAM/
 ├── data/sample/            # Synthetic purchase registers and GSTR-2B files
+│   ├── itc/                # Synthetic purchase register + GSTR-2B per month
 │   └── detective/          # Synthetic borrower cases for the Borrower Detective
 ├── src/
 │   ├── parsers/            # Readers for Excel, Tally exports and 2B JSON
 │   ├── matching/           # Invoice matching and classification
 │   ├── agent/              # Agent prompts, tools and workflow
+│   │   ├── reconcile/      # Supplier drafts, claim/defer summary, CLI
 │   │   └── detective/      # Borrower Detective
 │   └── app.py              # Streamlit front end
 ├── tests/
@@ -88,11 +96,12 @@ ant auth login                # or set ANTHROPIC_API_KEY
 
 ## Roadmap
 
-- [ ] Finalise scope and sample data format
-- [ ] Build parsers for purchase register and GSTR-2B
-- [ ] Rule-based matching engine
-- [ ] Agent layer for classification, explanations and supplier emails
-- [ ] Streamlit dashboard and ITC summary report
+- [x] Finalise scope and sample data format (CSV/Excel register, GSTR-2B b2b JSON)
+- [x] Build parsers for purchase register and GSTR-2B (Tally export still to do)
+- [x] Rule-based matching engine
+- [x] Agent layer for explanations, priorities and supplier emails
+- [x] Streamlit dashboard and ITC summary report
+- [ ] ITC reconciliation: first live run against the Claude API (`RECONCILE_LIVE=1`)
 - [ ] Testing on synthetic data, final report and demo
 - [x] Borrower Detective v1: red flags, explanation testing, rule-based risk rating, Streamlit page
 - [ ] Borrower Detective: first live run against the Claude API on the three sample cases
