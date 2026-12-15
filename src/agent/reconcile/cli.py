@@ -45,6 +45,9 @@ def main(argv: list[str] | None = None) -> int:
     except (DraftError, ValueError, FileNotFoundError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
+    except Exception as e:  # missing credentials, network errors
+        print(f"error: could not reach Claude: {e}. Run `ant auth login` or set ANTHROPIC_API_KEY.", file=sys.stderr)
+        return 1
 
     s = result.summary
     print(f"Claim Rs {s.itc_claimable:,.2f}; defer Rs {s.itc_deferred:,.2f}; at risk Rs {s.itc_at_risk:,.2f}.")
