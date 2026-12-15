@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "borrower-detective"
+version = "0.1.0"
+description = "Tests competing explanations for a borrower's odd numbers and rates the risk."
+requires-python = ">=3.10"
+dependencies = ["anthropic"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+detective = "detective.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
