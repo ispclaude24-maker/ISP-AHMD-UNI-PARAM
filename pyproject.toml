@@ -7,13 +7,14 @@ name = "ledgerlens"
 version = "0.1.0"
 description = "LedgerLens: GST ITC reconciliation and the Borrower Detective."
 requires-python = ">=3.10"
-dependencies = ["anthropic", "langgraph", "streamlit"]
+dependencies = ["anthropic", "langgraph", "streamlit", "rapidfuzz", "pandas", "openpyxl"]
 
 [project.optional-dependencies]
 dev = ["pytest"]
 
 [project.scripts]
 detective = "agent.detective.cli:main"
+reconcile = "agent.reconcile.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

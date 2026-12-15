@@ -1,0 +1,23 @@
+{
+  "data": {
+    "gstin": "24ZZZPZ9999Z1Z1",
+    "rtnprd": "032026",
+    "docdata": {
+      "b2b": [
+        {"ctin": "24AAAPA1111A1Z5", "trdnm": "Alpha Packaging", "inv": [
+          {"inum": "INV-001", "dt": "02-03-2026", "val": 118000, "txval": 100000, "igst": 0, "cgst": 9000, "sgst": 9000, "itcavl": "Y"},
+          {"inum": "INV-002", "dt": "09-03-2026", "val": 59000, "txval": 50000, "igst": 0, "cgst": 4500, "sgst": 4500, "itcavl": "Y"}]},
+        {"ctin": "24BBBPB2222B1Z6", "trdnm": "Bharat Steel", "inv": [
+          {"inum": "45/26", "dt": "05-03-2026", "val": 236000, "txval": 200000, "igst": 0, "cgst": 18000, "sgst": 18000, "itcavl": "Y"},
+          {"inum": "BS-118", "dt": "12-03-2026", "val": 75520, "txval": 64000, "igst": 0, "cgst": 5760, "sgst": 5760, "itcavl": "Y"}]},
+        {"ctin": "27CCCPC3333C1Z7", "trdnm": "Chandra Textiles", "inv": [
+          {"inum": "TX/2203", "dt": "15-03-2026", "val": 141600, "txval": 120000, "igst": 21600, "cgst": 0, "sgst": 0, "itcavl": "Y"},
+          {"inum": "CT/2025/0317", "dt": "22-03-2026", "val": 70800, "txval": 60000, "igst": 10800, "cgst": 0, "sgst": 0, "itcavl": "Y"}]},
+        {"ctin": "24EEEPE5555E1Z9", "trdnm": "Eastern Logistics", "inv": [
+          {"inum": "LG-3301", "dt": "20-03-2026", "val": 47200, "txval": 40000, "igst": 0, "cgst": 3600, "sgst": 3600, "itcavl": "Y"}]},
+        {"ctin": "24FFFPF6666F1Z2", "trdnm": "Fortune Traders", "inv": [
+          {"inum": "FT-902", "dt": "27-03-2026", "val": 35400, "txval": 30000, "igst": 0, "cgst": 2700, "sgst": 2700, "itcavl": "Y"}]}
+      ]
+    }
+  }
+}

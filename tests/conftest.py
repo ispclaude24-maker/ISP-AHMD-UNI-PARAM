@@ -5,6 +5,7 @@ from types import SimpleNamespace
 import pytest
 
 CASES = Path(__file__).resolve().parent.parent / "data" / "sample" / "detective"
+ITC_CASES = Path(__file__).resolve().parent.parent / "data" / "sample" / "itc"
 
 
 class FakeClient:
