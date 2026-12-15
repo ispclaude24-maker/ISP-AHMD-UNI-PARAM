@@ -7,7 +7,7 @@ import os
 
 import pytest
 
-from detective.cli import investigate
+from agent.detective.cli import investigate
 
 pytestmark = pytest.mark.skipif(os.environ.get("DETECTIVE_LIVE") != "1",
                                 reason="set DETECTIVE_LIVE=1 to call the real API")

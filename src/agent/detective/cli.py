@@ -5,12 +5,9 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from . import figures
-from .analysis import DEFAULT_MODEL, Analysis, AnalysisError, build_user_message, \
-    call_claude, check_and_enforce
-from .data import load_case
-from .rating import NO_RED_FLAGS, Rating, rate
-from .report import render
+from .analysis import DEFAULT_MODEL, Analysis, AnalysisError
+from .graph import build_graph
+from .rating import Rating
 
 
 @dataclass
@@ -21,21 +18,8 @@ class Result:
 
 
 def investigate(folder: Path, client=None, model: str = DEFAULT_MODEL) -> Result:
-    (earlier, later), evidence = load_case(folder)
-    m = figures.compute(earlier, later)
-    flags = figures.red_flags(m)
-
-    analysis = None
-    rating = NO_RED_FLAGS
-    if flags:
-        if client is None:
-            import anthropic
-            client = anthropic.Anthropic()
-        raw = call_claude(client, build_user_message(m, flags, evidence), model)
-        analysis = check_and_enforce(raw, evidence)
-        rating = rate(analysis.hypotheses)
-
-    return Result(rating, analysis, render(folder.name, m, flags, evidence, rating, analysis))
+    state = build_graph(client, model).invoke({"folder": Path(folder)})
+    return Result(state["rating"], state.get("analysis"), state["report"])
 
 
 def main(argv: list[str] | None = None) -> int:

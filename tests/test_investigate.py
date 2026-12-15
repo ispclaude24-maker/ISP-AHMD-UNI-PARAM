@@ -1,8 +1,8 @@
 import pytest
 
 from conftest import FakeClient, hyp, quarter_end_answer
-from detective.analysis import AnalysisError
-from detective.cli import investigate
+from agent.detective.analysis import AnalysisError
+from agent.detective.cli import investigate
 
 
 def test_quarter_end_case_gives_agreed_result(cases):

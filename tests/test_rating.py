@@ -1,4 +1,4 @@
-from detective.rating import Hypothesis, rate
+from agent.detective.rating import Hypothesis, rate
 
 
 def h(severity, verdict, name="x"):

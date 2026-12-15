@@ -1,6 +1,6 @@
 # Borrower Detective
 
-A lender-side assistant that helps a credit analyst find out why a borrower's numbers look odd, before the analyst hears the owner's explanation and moves on.
+LedgerLens's lender-side module: it helps a credit analyst find out why a borrower's numbers look odd, before the analyst hears the owner's explanation and moves on.
 
 ## People and businesses
 

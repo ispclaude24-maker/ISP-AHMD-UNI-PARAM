@@ -1,7 +1,7 @@
 import pytest
 
-from detective import figures
-from detective.data import load_case
+from agent.detective import figures
+from agent.detective.data import load_case
 
 
 def metrics(folder):
@@ -27,7 +27,7 @@ def test_industry_shift_raises_red_flags(cases):
 
 
 def test_limits_are_inclusive():
-    from detective.data import Year
+    from agent.detective.data import Year
     # owed growth 20%, sales growth 10% -> gap exactly 10 points
     m = figures.compute(Year("a", 100, 10), Year("b", 110, 12))
     assert any("gap of 10 points" in f for f in figures.red_flags(m))
