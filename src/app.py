@@ -19,8 +19,8 @@ st.sidebar.title("LedgerLens")
 page = st.sidebar.radio("Module", ["Borrower Detective", "ITC Reconciliation"])
 
 if page == "ITC Reconciliation":
-    st.header("ITC Reconciliation")
-    st.info("Not built yet. See the roadmap in the README.")
+    import reconcile_page
+    reconcile_page.show()
     st.stop()
 
 st.header("Borrower Detective")
