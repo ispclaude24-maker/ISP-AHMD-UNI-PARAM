@@ -18,6 +18,8 @@ LedgerLens reads a borrower's GST figures and the evidence the analyst has colle
 4. **Rates:** gives a Low / Watch / High risk rating by fixed rules, so the same evidence always gives the same rating.
 5. **Advises:** lists the next checks and the questions to ask, split between the borrower and named suppliers.
 
+**Free by default.** LedgerLens prepares the question for Claude; the analyst pastes it into [claude.ai](https://claude.ai) (the free plan works) and pastes the reply back. The code then checks the reply and applies the rating rules exactly as in automatic mode. With a paid Claude API key, automatic mode skips the copy-paste.
+
 See [GLOSSARY.md](GLOSSARY.md) for the terms and [docs/adr/](docs/adr/) for why LedgerLens works this way.
 
 ## Why agentic
@@ -35,7 +37,7 @@ GSTR-2B JSON ──────┴─► Matching engine┘          (statements
 
 - **Language:** Python
 - **Workflow:** LangGraph (load, measure, match, analyse, rate, report)
-- **Model:** Claude Sonnet 5.5 by default, Opus 5.5 for hard cases, through the official Anthropic SDK
+- **Model:** Claude, free through claude.ai (paste mode, the default), or automatically through the official Anthropic SDK with a paid key (Sonnet 5.5 by default, Opus 5.5 for hard cases)
 - **Data handling:** pandas, rapidfuzz for fuzzy invoice matching
 - **Interface:** Streamlit page and a `ledgerlens` command
 - **Data:** synthetic sample data only, no real taxpayer information
@@ -81,17 +83,20 @@ On Windows:
 ```powershell
 py -m venv .venv
 .venv\Scripts\python -m pip install -e ".[dev]"
-ant auth login                # or set ANTHROPIC_API_KEY
 .venv\Scripts\streamlit run src\app.py
 ```
 
-Or from the terminal, writing the report to `reports\<case>.md`:
+In the page, pick a case, click **Investigate**, copy the question into claude.ai, paste Claude's reply back and click **Finish report**. No API key is needed.
+
+From the terminal, in two steps:
 
 ```powershell
 .venv\Scripts\ledgerlens data\sample\borrowers\fake_invoices
+# paste reports\fake_invoices.prompt.txt into claude.ai, save the reply as reply.txt, then:
+.venv\Scripts\ledgerlens data\sample\borrowers\fake_invoices --answer reply.txt
 ```
 
-A borrower with no red flags is rated Low without calling Claude. Tests use a fake Claude client and cost nothing (`.venv\Scripts\python -m pytest -q`); set `LEDGERLENS_LIVE=1` to also check the three sample cases against the real API, which costs money.
+The report is written to `reports\<case>.md`. With a paid Claude API key (`ANTHROPIC_API_KEY`), add `--api` to skip the copy-paste. A borrower with no red flags is rated Low without asking Claude. Tests use a fake Claude client and cost nothing (`.venv\Scripts\python -m pytest -q`); set `LEDGERLENS_LIVE=1` to also check the three sample cases against the real API, which costs money.
 
 ## Roadmap
 
@@ -99,7 +104,8 @@ A borrower with no red flags is rated Low without calling Claude. Tests use a fa
 - [x] Rule-based matching engine
 - [x] Red flag limits, match evidence, explanation testing and rule-based risk rating
 - [x] Streamlit page and `ledgerlens` command
-- [ ] First live run against the Claude API on the three sample cases (`LEDGERLENS_LIVE=1`)
+- [x] Free paste mode through claude.ai
+- [ ] First real Claude answers on the three sample cases
 - [ ] Testing on more synthetic cases, final report and demo
 
 ## Team

@@ -130,6 +130,56 @@ def call_claude(client, user_message: str, model: str = DEFAULT_MODEL) -> dict:
         raise AnalysisError(f"Claude's answer was not valid JSON: {e}") from e
 
 
+PASTE_INSTRUCTIONS = """\
+Reply with one JSON object and nothing else: no explanation before or after it, and no artifact. \
+It must follow this JSON schema exactly:
+
+{schema}"""
+
+
+def build_paste_prompt(user_message: str) -> str:
+    """The whole question as one block of text, for pasting into claude.ai (free)."""
+    schema = json.dumps(OUTPUT_SCHEMA, indent=1)
+    return f"{SYSTEM_PROMPT}\n\n{user_message}\n\n{PASTE_INSTRUCTIONS.format(schema=schema)}\n"
+
+
+def parse_answer_text(text: str) -> dict:
+    """Reads the JSON object out of a pasted answer, ignoring code fences or stray text around it."""
+    start, end = text.find("{"), text.rfind("}")
+    if start == -1 or end < start:
+        raise AnalysisError("The pasted answer has no JSON object in it. Paste Claude's whole reply.")
+    try:
+        raw = json.loads(text[start:end + 1])
+    except json.JSONDecodeError as e:
+        raise AnalysisError(f"The pasted answer is not valid JSON ({e.msg} at line {e.lineno}). "
+                            "Paste Claude's whole reply, or ask it to reply with JSON only.") from e
+    _check_shape(raw, OUTPUT_SCHEMA, "answer")
+    return raw
+
+
+def _check_shape(value, schema: dict, where: str) -> None:
+    """A small validator for the parts of JSON schema that OUTPUT_SCHEMA uses."""
+    kind = schema["type"]
+    if kind == "object":
+        if not isinstance(value, dict):
+            raise AnalysisError(f"The pasted answer is malformed: {where} should be an object.")
+        for key in schema["required"]:
+            if key not in value:
+                raise AnalysisError(f"The pasted answer is malformed: {where} is missing '{key}'.")
+            _check_shape(value[key], schema["properties"][key], f"{where}.{key}")
+    elif kind == "array":
+        if not isinstance(value, list):
+            raise AnalysisError(f"The pasted answer is malformed: {where} should be a list.")
+        for i, item in enumerate(value):
+            _check_shape(item, schema["items"], f"{where}[{i}]")
+    elif kind == "string":
+        if not isinstance(value, str):
+            raise AnalysisError(f"The pasted answer is malformed: {where} should be text.")
+        if "enum" in schema and value not in schema["enum"]:
+            raise AnalysisError(f"The pasted answer is malformed: {where} is {value!r}, "
+                                f"expected one of {', '.join(schema['enum'])}.")
+
+
 def check_and_enforce(raw: dict, evidence: list[EvidenceItem]) -> Analysis:
     """Rejects answers that cite unknown evidence or skip a known pattern, and enforces the rule
     that statements never support or contradict a hypothesis (docs/adr/0004)."""
