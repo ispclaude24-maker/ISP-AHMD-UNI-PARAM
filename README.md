@@ -18,17 +18,6 @@ LedgerLens is an AI agent that runs the monthly reconciliation end to end, with 
 4. **Act:** drafts follow-up emails to the suppliers behind each mismatch and decides which credit can safely be claimed this month and which should be deferred.
 5. **Report:** produces a one-page ITC summary for the accountant or owner to review and approve.
 
-## Borrower Detective (lender-side module)
-
-GST and ledger data also matter to the people who lend to MSMEs. When a borrower's numbers look odd, a credit analyst often phones the owner, hears a good story and moves on; the truth surfaces when the loan goes bad. The Borrower Detective reads a borrower's two-year figures and a list of evidence, then:
-
-1. **Measures:** works out sales growth, growth in money owed by buyers, and days to collect, and raises red flags when they diverge.
-2. **Tests explanations:** has Claude test six known patterns (buyer distress, sales booked early, fake sales, industry-wide change, easier payment terms, weak collection) plus any it adds, each against what it would predict. The owner's own claims never count as evidence.
-3. **Rates:** gives a Low / Watch / High risk rating by fixed rules, so the same evidence always gives the same rating.
-4. **Advises:** lists the next checks and the questions to ask the owner, in a report read before the call.
-
-It is the first working part of LedgerLens: see [src/agent/detective/README.md](src/agent/detective/README.md) to run it.
-
 It is built: see [src/agent/reconcile/](src/agent/reconcile/) and try the sample month in the Streamlit page. Matching, classification and claim/defer are fixed rules; Claude only explains, ranks and drafts the supplier emails, and nothing is sent until a person approves it ([ADR 0002](docs/adr/0002-deterministic-matching-claude-drafts.md)).
 
 ```powershell
@@ -61,14 +50,12 @@ GSTR-2B JSON ──────┘                 │                  │
 ```
 ISP-AHMD-UNI-PARAM/
 ├── data/sample/            # Synthetic purchase registers and GSTR-2B files
-│   ├── itc/                # Synthetic purchase register + GSTR-2B per month
-│   └── detective/          # Synthetic borrower cases for the Borrower Detective
+│   └── itc/                # Synthetic purchase register + GSTR-2B per month
 ├── src/
 │   ├── parsers/            # Readers for Excel, Tally exports and 2B JSON
 │   ├── matching/           # Invoice matching and classification
 │   ├── agent/              # Agent prompts, tools and workflow
-│   │   ├── reconcile/      # Supplier drafts, claim/defer summary, CLI
-│   │   └── detective/      # Borrower Detective
+│   │   └── reconcile/      # Supplier drafts, claim/defer summary, CLI
 │   └── app.py              # Streamlit front end
 ├── tests/
 ├── docs/                   # Proposal, reports, presentation and decision records (adr/)
@@ -103,8 +90,6 @@ ant auth login                # or set ANTHROPIC_API_KEY
 - [x] Streamlit dashboard and ITC summary report
 - [ ] ITC reconciliation: first live run against the Claude API (`RECONCILE_LIVE=1`)
 - [ ] Testing on synthetic data, final report and demo
-- [x] Borrower Detective v1: red flags, explanation testing, rule-based risk rating, Streamlit page
-- [ ] Borrower Detective: first live run against the Claude API on the three sample cases
 
 ## Team
 
