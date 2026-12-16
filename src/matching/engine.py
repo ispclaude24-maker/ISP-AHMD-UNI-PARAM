@@ -1,7 +1,7 @@
 """Deterministic matching of the purchase register against GSTR-2B.
 
-Same inputs always give the same findings. Claude never decides a classification or an amount
-(see docs/adr/0002). Three passes, each over what the previous passes left unmatched:
+Same inputs always give the same match results, so they can serve as independent evidence
+about a borrower (see docs/adr/0003). Three passes, each over what the previous passes left unmatched:
 
 1. same supplier GSTIN and same normalised invoice number;
 2. same GSTIN and a similar invoice number (typos, year slips);
@@ -30,26 +30,18 @@ GSTIN_SIMILARITY = 80
 
 
 @dataclass(frozen=True)
-class Finding:
+class MatchResult:
     classification: str
     book: Invoice | None
     portal: Invoice | None      # the GSTR-2B side
-    itc_claimable: Decimal      # credit safe to claim this month
-    itc_at_risk: Decimal        # credit claimed (or about to be) that 2B does not support
+    itc_at_risk: Decimal        # credit in the books that GSTR-2B does not back
     reason: str
-
-    @property
-    def itc_deferred(self) -> Decimal:
-        """Credit on the books that should wait until the difference is resolved."""
-        return self.book.tax - self.itc_claimable if self.book else Decimal(0)
 
 
 @dataclass(frozen=True)
 class Summary:
     counts: dict[str, int]
     itc_in_books: Decimal
-    itc_claimable: Decimal
-    itc_deferred: Decimal
     itc_at_risk: Decimal
 
 
@@ -63,17 +55,16 @@ def _rs(x: Decimal) -> str:
     return f"Rs {x:,.2f}"
 
 
-def _pair(book: Invoice, portal: Invoice, note: str = "") -> Finding:
+def _pair(book: Invoice, portal: Invoice, note: str = "") -> MatchResult:
     diff = book.tax - portal.tax
-    claimable = min(book.tax, portal.tax)
     if abs(diff) <= TOLERANCE:
-        return Finding(MATCHED, book, portal, claimable, Decimal(0), note or "Books and GSTR-2B agree.")
+        return MatchResult(MATCHED, book, portal, Decimal(0), note or "Books and GSTR-2B agree.")
     reason = f"Books show {_rs(book.tax)} tax, GSTR-2B shows {_rs(portal.tax)}."
-    return Finding(AMOUNT_MISMATCH, book, portal, claimable, max(Decimal(0), diff), (note + " " + reason).strip())
+    return MatchResult(AMOUNT_MISMATCH, book, portal, max(Decimal(0), diff), (note + " " + reason).strip())
 
 
-def reconcile(books: list[Invoice], portal: list[Invoice]) -> list[Finding]:
-    findings: list[Finding] = []
+def reconcile(books: list[Invoice], portal: list[Invoice]) -> list[MatchResult]:
+    results: list[MatchResult] = []
     open_books = list(books)
     open_portal = list(portal)
 
@@ -84,7 +75,7 @@ def reconcile(books: list[Invoice], portal: list[Invoice]) -> list[Finding]:
         hit = next((p for p in open_portal if (p.gstin, normalize_number(p.number)) == key), None)
         if hit:
             open_portal.remove(hit)
-            findings.append(_pair(b, hit))
+            results.append(_pair(b, hit))
         else:
             still_open.append(b)
     open_books = still_open
@@ -101,7 +92,7 @@ def reconcile(books: list[Invoice], portal: list[Invoice]) -> list[Finding]:
                 best, best_score = p, score
         if best and best_score >= NUMBER_SIMILARITY:
             open_portal.remove(best)
-            findings.append(_pair(b, best, f"Invoice number differs: books {b.number!r}, GSTR-2B {best.number!r}."))
+            results.append(_pair(b, best, f"Invoice number differs: books {b.number!r}, GSTR-2B {best.number!r}."))
         else:
             still_open.append(b)
     open_books = still_open
@@ -116,28 +107,26 @@ def reconcile(books: list[Invoice], portal: list[Invoice]) -> list[Finding]:
                     and abs(p.tax - b.tax) <= TOLERANCE), None)
         if hit:
             open_portal.remove(hit)
-            findings.append(Finding(
-                WRONG_GSTIN, b, hit, Decimal(0), b.tax,
+            results.append(MatchResult(
+                WRONG_GSTIN, b, hit, b.tax,
                 f"Books record GSTIN {b.gstin}, but GSTR-2B has this invoice under {hit.gstin}."))
         else:
             still_open.append(b)
 
     for b in still_open:
-        findings.append(Finding(MISSING_IN_2B, b, None, Decimal(0), b.tax,
+        results.append(MatchResult(MISSING_IN_2B, b, None, b.tax,
                                 "The supplier has not reported this invoice in GSTR-2B."))
     for p in open_portal:
-        findings.append(Finding(MISSING_IN_BOOKS, None, p, Decimal(0), Decimal(0),
+        results.append(MatchResult(MISSING_IN_BOOKS, None, p, Decimal(0),
                                 f"GSTR-2B shows {_rs(p.tax)} credit for an invoice not in the books."))
-    return findings
+    return results
 
 
-def summarize(findings: list[Finding]) -> Summary:
+def summarize(results: list[MatchResult]) -> Summary:
     counts = {c: 0 for c in (MATCHED, AMOUNT_MISMATCH, MISSING_IN_2B, MISSING_IN_BOOKS, WRONG_GSTIN)}
-    for f in findings:
+    for f in results:
         counts[f.classification] += 1
     return Summary(
         counts=counts,
-        itc_in_books=sum((f.book.tax for f in findings if f.book), Decimal(0)),
-        itc_claimable=sum((f.itc_claimable for f in findings), Decimal(0)),
-        itc_deferred=sum((f.itc_deferred for f in findings), Decimal(0)),
-        itc_at_risk=sum((f.itc_at_risk for f in findings), Decimal(0)))
+        itc_in_books=sum((f.book.tax for f in results if f.book), Decimal(0)),
+        itc_at_risk=sum((f.itc_at_risk for f in results), Decimal(0)))

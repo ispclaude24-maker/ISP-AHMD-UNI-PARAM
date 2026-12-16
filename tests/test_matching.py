@@ -27,11 +27,10 @@ def test_march_2026_covers_all_five_classes():
     assert "differs" in f["CT/2026/0317"].reason
     assert f["BS-118"].classification == AMOUNT_MISMATCH
     assert f["BS-118"].itc_at_risk == Decimal("2880")
-    assert f["BS-118"].itc_claimable == Decimal("11520")
     assert f["CHM-77"].classification == MISSING_IN_2B
     assert f["CHM-77"].itc_at_risk == Decimal("13500")
     assert f["LG-3301"].classification == WRONG_GSTIN
-    assert f["LG-3301"].itc_claimable == 0
+    assert f["LG-3301"].itc_at_risk == Decimal("7200")
     assert f["FT-902"].classification == MISSING_IN_BOOKS
     assert f["FT-902"].itc_at_risk == 0
 
@@ -41,7 +40,6 @@ def test_summary_totals_march_2026():
                          load_gstr2b(ITC_CASES / "march_2026" / "gstr2b.json"))
     s = summarize(findings)
     assert s.itc_in_books == Decimal("130500")
-    assert s.itc_claimable + s.itc_deferred == s.itc_in_books
     assert s.itc_at_risk == Decimal("2880") + Decimal("13500") + Decimal("7200")
     assert sum(s.counts.values()) == len(findings)
 

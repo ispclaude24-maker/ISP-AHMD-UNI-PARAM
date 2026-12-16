@@ -1,69 +1,73 @@
 # ISP-AHMD-UNI-PARAM
 
-**LedgerLens: an agentic AI assistant for GST input tax credit (ITC) reconciliation in Indian MSMEs**
+**LedgerLens: an agentic AI detective for lenders checking an Indian MSME borrower's GST input tax credit (ITC)**
 
 ISP 2026 group project, Ahmedabad University.
 
 ## The problem
 
-Every month, small and mid-sized businesses in India have to match their purchase records against GSTR-2B (the auto-drafted ITC statement on the GST portal). Mismatches are common: a supplier files late, enters the wrong GSTIN, or reports a different invoice amount. Most MSMEs do this matching by hand in Excel, so they either lose input tax credit they were owed or claim credit they will later have to reverse with interest.
+When an MSME borrower's GST input tax credit looks odd, a bank's credit analyst often phones the borrower or a supplier, hears a reassuring story ("the supplier just filed late"), and moves on. The real problem, such as credit taken on fake invoices or from shell suppliers, only surfaces when the loan turns stressed or goes bad.
 
 ## What LedgerLens does
 
-LedgerLens is an AI agent that runs the monthly reconciliation end to end, with a human approving anything that leaves the system.
+LedgerLens reads a borrower's GST figures and the evidence the analyst has collected, and writes a report to read **before** the call:
 
-1. **Ingest:** reads the company's purchase register (Excel/CSV or Tally export) and the GSTR-2B JSON downloaded from the GST portal.
-2. **Match:** pairs invoices across the two sources using GSTIN, invoice number, date and amount, with fuzzy matching for typos and formatting differences.
-3. **Classify:** sorts every invoice into *matched*, *amount mismatch*, *missing in 2B*, *missing in books*, or *wrong GSTIN*, and estimates the ITC at risk for each.
-4. **Act:** drafts follow-up emails to the suppliers behind each mismatch and decides which credit can safely be claimed this month and which should be deferred.
-5. **Report:** produces a one-page ITC summary for the accountant or owner to review and approve.
+1. **Measures:** compares, month by month, the credit claimed in GSTR-3B with the credit GSTR-2B backs, and with the tax the borrower owes. It raises red flags when the gap passes 10% in a month or 5% over the period, when credit covers more than 90% of output tax for three months running, or when credit jumps 50% without matching purchases.
+2. **Matches (optional):** when the analyst also has the borrower's purchase register and GSTR-2B file, a deterministic matching engine pairs the invoices and turns the result into evidence, including which suppliers are behind the unbacked credit.
+3. **Tests explanations:** Claude tests six known patterns (timing gap, clerical error, supplier not filing, blocked or ineligible credit, fake invoices, circular trading) and any it adds, each against what it would predict. Anything the borrower or a supplier says is a *statement* and never counts as evidence.
+4. **Rates:** gives a Low / Watch / High risk rating by fixed rules, so the same evidence always gives the same rating.
+5. **Advises:** lists the next checks and the questions to ask, split between the borrower and named suppliers.
 
-It is built: see [src/agent/reconcile/](src/agent/reconcile/) and try the sample month in the Streamlit page. Matching, classification and claim/defer are fixed rules; Claude only explains, ranks and drafts the supplier emails, and nothing is sent until a person approves it ([ADR 0002](docs/adr/0002-deterministic-matching-claude-drafts.md)).
-
-```powershell
-.venv\Scripts\reconcile data\sample\itc\march_2026\purchase_register.csv data\sample\itc\march_2026\gstr2b.json --company "Your Company"
-```
+See [GLOSSARY.md](GLOSSARY.md) for the terms and [docs/adr/](docs/adr/) for why LedgerLens works this way.
 
 ## Why agentic
 
-A fixed script can match rows. The agent adds the judgment around it: choosing which matching rule to try when the obvious one fails, explaining why it flagged an invoice, deciding who to chase and in what tone, and remembering which suppliers are repeat offenders from month to month.
+The arithmetic and the matching are fixed rules. The agent adds the judgment a hurried analyst skips: thinking of every explanation that fits the numbers, working out what each one would leave behind in GST, bank and e-way bill records, and checking the evidence against all of them before believing any.
 
-## Planned architecture
+## Architecture
 
 ```
-Purchase register ─┐
-                   ├─► Parser ─► Matching engine ─► LLM agent ─► Supplier emails (drafts)
-GSTR-2B JSON ──────┘                 │                  │
-                                     └──► Rules & tools ┴─► ITC summary report
-                                                              │
-                                                     Human approval
+figures.csv ──────► Red flag limits ──┐
+evidence.csv ─────────────────────────┤
+Purchase register ─┐                  ├─► Claude: test explanations ─► Fixed rating rules ─► Report
+GSTR-2B JSON ──────┴─► Matching engine┘          (statements carry no weight)
 ```
 
 - **Language:** Python
-- **Agent framework:** LangChain / LangGraph (tool-calling agent)
-- **Data handling:** pandas, rapidfuzz for fuzzy matching
-- **Interface:** Streamlit dashboard
+- **Workflow:** LangGraph (load, measure, match, analyse, rate, report)
+- **Model:** Claude Sonnet 5.5 by default, Opus 5.5 for hard cases, through the official Anthropic SDK
+- **Data handling:** pandas, rapidfuzz for fuzzy invoice matching
+- **Interface:** Streamlit page and a `ledgerlens` command
 - **Data:** synthetic sample data only, no real taxpayer information
+
+## Input
+
+One folder per borrower:
+
+| File | Contents |
+|---|---|
+| `figures.csv` | At least 6 months: `month` (YYYY-MM), `itc_claimed_3b`, `itc_available_2b`, `output_tax`, `purchases` |
+| `evidence.csv` | `id`, `source`, `finding`, one row per observation |
+| `purchase_register.csv` / `.xlsx` (optional) | `supplier_name`, `gstin`, `invoice_no`, `invoice_date`, `taxable_value`, `tax_amount` |
+| `gstr2b.json` (optional, with the register) | GSTR-2B JSON downloaded from the GST portal |
 
 ## Repository structure
 
 ```
 ISP-AHMD-UNI-PARAM/
-├── data/sample/            # Synthetic purchase registers and GSTR-2B files
-│   └── itc/                # Synthetic purchase register + GSTR-2B per month
+├── data/sample/
+│   ├── borrowers/          # Synthetic borrower cases: fake_invoices, timing_gap, clean
+│   └── itc/                # A synthetic purchase register + GSTR-2B month
 ├── src/
-│   ├── parsers/            # Readers for Excel, Tally exports and 2B JSON
-│   ├── matching/           # Invoice matching and classification
-│   ├── agent/              # Agent prompts, tools and workflow
-│   │   └── reconcile/      # Supplier drafts, claim/defer summary, CLI
+│   ├── parsers/            # Readers for the purchase register and GSTR-2B JSON
+│   ├── matching/           # Deterministic invoice matching
+│   ├── agent/              # Red flags, match evidence, Claude analysis, rating, report, workflow, CLI
 │   └── app.py              # Streamlit front end
 ├── tests/
-├── docs/                   # Proposal, reports, presentation and decision records (adr/)
+├── docs/adr/               # Decision records
 ├── GLOSSARY.md             # Domain terms
 └── README.md
 ```
-
-Folders are added as the project progresses.
 
 ## Getting started
 
@@ -81,15 +85,22 @@ ant auth login                # or set ANTHROPIC_API_KEY
 .venv\Scripts\streamlit run src\app.py
 ```
 
+Or from the terminal, writing the report to `reports\<case>.md`:
+
+```powershell
+.venv\Scripts\ledgerlens data\sample\borrowers\fake_invoices
+```
+
+A borrower with no red flags is rated Low without calling Claude. Tests use a fake Claude client and cost nothing (`.venv\Scripts\python -m pytest -q`); set `LEDGERLENS_LIVE=1` to also check the three sample cases against the real API, which costs money.
+
 ## Roadmap
 
-- [x] Finalise scope and sample data format (CSV/Excel register, GSTR-2B b2b JSON)
-- [x] Build parsers for purchase register and GSTR-2B (Tally export still to do)
+- [x] Parsers for the purchase register and GSTR-2B (Tally export still to do)
 - [x] Rule-based matching engine
-- [x] Agent layer for explanations, priorities and supplier emails
-- [x] Streamlit dashboard and ITC summary report
-- [ ] ITC reconciliation: first live run against the Claude API (`RECONCILE_LIVE=1`)
-- [ ] Testing on synthetic data, final report and demo
+- [x] Red flag limits, match evidence, explanation testing and rule-based risk rating
+- [x] Streamlit page and `ledgerlens` command
+- [ ] First live run against the Claude API on the three sample cases (`LEDGERLENS_LIVE=1`)
+- [ ] Testing on more synthetic cases, final report and demo
 
 ## Team
 
@@ -102,4 +113,4 @@ ant auth login                # or set ANTHROPIC_API_KEY
 
 ## Disclaimer
 
-LedgerLens is an academic prototype. It is not tax advice and should not be used to file real GST returns.
+LedgerLens is an academic prototype. It is not tax advice or credit advice, and should not be used to file GST returns or to make real lending decisions.
