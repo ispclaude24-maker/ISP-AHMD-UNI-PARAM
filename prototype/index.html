@@ -403,7 +403,7 @@ function renderFlags() {
   $("flagsSub").textContent = `${state.case} · ${label(r.m[0].mo)} – ${label(r.m.at(-1).mo)} · ${r.flags.length} red flag${r.flags.length === 1 ? "" : "s"}`;
   $("kpis").innerHTML = [["Credit claimed (3B)", lakh(r.cl), ""],["Backed by GSTR-2B", lakh(r.av), ""],["ITC gap", lakh(r.cl - r.av), `${r.tot.toFixed(1)}% of backed`],["Red flags", r.flags.length, r.flags.length ? "need explaining" : "none"]]
     .map(([k,v,s],i) => `<div class="kpi ${i===2 && r.tot > 5 ? "em" : ""}"><span>${k}</span><b>${v}</b><span>${s}</span></div>`).join("");
-  $("flagList").innerHTML = r.flags.length ? r.flags.map((f,i) => `<div class="flag"><span class="chip solid" style="flex:none">Flag ${i+1}</span><span>${f}</span></div>`).join("")
+  $("flagList").innerHTML = r.flags.length ? r.flags.map((f,i) => `<div class="flag"><span class="chip solid" style="flex:none;align-self:flex-start">Flag ${i+1}</span><span>${f}</span></div>`).join("")
     : `<div class="empty">No red flags in the GST figures. LedgerLens rates this borrower Low without asking Claude.</div>`;
   const max = Math.max(...r.m.map(x => Math.max(x.cl, x.av)));
   $("bars").innerHTML = r.m.map(x => `<div class="bar"><span>${label(x.mo)}</span><div class="track" role="img" aria-label="${label(x.mo)}: claimed ${rs(x.cl)}, backed ${rs(x.av)}"><i class="c" style="width:${x.cl/max*100}%"></i><i class="a" style="width:${Math.min(x.cl,x.av)/max*100}%"></i></div><span class="num">${x.gp > 0 ? x.gp.toFixed(0) + "%" : "—"}</span></div>`).join("");
@@ -466,7 +466,17 @@ $("dl").addEventListener("click", () => {
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([md], {type:"text/markdown"})); a.download = state.case + ".md"; a.click();
 });
 
-renderCase(); show("case");
+// Direct links: index.html#timing_gap/report opens that case at that screen.
+function openFromHash() {
+  const [c, screen] = location.hash.slice(1).split("/");
+  if (CASES[c]) { state.case = c; $("caseSel").value = c; $("caseName").value = c; }
+  state.reached = "case"; renderCase(); show("case");
+  if (screen === "flags" || screen === "ask" || screen === "report") { renderFlags(); reach("flags"); }
+  if (screen === "ask" && !skipAsk()) { renderAsk(); reach("ask"); }
+  if (screen === "report") { renderReport(); state.reached = "report"; show("report"); }
+}
+window.addEventListener("hashchange", openFromHash);
+openFromHash();
 </script>
 </body>
 </html>
