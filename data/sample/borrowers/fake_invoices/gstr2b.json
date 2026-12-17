@@ -1,0 +1,15 @@
+{
+  "data": {
+    "gstin": "24KKKPK1234K1Z5",
+    "rtnprd": "032026",
+    "docdata": {
+      "b2b": [
+        {"ctin": "24PPPPP1111P1Z1", "trdnm": "Patel Polymers", "inv": [
+          {"inum": "PP-301", "dt": "03-03-2026", "val": 1180000, "txval": 1000000, "igst": 0, "cgst": 90000, "sgst": 90000, "itcavl": "Y"},
+          {"inum": "PP-302", "dt": "17-03-2026", "val": 944000, "txval": 800000, "igst": 0, "cgst": 72000, "sgst": 72000, "itcavl": "Y"}]},
+        {"ctin": "24RRRPR2222R1Z2", "trdnm": "Rajkot Dyes", "inv": [
+          {"inum": "RD-88", "dt": "10-03-2026", "val": 767000, "txval": 650000, "igst": 0, "cgst": 58500, "sgst": 58500, "itcavl": "Y"}]}
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ledgerlens"
+version = "0.1.0"
+description = "LedgerLens: a detective for lenders checking an MSME borrower's GST input tax credit."
+requires-python = ">=3.10"
+dependencies = ["anthropic", "langgraph", "streamlit", "rapidfuzz", "pandas", "openpyxl"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+ledgerlens = "agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

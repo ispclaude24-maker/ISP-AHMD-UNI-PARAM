@@ -1,0 +1,5 @@
+id,source,finding
+E1,note of call with the borrower's accountant,The accountant says two suppliers filed their December returns late.
+E2,GST portal filing history,Krishna Metals and Vasant Alloys filed their December GSTR-1 on 28 January 2026 after the due date. Their December invoices appear in the borrower's January GSTR-2B.
+E3,e-way bill portal,E-way bills exist for every December invoice from Krishna Metals and Vasant Alloys. Vehicle numbers and dates match the invoices.
+E4,bank statements,Payments for the December invoices from both suppliers cleared by RTGS in January 2026.
