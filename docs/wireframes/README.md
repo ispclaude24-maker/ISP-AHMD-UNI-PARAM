@@ -18,6 +18,22 @@ Claude's verdicts on the report screen are hard-coded examples, not a live run.
 ![Ask Claude](3-ask.png)
 ![Report](4-report.png)
 
-## Earlier wireframes
+## Raw wireframes (Figma)
 
-[earlier-business-side.pdf](earlier-business-side.pdf) and the team's Figma file show the earlier business-side design (upload, reconcile, supplier follow-ups, ITC summary). The project has since moved to the lender side, shown above.
+The team's first wireframes, from the Figma file [LedgerLens – Raw wireframes](https://www.figma.com/design/v1NzkUg8fWtg6jKlkunQpM/LedgerLens-%E2%80%93-Raw-wireframes). They show the earlier business-side design, where a business reconciles its own input tax credit. The project has since moved to the lender side, shown above.
+
+| # | Screen | What it covers |
+|---|---|---|
+| 1 | [Upload and ingest](raw/1-upload.png) | Pick the return period, upload the purchase register and GSTR-2B JSON, check the column mapping and matching rules. |
+| 2 | [Reconciliation dashboard](raw/2-dashboard.png) | Credit to claim and credit at risk, with every invoice that needs attention and the agent’s suggested action. |
+| 3 | [Invoice detail and agent reasoning](raw/3-invoice-detail.png) | Books and GSTR-2B side by side, why the agent flagged the invoice, the claim decision and the supplier’s history. |
+| 4 | [Supplier follow-ups](raw/4-supplier-follow-ups.png) | Draft emails sorted by credit at risk; nothing is sent until someone approves it. |
+| 5 | [ITC summary report](raw/5-itc-summary.png) | One-page report of credit claimed and deferred, suppliers to chase and the agent’s notes, approved before export. |
+
+The same five screens are in [earlier-business-side.pdf](earlier-business-side.pdf). The presentation of them, with each presenter’s script in the speaker notes, is [raw-wireframes-presentation.pptx](raw-wireframes-presentation.pptx) ([PDF](raw-wireframes-presentation.pdf)).
+
+![Upload and ingest](raw/1-upload.png)
+![Reconciliation dashboard](raw/2-dashboard.png)
+![Invoice detail and agent reasoning](raw/3-invoice-detail.png)
+![Supplier follow-ups](raw/4-supplier-follow-ups.png)
+![ITC summary report](raw/5-itc-summary.png)
