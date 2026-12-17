@@ -9,7 +9,7 @@ The analyst flow, one screen per step, on the synthetic `fake_invoices` sample c
 | 3 | [Ask Claude](3-ask.png) | Copies the question into claude.ai and pastes the reply back. Skipped in automatic mode, or when there are no red flags. |
 | 4 | [Report](4-report.png) | Reads the Low / Watch / High rating, each **Hypothesis** with its verdict, the next checks and the questions for the borrower and named suppliers. |
 
-To open one screen directly, add the case and step to the prototype's address, for example `prototype/index.html#timing_gap/report`. Steps: `case`, `flags`, `ask`, `report`.
+Try it live at https://ispclaude24-maker.github.io/ISP-AHMD-UNI-PARAM/prototype/. To open one screen directly, add the case and step to the address, for example [https://ispclaude24-maker.github.io/ISP-AHMD-UNI-PARAM/prototype/#timing_gap/report](https://ispclaude24-maker.github.io/ISP-AHMD-UNI-PARAM/prototype/#timing_gap/report). Steps: `case`, `flags`, `ask`, `report`.
 
 Claude's verdicts on the report screen are hard-coded examples, not a live run.
 
