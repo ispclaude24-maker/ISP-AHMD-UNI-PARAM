@@ -232,7 +232,9 @@ ol.q{margin:0;padding-left:20px;font-size:14px;display:flex;flex-direction:colum
       <a class="btn ghost" href="https://claude.ai/new" target="_blank" rel="noopener">Open claude.ai ↗</a>
     </div>
 
-    <section class="card">
+    <div class="empty" id="askSkip" hidden></div>
+
+    <section class="card askStep">
       <p class="lbl"><span class="b">1</span>Three steps</p>
       <ol class="steps">
         <li>Copy the question below.</li>
@@ -241,7 +243,7 @@ ol.q{margin:0;padding-left:20px;font-size:14px;display:flex;flex-direction:colum
       </ol>
     </section>
 
-    <section class="card">
+    <section class="card askStep">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
         <p class="lbl" style="margin:0"><span class="b">2</span>The question</p>
         <button class="btn ghost" id="copyBtn" style="min-height:36px;padding:0 14px;font-size:13px">Copy question</button>
@@ -249,7 +251,7 @@ ol.q{margin:0;padding-left:20px;font-size:14px;display:flex;flex-direction:colum
       <pre id="prompt"></pre>
     </section>
 
-    <section class="card">
+    <section class="card askStep">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
         <p class="lbl" style="margin:0"><span class="b">3</span>Claude's reply</p>
         <button class="btn ghost" id="exampleBtn" style="min-height:36px;padding:0 14px;font-size:13px">Paste example reply</button>
@@ -259,7 +261,7 @@ ol.q{margin:0;padding-left:20px;font-size:14px;display:flex;flex-direction:colum
       <p class="dim" id="checkMsg" style="font-size:13px;margin:10px 0 0"></p>
     </section>
 
-    <div class="row"><button class="btn ghost" data-go="flags">← Back</button><button class="btn primary" id="finish" disabled>Finish report →</button></div>
+    <div class="row"><button class="btn ghost" data-go="flags">← Back</button><button class="btn primary" id="finish">Finish report →</button></div>
   </div>
   <aside>
     <strong>Notes</strong>
@@ -353,7 +355,7 @@ const label = m => new Date(m + "-01").toLocaleString("en-IN", {month:"short", y
 const pct = (p, w) => w === 0 ? (p > 0 ? Infinity : 0) : p / w * 100;
 const $ = id => document.getElementById(id);
 
-const state = {case: "fake_invoices", mode: "free", reached: "case"};
+const state = {case: "fake_invoices", mode: "free"};
 const ORDER = ["case","flags","ask","report"];
 
 function measure(c) {
@@ -372,15 +374,20 @@ function measure(c) {
   return {m, flags, cl, av, tot};
 }
 
-function show(screen) {
-  if (ORDER.indexOf(screen) > ORDER.indexOf(state.reached)) return;
+// Every way to move between screens goes through go(): it renders the screen
+// (and the ones it depends on) for the current case, then shows it.
+function go(screen) {
+  if (!ORDER.includes(screen)) screen = "case";
+  renderCase();
+  if (screen !== "case") renderFlags();
+  if (screen === "ask") renderAsk();
+  if (screen === "report") renderReport();
   ORDER.forEach(s => $(s).hidden = s !== screen);
-  document.querySelectorAll("[data-go]").forEach(b => { if (b.classList.contains("pill")) {
-    b.toggleAttribute("aria-current", b.dataset.go === screen); if (b.dataset.go === screen) b.setAttribute("aria-current","step");
-    b.disabled = ORDER.indexOf(b.dataset.go) > ORDER.indexOf(state.reached) || (b.dataset.go === "ask" && skipAsk()); } });
+  document.querySelectorAll(".pill").forEach(b => b.dataset.go === screen ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"));
+  const h = state.case + "/" + screen;
+  if (location.hash.slice(1) !== h) { try { history.replaceState(null, "", "#" + h); } catch {} }
   window.scrollTo(0, 0);
 }
-function reach(s) { if (ORDER.indexOf(s) > ORDER.indexOf(state.reached)) state.reached = s; show(s); }
 function skipAsk() { return state.mode === "api" || measure(CASES[state.case]).flags.length === 0; }
 function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("on"); setTimeout(() => el.classList.remove("on"), 1800); }
 
@@ -428,7 +435,14 @@ Evidence:
 ${c.evidence.map(([id,s,f]) => `- ${id} (${s}): ${f}`).join("\n")}
 
 Test each known pattern (timing gap, clerical error, supplier not filing, blocked or ineligible credit, fake invoices, circular trading) and any you add. Statements by the borrower or a supplier never count as evidence. Answer in the JSON format below…`;
-  $("reply").value = ""; $("finish").disabled = true; $("checkMsg").textContent = "";
+  $("reply").value = ""; $("checkMsg").textContent = "";
+  const skip = skipAsk();
+  document.querySelectorAll(".askStep").forEach(s => s.hidden = skip);
+  $("askSkip").hidden = !skip;
+  $("askSkip").textContent = state.mode === "api"
+    ? "Automatic mode asks Claude through the API, so there is nothing to copy or paste. Go straight to the report."
+    : "No red flags in the GST figures, so LedgerLens rates this borrower Low without asking Claude.";
+  $("finish").textContent = skip ? "See report →" : "Finish report →";
 }
 
 function renderReport() {
@@ -443,23 +457,26 @@ function renderReport() {
 }
 
 // wiring
-document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => show(b.dataset.go)));
-$("caseSel").addEventListener("change", e => { state.case = e.target.value; $("caseName").value = state.case; state.reached = "case"; renderCase(); show("case"); });
+document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => go(b.dataset.go)));
+$("caseSel").addEventListener("change", e => { state.case = e.target.value; $("caseName").value = state.case; go("case"); });
 document.querySelectorAll("[data-src]").forEach(b => b.addEventListener("click", () => {
   document.querySelectorAll("[data-src]").forEach(x => x.setAttribute("aria-pressed", x === b));
   $("sampleWrap").hidden = b.dataset.src === "upload";
   if (b.dataset.src === "upload") toast("Uploads work in the Streamlit app; this prototype uses the samples.");
 }));
-document.querySelectorAll("input[name=mode]").forEach(r => r.addEventListener("change", () => { state.mode = r.value; $("modelWrap").hidden = r.value !== "api"; state.reached = "case"; show("case"); }));
-$("investigate").addEventListener("click", () => { renderFlags(); reach("flags"); });
-$("toNext").addEventListener("click", () => {
-  if (skipAsk()) { state.reached = "report"; renderReport(); show("report"); }
-  else { renderAsk(); reach("ask"); }
-});
+document.querySelectorAll("input[name=mode]").forEach(r => r.addEventListener("change", () => { state.mode = r.value; $("modelWrap").hidden = r.value !== "api"; }));
+$("investigate").addEventListener("click", () => go("flags"));
+$("toNext").addEventListener("click", () => go(skipAsk() ? "report" : "ask"));
 $("copyBtn").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("prompt").textContent); toast("Question copied"); } catch { toast("Select the text and copy it"); } });
 $("exampleBtn").addEventListener("click", () => { $("reply").value = '{"evidence_origins": {...}, "hypotheses": [...], "next_checks": [...], "questions": [...]}'; $("reply").dispatchEvent(new Event("input")); });
-$("reply").addEventListener("input", () => { const ok = $("reply").value.trim().length > 0; $("finish").disabled = !ok; $("checkMsg").textContent = ok ? "Reply received. The code will check it and apply the rating rules." : ""; });
-$("finish").addEventListener("click", () => { renderReport(); reach("report"); });
+$("reply").addEventListener("input", () => { $("checkMsg").textContent = $("reply").value.trim() ? "Reply received. The code will check it and apply the rating rules." : ""; });
+$("finish").addEventListener("click", () => {
+  if (!skipAsk() && !$("reply").value.trim()) {
+    $("checkMsg").textContent = "Paste Claude's reply first, or click “Paste example reply” to try the demo.";
+    $("reply").focus(); return;
+  }
+  go("report");
+});
 $("dl").addEventListener("click", () => {
   const c = CASES[state.case];
   const md = `# LedgerLens report: ${state.case}\n\n## Risk rating\n\n**${c.level}**: ${c.reason}\n\n## Explanations tested\n\n${c.hyps.map(h => `- ${h[0]} (${h[1]}): ${h[2]}. ${h[4]}`).join("\n") || "None."}\n\n## Next checks\n\n${c.checks.map((x,i) => `${i+1}. ${x}`).join("\n") || "None."}\n`;
@@ -470,10 +487,7 @@ $("dl").addEventListener("click", () => {
 function openFromHash() {
   const [c, screen] = location.hash.slice(1).split("/");
   if (CASES[c]) { state.case = c; $("caseSel").value = c; $("caseName").value = c; }
-  state.reached = "case"; renderCase(); show("case");
-  if (screen === "flags" || screen === "ask" || screen === "report") { renderFlags(); reach("flags"); }
-  if (screen === "ask" && !skipAsk()) { renderAsk(); reach("ask"); }
-  if (screen === "report") { renderReport(); state.reached = "report"; show("report"); }
+  go(screen);
 }
 window.addEventListener("hashchange", openFromHash);
 openFromHash();
