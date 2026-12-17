@@ -88,6 +88,8 @@ py -m venv .venv
 
 In the page, pick a case, click **Investigate**, copy the question into claude.ai, paste Claude's reply back and click **Finish report**. No API key is needed.
 
+To see the screens without installing anything, open [prototype/index.html](prototype/index.html) in a browser. It is a clickable front end of the same flow on the three sample cases; the red flags are computed with the same limits as the code, and Claude's verdicts are illustrative.
+
 From the terminal, in two steps:
 
 ```powershell
