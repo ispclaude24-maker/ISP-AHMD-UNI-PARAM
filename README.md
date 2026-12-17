@@ -90,6 +90,8 @@ In the page, pick a case, click **Investigate**, copy the question into claude.a
 
 To see the screens without installing anything, open the live front end at **https://ispclaude24-maker.github.io/ISP-AHMD-UNI-PARAM/prototype/**, or open [prototype/index.html](prototype/index.html) in a browser. It is a clickable front end of the same flow on the three sample cases; the red flags are computed with the same limits as the code, and Claude's verdicts are illustrative.
 
+The earlier business-side design from the raw wireframes is also clickable: [prototype-business/index.html](prototype-business/index.html), live at **https://ispclaude24-maker.github.io/ISP-AHMD-UNI-PARAM/prototype-business/**. It matches suppliers by GSTIN only; [its README](prototype-business/README.md) lists the edge cases it handles, such as two firms with the same name.
+
 From the terminal, in two steps:
 
 ```powershell

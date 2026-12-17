@@ -30,7 +30,7 @@ The team's first wireframes, from the Figma file [LedgerLens – Raw wireframes]
 | 4 | [Supplier follow-ups](raw/4-supplier-follow-ups.png) | Draft emails sorted by credit at risk; nothing is sent until someone approves it. |
 | 5 | [ITC summary report](raw/5-itc-summary.png) | One-page report of credit claimed and deferred, suppliers to chase and the agent’s notes, approved before export. |
 
-The same five screens are in [earlier-business-side.pdf](earlier-business-side.pdf). The presentation of them, with each presenter’s script in the speaker notes, is [raw-wireframes-presentation.pptx](raw-wireframes-presentation.pptx) ([PDF](raw-wireframes-presentation.pdf)).
+These screens are now a clickable front end: [prototype-business](../../prototype-business/index.html), with captures in [business-frontend/](business-frontend/). The same five screens are in [earlier-business-side.pdf](earlier-business-side.pdf). The presentation of them, with each presenter’s script in the speaker notes, is [raw-wireframes-presentation.pptx](raw-wireframes-presentation.pptx) ([PDF](raw-wireframes-presentation.pdf)).
 
 ![Upload and ingest](raw/1-upload.png)
 ![Reconciliation dashboard](raw/2-dashboard.png)
