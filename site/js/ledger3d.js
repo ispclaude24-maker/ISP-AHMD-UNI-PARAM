@@ -41,7 +41,9 @@ function build(fig) {
   const paper = tokenColor(fig, "--color-paper");
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+  // Orthographic, not perspective: a bar nearer the camera must not look taller than it is.
+  const VIEW = 7.4; // world units visible top to bottom
+  const camera = new THREE.OrthographicCamera(-VIEW / 2, VIEW / 2, VIEW / 2, -VIEW / 2, 0.1, 100);
   camera.position.set(8.5, 6.2, 10.5);
 
   scene.add(new THREE.HemisphereLight(ink, paper, 1.1));
@@ -56,6 +58,20 @@ function build(fig) {
   const H = 4.4, W = 0.72, gapX = 1.45;
   const x0 = -((months.length - 1) * gapX) / 2;
   const columns = [];
+
+  // Heights are value / max * H from a zero base, so a bar twice as tall is twice the rupees.
+  const step = [100000, 200000, 250000, 500000, 1000000, 2000000].find((s) => max / s <= 5) || 5000000;
+  const ticks = [];
+  for (let v = step; v <= max; v += step) {
+    const y = (v / max) * H, xa = x0 - 0.5, xb = -x0 + 0.5, z = -0.75;
+    const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(xa, y, z), new THREE.Vector3(xb, y, z)]);
+    scene.add(new THREE.Line(geo, new THREE.LineBasicMaterial({ color: rule2 })));
+    const el = document.createElement("span");
+    el.className = "tick";
+    el.textContent = "Rs " + (v / 100000).toLocaleString("en-IN") + " L";
+    labels.append(el);
+    ticks.push({ el, p: new THREE.Vector3(xa, y, z) });
+  }
 
   months.forEach((m, i) => {
     const x = x0 + i * gapX;
@@ -117,13 +133,21 @@ function build(fig) {
       c.labelEl.style.left = `${((v.x + 1) / 2) * w}px`;
       c.labelEl.style.top = `${((1 - v.y) / 2) * h + 6}px`;
     });
+    ticks.forEach((t) => {
+      v.copy(t.p).project(camera);
+      // Sit on the line's near end, kept inside the chart.
+      t.el.style.left = `${Math.min(Math.max(((v.x + 1) / 2) * w, 8), w - 60)}px`;
+      t.el.style.top = `${((1 - v.y) / 2) * h}px`;
+    });
   }
 
   let w = 0, h = 0;
   const resize = () => {
     w = stage.clientWidth; h = stage.clientHeight;
     renderer.setSize(w, h, false);
-    camera.aspect = w / h;
+    const a = w / h;
+    camera.left = (-VIEW * a) / 2; camera.right = (VIEW * a) / 2;
+    camera.top = VIEW / 2; camera.bottom = -VIEW / 2;
     camera.updateProjectionMatrix();
   };
   new ResizeObserver(resize).observe(stage);
