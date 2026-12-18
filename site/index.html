@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LedgerLens: an AI agent that checks GST credit</title>
+<meta name="description" content="LedgerLens helps bank credit analysts spot fake GST input tax credit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=Geist:wght@400;500&amp;family=Geist+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js');</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="js/auth.js"></script>
+<script type="module" src="js/ledger3d.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="banner"><div class="container">
+  <span>ISP expo 2026, team <span class="fill">team name</span>, booth <span class="fill">booth number</span></span>
+  <span>Devanshu Dadia, Dhwanan Rathod, Raghav Agarawal, Param Patel</span>
+</div></div>
+<header class="bar"><div class="container">
+  <a class="wordmark" href="index.html">ledgerlens</a>
+  <nav aria-label="Pages"><ul class="nav"><li><a href="index.html" aria-current="page">home</a></li><li><a href="how.html">how it works</a></li><li><a href="try.html">try it</a></li><li><a href="trust.html">trust</a></li><li><a href="team.html">team</a></li></ul></nav>
+  <span class="who" data-who><a href="login.html">sign in</a></span>
+</div></header>
+<main id="main">
+<section class="hero"><div class="container hero__grid">
+  <div>
+    <h1>ledgerlens <span class="verb">checks</span> the story behind the credit</h1>
+    <p class="lead">An AI agent that helps bank credit analysts catch fake GST credit.</p>
+    <div class="actions">
+      <a class="btn btn--primary" href="try.html">try it</a>
+      <a class="btn btn--secondary" href="how.html">see how it works</a>
+    </div>
+  </div>
+  <figure class="ledger3d" data-months="[{&quot;label&quot;: &quot;oct 25&quot;, &quot;claimed&quot;: 405000, &quot;backed&quot;: 398000}, {&quot;label&quot;: &quot;nov 25&quot;, &quot;claimed&quot;: 418000, &quot;backed&quot;: 410000}, {&quot;label&quot;: &quot;dec 25&quot;, &quot;claimed&quot;: 520000, &quot;backed&quot;: 425000}, {&quot;label&quot;: &quot;jan 26&quot;, &quot;claimed&quot;: 640000, &quot;backed&quot;: 432000}, {&quot;label&quot;: &quot;feb 26&quot;, &quot;claimed&quot;: 730000, &quot;backed&quot;: 438000}, {&quot;label&quot;: &quot;mar 26&quot;, &quot;claimed&quot;: 855000, &quot;backed&quot;: 441000}]">
+  <div class="ledger3d__stage well blueprint">
+    <div class="ledger3d__labels" aria-hidden="true"></div>
+    <div class="ledger3d__key" aria-hidden="true"><span><i class="k-claim"></i>credit claimed in GSTR-3B</span><span><i class="k-back"></i>part GSTR-2B backs</span></div>
+    <button class="btn btn--secondary ledger3d__pause" type="button">pause</button>
+    <table class="rows">
+      <caption class="visually-hidden">Credit claimed and credit backed by GSTR-2B, per month</caption>
+      <thead><tr><th scope="col">month</th><th scope="col" class="num">claimed in 3B</th><th scope="col" class="num">backed by 2B</th><th scope="col" class="num">unbacked</th></tr></thead>
+      <tbody><tr><th scope="row">oct 25</th><td class="num">Rs 4,05,000</td><td class="num">Rs 3,98,000</td><td class="num">2%</td></tr><tr><th scope="row">nov 25</th><td class="num">Rs 4,18,000</td><td class="num">Rs 4,10,000</td><td class="num">2%</td></tr><tr><th scope="row">dec 25</th><td class="num">Rs 5,20,000</td><td class="num">Rs 4,25,000</td><td class="num">22%</td></tr><tr><th scope="row">jan 26</th><td class="num">Rs 6,40,000</td><td class="num">Rs 4,32,000</td><td class="num">48%</td></tr><tr><th scope="row">feb 26</th><td class="num">Rs 7,30,000</td><td class="num">Rs 4,38,000</td><td class="num">67%</td></tr><tr><th scope="row">mar 26</th><td class="num">Rs 8,55,000</td><td class="num">Rs 4,41,000</td><td class="num">94%</td></tr></tbody>
+    </table>
+  </div>
+  <figcaption class="caption">Ghost: credit claimed. Brass: what GSTR-2B backs. Drag to turn.</figcaption>
+</figure>
+</div></section>
+
+<section><div class="container">
+  <div class="head">
+    <h2>a reassuring story, tested</h2>
+    <p class="lead">Tested against records the borrower does not control.</p>
+  </div>
+  <div class="ba well">
+    <div>
+      <p class="muted">what the borrower said</p>
+      <blockquote>“The two new suppliers just filed late. It will show up next month.”</blockquote>
+    </div>
+    <div>
+      <p class="muted">what the records show</p>
+      <ul>
+        <li>Both suppliers were cancelled four months after registering.</li>
+        <li>No e-way bills for their invoices.</li>
+        <li>No bank payments to either.</li>
+      </ul>
+      <p class="verdict">rating: high. fake invoices, supported by independent evidence.</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="container">
+  <div class="head">
+    <h2>the analyst’s screen</h2>
+    <p class="lead">Red flags first, then Claude’s verdicts, then a report to act on.</p>
+  </div>
+  <div class="shots">
+    <figure class="shot"><img src="img/2-flags.png" width="1280" height="1750" loading="lazy" alt="The red flags screen: three flags, a chart of claimed against backed credit, and the suppliers behind the gap"></figure>
+    <figure class="shot"><img src="img/4-report.png" width="1280" height="1250" loading="lazy" alt="The report screen: the High rating, next checks and questions for the borrower"><figcaption class="caption">Screens from the clickable prototype, on synthetic data.</figcaption></figure>
+  </div>
+</div></section>
+
+<section><div class="container">
+  <h2 class="visually-hidden">more about ledgerlens</h2>
+  <ul class="routes">
+    <li><a href="how.html"><b>how it works</b><span>The finance problem in plain words, and the agent’s six steps.</span></a></li>
+    <li><a href="try.html"><b>try it</b><span>A live sandbox and a real run, input to report.</span></a></li>
+    <li><a href="trust.html"><b>trust</b><span>Tests, cost, speed, limits and what it gets wrong.</span></a></li>
+    <li><a href="team.html"><b>team</b><span>Who built it, the code, the poster, a QR code.</span></a></li>
+  </ul>
+</div></section>
+</main>
+<footer class="mast"><div class="container">
+  <p class="mast__word" aria-hidden="true">ledgerlens</p>
+  <div class="mast__row">
+    <p>A student prototype on synthetic data. Not financial, tax or credit advice.</p>
+    <ul>
+      <li><a href="https://github.com/paramp1-afk/ISP-AHMD-UNI-PARAM">source on GitHub</a></li>
+      <li><a href="trust.html">how we tested it</a></li>
+      <li><a href="team.html">who built it</a></li>
+    </ul>
+  </div>
+</div></footer>
+</body>
+</html>

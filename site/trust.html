@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trust: how LedgerLens was tested</title>
+<meta name="description" content="Tests, cost, speed, limits and failure modes of LedgerLens.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=Geist:wght@400;500&amp;family=Geist+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js');</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="js/auth.js"></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="banner"><div class="container">
+  <span>ISP expo 2026, team <span class="fill">team name</span>, booth <span class="fill">booth number</span></span>
+  <span>Devanshu Dadia, Dhwanan Rathod, Raghav Agarawal, Param Patel</span>
+</div></div>
+<header class="bar"><div class="container">
+  <a class="wordmark" href="index.html">ledgerlens</a>
+  <nav aria-label="Pages"><ul class="nav"><li><a href="index.html">home</a></li><li><a href="how.html">how it works</a></li><li><a href="try.html">try it</a></li><li><a href="trust.html" aria-current="page">trust</a></li><li><a href="team.html">team</a></li></ul></nav>
+  <span class="who" data-who><a href="login.html">sign in</a></span>
+</div></header>
+<main id="main">
+<section class="intro"><div class="container">
+  <div class="head">
+    <h1>trust</h1>
+    <p class="lead">How we tested it, what it costs, where it fails.</p>
+  </div>
+</div></section>
+
+<section><div class="container">
+  <div class="head"><h2>the numbers</h2><p class="lead">Measured on this repository, on synthetic data.</p></div>
+  <div class="figure-row">
+    <div><b>58<small>passed</small></b><span>automated tests. 3 more need the paid API.</span></div>
+    <div><b>2<small>of 2</small></b><span>synthetic borrowers rated as designed, end to end.</span></div>
+    <div><b>2<small>s</small></b><span>per run on a laptop, before Claude answers.</span></div>
+    <div><b>Rs 0<small>free mode</small></b><span>by pasting into claude.ai. About 3 US cents through the API.</span></div>
+  </div>
+</div></section>
+
+<section><div class="container">
+  <div class="head"><h2>how we tested it</h2><p class="lead">61 test cases, run with pytest.</p></div>
+    <table class="rows"><tbody>
+      <tr><th scope="row">red flags</th><td>Each limit, just under and just over.</td></tr>
+      <tr><th scope="row">matching</th><td>By GST number only; same-name firms stay apart.</td></tr>
+      <tr><th scope="row">file readers</th><td>Registers and GSTR-2B files, broken ones too.</td></tr>
+      <tr><th scope="row">the statement rule</th><td>The borrower’s word alone never counts.</td></tr>
+      <tr><th scope="row">ratings</th><td>Every verdict mix gives the rule’s rating.</td></tr>
+      <tr><th scope="row">bad replies</th><td>Incomplete answers from Claude are refused.</td></tr>
+    </tbody></table>
+</div></section>
+
+<section><div class="container">
+  <div class="head"><h2>what it gets wrong</h2><p class="lead">The limits we know about.</p></div>
+    <table class="rows"><tbody>
+      <tr><th scope="row">small test set</th><td>Three synthetic borrowers; no real-loan accuracy yet.</td></tr>
+      <tr><th scope="row">only what it is given</th><td>No portal or bank access; gaps stay untested.</td></tr>
+      <tr><th scope="row">claude can misjudge</th><td>It can misjudge; code checks format, not judgement.</td></tr>
+      <tr><th scope="row">fixed limits</th><td>Demo limits; a bank would set its own.</td></tr>
+    </tbody></table>
+</div></section>
+
+<section><div class="container">
+  <div class="head">
+    <h2>controls and limits</h2>
+    <p class="lead">What the agent can do is narrow on purpose.</p>
+  </div>
+  <table class="rows"><tbody>
+    <tr><th scope="row">read only</th><td>It reads files and writes a report. It cannot send email, file returns or change any record.</td></tr>
+    <tr><th scope="row">rules rate, not ai</th><td>The rating comes from fixed rules over Claude’s verdicts, so the same verdicts always give the same rating.</td></tr>
+    <tr><th scope="row">no data leaves by default</th><td>The free mode sends nothing; the analyst chooses what to paste. The API mode sends one case to Claude.</td></tr>
+    <tr><th scope="row">a person decides</th><td>The report is advice for an analyst, never a lending decision.</td></tr>
+  </tbody></table>
+  <div class="notice" role="note" style="margin-top: var(--space-xl)"><b>not advice</b><p>Not financial, tax or credit advice. A university prototype tested only on synthetic data.</p></div>
+  <p class="caption">The API cost is an estimate: about 2,100 tokens in and 2,000 to 4,000 out on Claude Sonnet 5.5, at US $2 and $10 per million tokens.</p>
+</div></section>
+</main>
+<footer class="mast"><div class="container">
+  <p class="mast__word" aria-hidden="true">ledgerlens</p>
+  <div class="mast__row">
+    <p>A student prototype on synthetic data. Not financial, tax or credit advice.</p>
+    <ul>
+      <li><a href="https://github.com/paramp1-afk/ISP-AHMD-UNI-PARAM">source on GitHub</a></li>
+      <li><a href="trust.html">how we tested it</a></li>
+      <li><a href="team.html">who built it</a></li>
+    </ul>
+  </div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try LedgerLens</title>
+<meta name="description" content="A live sandbox and a real example run of LedgerLens, on synthetic data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=Geist:wght@400;500&amp;family=Geist+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js');</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="js/auth.js"></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="banner"><div class="container">
+  <span>ISP expo 2026, team <span class="fill">team name</span>, booth <span class="fill">booth number</span></span>
+  <span>Devanshu Dadia, Dhwanan Rathod, Raghav Agarawal, Param Patel</span>
+</div></div>
+<header class="bar"><div class="container">
+  <a class="wordmark" href="index.html">ledgerlens</a>
+  <nav aria-label="Pages"><ul class="nav"><li><a href="index.html">home</a></li><li><a href="how.html">how it works</a></li><li><a href="try.html" aria-current="page">try it</a></li><li><a href="trust.html">trust</a></li><li><a href="team.html">team</a></li></ul></nav>
+  <span class="who" data-who><a href="login.html">sign in</a></span>
+</div></header>
+<main id="main">
+<section class="intro"><div class="container">
+  <div class="head">
+    <h1>try it</h1>
+    <p class="lead">Click through the screens, then follow one real run.</p>
+  </div>
+</div></section>
+
+<section><div class="container">
+  <div class="head">
+    <h2>the live sandbox</h2>
+    <p class="lead">Pick a case and step through it. Nothing leaves your browser.</p>
+  </div>
+  <div class="notice" role="note" style="margin-bottom: var(--space-lg)"><b>synthetic data</b><p>Every borrower and number here is made up. Never type real account details, GST numbers or bank data into this site.</p></div>
+  <div class="well sandbox">
+    <div class="sandbox__bar"><span class="muted">lender prototype, three synthetic borrowers</span>
+      <span class="actions"><a class="btn btn--primary" href="../prototype/index.html">open full screen</a><a class="btn btn--secondary" href="../prototype-business/index.html">business version</a></span></div>
+    <iframe src="../prototype/index.html" title="LedgerLens lender prototype" loading="lazy"></iframe>
+  </div>
+</div></section>
+
+<section><div class="container">
+  <div class="head">
+    <h2>a real run: what went in</h2>
+    <p class="lead">The agent run on the synthetic borrower fake_invoices, 18 December 2026.</p>
+  </div>
+  <ol class="run">
+    <li><div><span class="kind">input</span><h3>what went in</h3></div>
+      <div class="split">
+        <table class="rows"><thead><tr><th scope="col">month</th><th scope="col" class="num">claimed</th><th scope="col" class="num">backed by 2B</th></tr></thead><tbody><tr><th scope="row">oct 25</th><td class="num">Rs 4,05,000</td><td class="num">Rs 3,98,000</td></tr><tr><th scope="row">nov 25</th><td class="num">Rs 4,18,000</td><td class="num">Rs 4,10,000</td></tr><tr><th scope="row">dec 25</th><td class="num">Rs 5,20,000</td><td class="num">Rs 4,25,000</td></tr><tr><th scope="row">jan 26</th><td class="num">Rs 6,40,000</td><td class="num">Rs 4,32,000</td></tr><tr><th scope="row">feb 26</th><td class="num">Rs 7,30,000</td><td class="num">Rs 4,38,000</td></tr><tr><th scope="row">mar 26</th><td class="num">Rs 8,55,000</td><td class="num">Rs 4,41,000</td></tr></tbody></table>
+        <ul><li>7 purchase invoices and the GSTR-2B file.</li><li>5 evidence items, from an email to bank statements.</li></ul>
+      </div></li>
+    <li><div><span class="kind">rules</span><h3>measure and match</h3></div>
+      <ul><li>3 red flags, worst in March: 94% of credit unbacked.</li>
+      <li>4 of 7 invoices missing from GSTR-2B, all from two suppliers.</li></ul></li>
+  </ol>
+</div></section>
+
+<section><div class="container">
+  <div class="head">
+    <h2>a real run: what came out</h2>
+    <p class="lead">Claude’s step used the free paste mode. Everything else is code.</p>
+  </div>
+  <ol class="run">
+    <li class="ai"><div><span class="kind">ai, claude</span><h3>investigate</h3></div>
+      <ul><li>Two items marked as statements, seven as independent records.</li>
+      <li>Fake invoices: supported. Three innocent explanations: contradicted.</li></ul></li>
+    <li><div><span class="kind">rules</span><h3>check</h3></div>
+      <ul><li>No verdict rested on a statement alone.</li></ul></li>
+    <li><div><span class="kind">output</span><h3>the report</h3></div>
+      <div>
+        <div class="rating"><b>high</b><p>Serious explanation supported by independent evidence: fake invoices.</p></div>
+        <ul style="margin-top: var(--space-lg)"><li>Ask the borrower: how did you pay these two suppliers?</li></ul>
+        <p class="caption">Files: <a class="link" href="https://github.com/paramp1-afk/ISP-AHMD-UNI-PARAM/blob/main/data/sample/runs/fake_invoices.prompt.txt">the question</a>, <a class="link" href="https://github.com/paramp1-afk/ISP-AHMD-UNI-PARAM/blob/main/data/sample/runs/fake_invoices.reply.json">Claude’s reply</a>, <a class="link" href="https://github.com/paramp1-afk/ISP-AHMD-UNI-PARAM/blob/main/data/sample/runs/fake_invoices.report.md">the full report</a>.</p>
+      </div></li>
+  </ol>
+</div></section>
+</main>
+<footer class="mast"><div class="container">
+  <p class="mast__word" aria-hidden="true">ledgerlens</p>
+  <div class="mast__row">
+    <p>A student prototype on synthetic data. Not financial, tax or credit advice.</p>
+    <ul>
+      <li><a href="https://github.com/paramp1-afk/ISP-AHMD-UNI-PARAM">source on GitHub</a></li>
+      <li><a href="trust.html">how we tested it</a></li>
+      <li><a href="team.html">who built it</a></li>
+    </ul>
+  </div>
+</div></footer>
+</body>
+</html>

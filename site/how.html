@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How LedgerLens works</title>
+<meta name="description" content="The finance problem LedgerLens handles and the agent's six steps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=Geist:wght@400;500&amp;family=Geist+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js');</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="js/auth.js"></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="banner"><div class="container">
+  <span>ISP expo 2026, team <span class="fill">team name</span>, booth <span class="fill">booth number</span></span>
+  <span>Devanshu Dadia, Dhwanan Rathod, Raghav Agarawal, Param Patel</span>
+</div></div>
+<header class="bar"><div class="container">
+  <a class="wordmark" href="index.html">ledgerlens</a>
+  <nav aria-label="Pages"><ul class="nav"><li><a href="index.html">home</a></li><li><a href="how.html" aria-current="page">how it works</a></li><li><a href="try.html">try it</a></li><li><a href="trust.html">trust</a></li><li><a href="team.html">team</a></li></ul></nav>
+  <span class="who" data-who><a href="login.html">sign in</a></span>
+</div></header>
+<main id="main">
+<section class="intro"><div class="container">
+  <div class="head">
+    <h1>how it works</h1>
+    <p class="lead">A business claims back tax it paid. Is the claim real?</p>
+  </div>
+</div></section>
+
+<section><div class="container">
+  <div class="head"><h2>four terms to know</h2></div>
+  <table class="rows">
+    <thead><tr><th scope="col">the term</th><th scope="col">what it means</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">input tax credit</th><td>GST paid on purchases, subtracted from GST owed on sales.</td></tr>
+      <tr><th scope="row">GSTR-3B</th><td>The business’s own return: the credit it claims.</td></tr>
+      <tr><th scope="row">GSTR-2B</th><td>What suppliers reported to the government: the credit that is backed.</td></tr>
+      <tr><th scope="row">why a bank cares</th><td>Unbacked credit can mean fake invoices behind a loan request.</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section><div class="container">
+  <div class="head">
+    <h2>the agent’s six steps</h2>
+    <p class="lead">Fixed rules do the maths. Claude does one step: judging the evidence. A person makes the call.</p>
+  </div>
+  <div class="well blueprint pipe" role="img" aria-label="Diagram of the agent's steps: load, measure, match, investigate with Claude, check, rate and report. With no red flags the AI step is skipped and the case is rated Low.">
+    <ol>
+      <li><span class="kind">rules</span><h3>load</h3><p>Reads the four files.</p></li>
+      <li><span class="kind">rules</span><h3>measure</h3><p>Flags gaps past fixed limits.</p></li>
+      <li><span class="kind">rules</span><h3>match</h3><p>Pairs invoices by GST number.</p></li>
+      <li class="ai"><span class="kind">ai, claude</span><h3>investigate</h3><p>Tests six explanations against the evidence.</p></li>
+      <li><span class="kind">rules</span><h3>check</h3><p>Drops verdicts built on words alone.</p></li>
+      <li><span class="kind">rules</span><h3>rate and report</h3><p>High, watch or low, with next checks.</p></li>
+    </ol>
+    <p class="bypass">no red flags: the ai step is skipped and the case is rated low</p>
+  </div>
+</div></section>
+
+<section><div class="container">
+  <div class="head"><h2>what it reads</h2><p class="lead">Four files from the analyst, and one AI model.</p></div>
+    <table class="rows">
+      <tbody>
+        <tr><th scope="row">GST figures</th><td>Six months of credit claimed, backed, output tax, purchases.</td></tr>
+        <tr><th scope="row">purchase register</th><td>Purchase invoices with supplier GST numbers.</td></tr>
+        <tr><th scope="row">GSTR-2B</th><td>The JSON file downloaded from the GST portal.</td></tr>
+        <tr><th scope="row">evidence</th><td>Letters, portal searches, bank and e-way bill checks.</td></tr>
+        <tr><th scope="row">tools</th><td>Python, LangGraph, and Claude by API or free paste.</td></tr>
+      </tbody>
+    </table>
+</div></section>
+
+<section><div class="container">
+  <div class="head"><h2>where a person decides</h2><p class="lead">The agent advises. People collect the evidence and make the call.</p></div>
+  <div class="figure-row three">
+    <div><b>before</b><span>The analyst collects the evidence. The agent contacts no one.</span></div>
+    <div><b>during</b><span>In the free mode, the analyst pastes the question into Claude.</span></div>
+    <div><b>after</b><span>The analyst reads the report and makes the lending decision.</span></div>
+  </div>
+</div></section>
+</main>
+<footer class="mast"><div class="container">
+  <p class="mast__word" aria-hidden="true">ledgerlens</p>
+  <div class="mast__row">
+    <p>A student prototype on synthetic data. Not financial, tax or credit advice.</p>
+    <ul>
+      <li><a href="https://github.com/paramp1-afk/ISP-AHMD-UNI-PARAM">source on GitHub</a></li>
+      <li><a href="trust.html">how we tested it</a></li>
+      <li><a href="team.html">who built it</a></li>
+    </ul>
+  </div>
+</div></footer>
+</body>
+</html>
