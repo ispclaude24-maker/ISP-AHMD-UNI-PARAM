@@ -28,3 +28,12 @@ Until `js/config.js` is filled in, the login page says sign-in is not connected 
 ## Still to fill in
 
 The booth number and contact email are dashed placeholders (`class="fill"`).
+
+## Demo video
+
+`media/demo.mp4` is a 44-second silent recording of the live site, made by `media/record.mjs`
+(puppeteer-core with Chrome, plus ffmpeg). To re-record after changing the site, for example
+once the booth number is filled in:
+
+    node site/media/record.mjs demo.webm <path to ffmpeg>
+    ffmpeg -i demo.webm -c:v libx264 -crf 26 -pix_fmt yuv420p -movflags +faststart -an site/media/demo.mp4
