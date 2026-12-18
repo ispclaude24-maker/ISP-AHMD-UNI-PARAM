@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LedgerLens – Raw wireframe front end</title>
+<style>
+  :root { --bg:#f2f2f2; --card:#fff; --ink:#1f1f1f; --mute:#6b6b6b; --line:#d4d4d4; --soft:#e9e9e9; --dark:#222; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 Inter, "Segoe UI", system-ui, sans-serif; }
+  button, input, select { font:inherit; color:inherit; }
+  a { color:inherit; }
+
+  header { background:#fff; border-bottom:1px solid var(--line); height:64px; display:flex; align-items:center; padding:0 48px; gap:24px; position:sticky; top:0; z-index:5; }
+  .brand { display:flex; align-items:center; gap:12px; font-weight:700; font-size:20px; flex:1; }
+  .logo { width:34px; height:34px; border-radius:6px; background:#c9c9c9; }
+  nav { display:flex; gap:8px; }
+  .step { border:1.5px solid #555; background:#fff; border-radius:999px; padding:3px 14px; cursor:pointer; font-size:14px; }
+  .step.on { background:var(--dark); border-color:var(--dark); color:#fff; }
+  .company { flex:1; text-align:right; color:var(--mute); font-size:14px; }
+
+  .page { display:grid; grid-template-columns: minmax(0,1fr) 340px; gap:36px; max-width:1500px; margin:0 auto; padding:44px 48px 64px; }
+  .screen[hidden] { display:none; }
+  h1 { font-size:34px; margin:0; letter-spacing:-.01em; }
+  .sub { color:var(--mute); margin:4px 0 0; font-size:17px; }
+  .top { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:26px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:4px; padding:24px 26px; margin-bottom:22px; }
+  .label { font-size:13px; letter-spacing:.03em; text-transform:uppercase; color:#444; display:flex; align-items:center; gap:8px; margin-bottom:16px; }
+  .n { display:inline-grid; place-items:center; width:22px; height:22px; border-radius:50%; background:#555; color:#fff; font-size:12px; font-weight:700; flex:none; }
+  .btn { border:1.5px solid var(--dark); background:#fff; border-radius:3px; padding:11px 22px; cursor:pointer; font-weight:600; }
+  .btn.dark { background:var(--dark); color:#fff; }
+  .btn:disabled { opacity:.4; cursor:not-allowed; }
+  .row { display:flex; gap:14px; align-items:center; }
+  .right { justify-content:flex-end; }
+  table { width:100%; border-collapse:collapse; border:1px solid var(--line); }
+  th { background:var(--soft); text-align:left; font-weight:600; padding:12px 16px; }
+  td { padding:12px 16px; border-top:1px solid var(--line); vertical-align:top; }
+  .small { font-size:13px; color:var(--mute); }
+  .pill { display:inline-block; background:var(--dark); color:#fff; border-radius:999px; padding:3px 12px; font-size:14px; white-space:nowrap; }
+  .pill.out { background:#fff; color:var(--ink); border:1.5px solid #555; }
+  .chip { border:1.5px solid #888; background:#fff; border-radius:999px; padding:4px 14px; cursor:pointer; font-size:14px; }
+  .chip.on { background:var(--dark); color:#fff; border-color:var(--dark); }
+  input[type=text], select { border:1px solid #999; border-radius:3px; padding:12px 14px; background:#fff; width:100%; }
+
+  aside .notes { background:#e7e7e7; border-radius:4px; padding:20px 22px; position:sticky; top:96px; }
+  aside h3 { margin:0 0 12px; font-size:16px; }
+  aside ol { list-style:none; margin:0; padding:0; }
+  aside li { display:flex; gap:10px; margin-bottom:12px; font-size:14px; color:#333; }
+
+  /* screen 1 */
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  .drop { border:1.5px dashed #aaa; border-radius:3px; padding:34px 20px; text-align:center; }
+  .drop .ico { width:40px; height:40px; background:#d6d6d6; border-radius:4px; margin:0 auto 14px; }
+  .drop b { display:block; font-size:17px; margin-bottom:4px; }
+  .fileline { margin-top:14px; color:#444; }
+  .three { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .three label { display:block; color:#444; margin-bottom:6px; font-size:14px; }
+
+  /* screen 2 */
+  .kpis { display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-bottom:22px; }
+  .kpi { background:#fff; border:1px solid var(--line); border-radius:4px; padding:16px 20px; }
+  .kpi.hl { border:2.5px solid var(--dark); }
+  .kpi .k { color:var(--mute); font-size:14px; }
+  .kpi .v { font-size:32px; font-weight:700; margin:2px 0; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+  .inv { text-decoration:underline; cursor:pointer; background:none; border:0; padding:0; }
+  .answer { background:var(--soft); border-radius:3px; padding:14px 16px; margin-bottom:14px; }
+
+  /* screen 3 */
+  .h-inv { font-size:34px; font-weight:800; margin:14px 0 2px; }
+  .choices { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:16px; }
+  .choice { border:1.5px solid #aaa; border-radius:4px; padding:12px 16px; cursor:pointer; display:flex; gap:12px; }
+  .choice.on { border:2.5px solid var(--dark); }
+  .choice input { margin-top:5px; accent-color:#222; transform:scale(1.3); }
+  .hist { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin-bottom:12px; }
+  .hist span { height:36px; background:#e3e3e3; border-radius:3px; }
+  .hist span.bad { background:#3a3a3a; }
+  .steps { color:#555; margin:12px 0; padding-left:20px; }
+
+  /* screen 4 */
+  .follow { display:grid; grid-template-columns:380px 1fr; gap:26px; align-items:start; }
+  .queue { padding:0; overflow:hidden; }
+  .queue .label { padding:20px 22px 0; justify-content:space-between; }
+  .qitem { padding:14px 22px; border-top:1px solid var(--line); cursor:pointer; }
+  .qitem.on { background:#ececec; }
+  .qitem.done { opacity:.55; }
+  .qitem .t { display:flex; justify-content:space-between; font-weight:600; }
+  .tones { display:flex; gap:10px; align-items:center; margin-bottom:12px; }
+  .tone { border:1.5px solid var(--dark); background:#fff; padding:11px 22px; cursor:pointer; font-weight:600; border-radius:3px; }
+  .tone.on { background:var(--dark); color:#fff; }
+  .meta { display:grid; grid-template-columns:90px 1fr; border-bottom:1px solid var(--line); padding:14px 0; }
+  .meta span:first-child { color:var(--mute); }
+  .body { padding:18px 0; white-space:pre-wrap; font-size:16px; outline:none; }
+  .body[contenteditable=true] { background:#fafafa; outline:1.5px dashed #999; padding:12px; }
+  .why { background:var(--soft); border-radius:3px; padding:12px 14px; display:flex; gap:10px; margin-bottom:18px; }
+
+  /* screen 5 */
+  .report { padding:46px 54px; }
+  .rhead { display:flex; justify-content:space-between; border-bottom:2px solid #333; padding-bottom:22px; margin-bottom:24px; }
+  .rhead h2 { margin:0; font-size:24px; }
+  .totals { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:26px; }
+  .totals div { border:1px solid var(--line); border-radius:4px; padding:16px 18px; }
+  .totals b { display:block; font-size:30px; }
+  .num { text-align:right; }
+  tr.total td { border-top:2px solid #333; font-weight:700; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-top:26px; }
+  .cols ol { margin:0; padding-left:20px; }
+
+  #toast { position:fixed; bottom:26px; left:50%; transform:translateX(-50%); background:#222; color:#fff; padding:12px 20px; border-radius:4px; opacity:0; transition:opacity .2s; pointer-events:none; }
+  #toast.show { opacity:1; }
+  @media (max-width: 1150px) {
+    header { padding:0 20px; } .company { display:none; }
+    .page { grid-template-columns:1fr; padding:28px 20px 48px; }
+    aside .notes { position:static; }
+    .kpis { grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); }
+    .two, .follow, .cols, .choices, .three, .totals { grid-template-columns:1fr; }
+    .top { flex-wrap:wrap; }
+    table { display:block; overflow-x:auto; }
+    .report { padding:26px 22px; }
+  }
+  @media print { header, aside, #s5 .card:last-child, #toast { display:none !important; } .page { display:block; padding:0; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo"></span>LedgerLens</div>
+  <nav>
+    <button class="step" data-go="upload">1 Upload</button>
+    <button class="step" data-go="reconcile">2 Reconcile</button>
+    <button class="step" data-go="suppliers">3 Suppliers</button>
+    <button class="step" data-go="report">4 Report</button>
+  </nav>
+  <div class="company">Company · GSTIN</div>
+</header>
+
+<div class="page">
+<main>
+
+<!-- ============ 1 · UPLOAD ============ -->
+<section class="screen" id="s-upload">
+  <div class="top">
+    <div><h1>Start a reconciliation</h1><p class="sub">Upload this month's purchase register and GSTR-2B.</p></div>
+    <div style="width:270px">
+      <div class="row" style="justify-content:space-between;margin-bottom:6px"><span>Return period</span><span class="n">1</span></div>
+      <select id="period"><option>November 2026</option><option>October 2026</option><option>September 2026</option></select>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <div class="label">Purchase register <span class="n">2</span></div>
+      <div class="drop"><div class="ico"></div><b>Drop Excel, CSV or Tally export</b><span class="small">.xlsx · .csv · Tally XML</span><br><br>
+        <button class="btn" data-pick="pr">Browse files</button></div>
+      <div class="fileline" id="pr-line">✓ purchase_register_nov.xlsx · 412 rows</div>
+      <input type="file" id="pr-file" accept=".xlsx,.csv,.xml" hidden>
+    </div>
+    <div class="card">
+      <div class="label">GSTR-2B (JSON) <span class="n">3</span></div>
+      <div class="drop"><div class="ico"></div><b>Drop the 2B JSON from the GST portal</b><span class="small">.json · one file per period</span><br><br>
+        <button class="btn" data-pick="gb">Browse files</button></div>
+      <div class="fileline" id="gb-line">No file yet</div>
+      <input type="file" id="gb-file" accept=".json" hidden>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">Column mapping preview <span class="n">4</span></div>
+    <table>
+      <tr><th>Detected column</th><th>Maps to</th><th>Sample value</th><th>Confidence</th></tr>
+      <tr><td>Party GSTIN</td><td>Supplier GSTIN</td><td>24BBBBB1111B1Z2</td><td>High</td></tr>
+      <tr><td>Bill No.</td><td>Invoice number</td><td>INV/24-25/0871</td><td>High</td></tr>
+      <tr><td>Bill Dt</td><td>Invoice date</td><td>04-11-2026</td><td>High</td></tr>
+      <tr><td>Amt (incl.)</td><td>Invoice value</td><td>₹ 1,18,000</td><td><button class="inv" id="confirm-amt" style="font-weight:700;text-decoration:none">Check</button></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="label">Matching rules <span class="n">5</span></div>
+    <div class="three">
+      <div><label>Fuzzy invoice-number match</label><input type="text" value="≥ 90%"></div>
+      <div><label>Amount tolerance</label><input type="text" value="± ₹ 10"></div>
+      <div><label>Date window</label><input type="text" value="± 3 days"></div>
+    </div>
+  </div>
+
+  <div class="row right">
+    <span class="n">6</span>
+    <button class="btn" id="sample">Use sample files</button>
+    <button class="btn dark" id="run">Run reconciliation →</button>
+  </div>
+</section>
+
+<!-- ============ 2 · RECONCILE ============ -->
+<section class="screen" id="s-reconcile" hidden>
+  <div class="top">
+    <div><h1>November 2026 reconciliation</h1><p class="sub">412 invoices in books · 398 in GSTR-2B</p></div>
+    <div class="row"><button class="btn" id="rerun">Re-run</button><button class="btn dark" data-go="suppliers">Review supplier emails →</button></div>
+  </div>
+  <div class="label">Summary <span class="n">1</span></div>
+  <div class="kpis">
+    <div class="kpi"><div class="k">Matched</div><div class="v">361</div><div class="small">88% of invoices</div></div>
+    <div class="kpi"><div class="k">Need attention</div><div class="v">51</div><div class="small">19 suppliers</div></div>
+    <div class="kpi"><div class="k">ITC claimable now</div><div class="v">₹ 18.4 L</div><div class="small">matched in 2B</div></div>
+    <div class="kpi hl"><div class="k">ITC at risk</div><div class="v">₹ 2.7 L</div><div class="small">defer or chase</div></div>
+    <div class="kpi"><div class="k">Repeat offenders</div><div class="v">4</div><div class="small">late 3+ months</div></div>
+  </div>
+
+  <div class="card">
+    <div class="label">Invoices needing attention <span class="n">2</span></div>
+    <div class="chips" id="chips">
+      <button class="chip on" data-f="all">All issues 51</button>
+      <button class="chip" data-f="Amount mismatch">Amount mismatch 17</button>
+      <button class="chip" data-f="Missing in 2B">Missing in 2B 22</button>
+      <button class="chip" data-f="Missing in books">Missing in books 8</button>
+      <button class="chip" data-f="Wrong GSTIN">Wrong GSTIN 4</button>
+      <button class="chip" data-f="Matched (fuzzy)">Matched 361</button>
+    </div>
+    <div style="max-width:420px;margin-bottom:16px"><input type="text" id="search" placeholder="Search supplier, GSTIN or invoice"></div>
+    <table>
+      <thead><tr><th>Supplier</th><th>Invoice</th><th>Books</th><th>GSTR-2B</th><th>Status</th><th>ITC at risk</th><th>Agent suggests</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="row" style="justify-content:space-between;margin-top:14px">
+      <span class="small" id="showing">Showing 6 of 51 · click an invoice for detail <span class="n">3</span></span>
+      <button class="inv" id="export" style="text-decoration:none;font-weight:600">Export to Excel</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">Ask LedgerLens <span class="n">4</span></div>
+    <div class="answer" id="answer">Most of the ₹ 2.7 L at risk sits with 4 suppliers. Gujarat Chem's ₹ 36,000 is the largest — filed under a different GSTIN than their invoice.</div>
+    <div class="row"><input type="text" id="q" placeholder="e.g. Which suppliers were late last quarter too?"><button class="btn dark" id="ask">Ask</button></div>
+  </div>
+</section>
+
+<!-- ============ 3 · INVOICE DETAIL ============ -->
+<section class="screen" id="s-invoice" hidden>
+  <button class="inv" data-go="reconcile" style="font-weight:600">← Back to all issues</button>
+  <div class="top" style="margin-top:4px">
+    <div><div class="h-inv">INV/0871 · Shree Steel Traders</div><div class="sub">24BBBBB1111B1Z2 · dated 04 Nov 2026</div></div>
+    <div class="row" style="margin-top:44px"><span class="pill">Amount mismatch</span><span class="pill out">ITC at risk ₹ 1,800</span></div>
+  </div>
+
+  <div class="card">
+    <div class="label">Books vs GSTR-2B <span class="n">1</span></div>
+    <table>
+      <tr><th>Field</th><th>Purchase register</th><th>GSTR-2B</th><th>Result</th></tr>
+      <tr><td>Supplier GSTIN</td><td>24BBBBB1111B1Z2</td><td>24BBBBB1111B1Z2</td><td>Exact</td></tr>
+      <tr><td>Invoice number</td><td>INV/24-25/0871</td><td>INV-871</td><td>Fuzzy · 91%</td></tr>
+      <tr><td>Invoice date</td><td>04-11-2026</td><td>05-11-2026</td><td>Within ±3 days</td></tr>
+      <tr><td>Taxable value</td><td>₹ 1,00,000</td><td>₹ 90,000</td><td><b>Differs ₹ 10,000</b></td></tr>
+      <tr><td>GST amount</td><td>₹ 18,000</td><td>₹ 16,200</td><td><b>Differs ₹ 1,800</b></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="label">Why the agent flagged this <span class="n">2</span></div>
+    <div style="font-size:17px">Exact match on invoice number failed, so I retried with fuzzy matching and found INV-871 from the same GSTIN within one day. The supplier reported ₹ 10,000 less taxable value than you booked — likely a partial credit note or a typo on their side.</div>
+    <ol class="steps">
+      <li>Exact match (GSTIN + invoice no.) — no result</li>
+      <li>Fuzzy invoice no. within GSTIN — 1 candidate, 91%</li>
+      <li>Amount check — ₹ 1,800 tax short in 2B</li>
+    </ol>
+    <b>Confidence: High that this is the same invoice</b>
+  </div>
+
+  <div class="card">
+    <div class="label">Decision for this month <span class="n">3</span></div>
+    <div class="choices" id="choices">
+      <label class="choice on"><input type="radio" name="dec" value="Claim ₹ 16,200" checked><span><b>Claim ₹ 16,200</b><br><span class="small">Take what 2B supports; defer ₹ 1,800</span></span></label>
+      <label class="choice"><input type="radio" name="dec" value="Defer all"><span><b>Defer all</b><br><span class="small">Wait for supplier to amend</span></span></label>
+      <label class="choice"><input type="radio" name="dec" value="Mark resolved"><span><b>Mark resolved</b><br><span class="small">Credit note already received</span></span></label>
+    </div>
+    <div class="row right"><button class="btn" id="save-dec">Save decision</button><button class="btn dark" id="draft-shree">Draft email to supplier →</button></div>
+  </div>
+
+  <div class="card">
+    <div class="label">Supplier history <span class="n">4</span></div>
+    <div class="hist"><span></span><span class="bad"></span><span></span><span></span><span></span><span class="bad"></span></div>
+    <div>2 issues in 6 months · usually fixes within 10 days · last emailed Aug 2026</div>
+  </div>
+</section>
+
+<!-- ============ 4 · SUPPLIERS ============ -->
+<section class="screen" id="s-suppliers" hidden>
+  <div class="top">
+    <div><h1>Supplier follow-ups</h1><p class="sub" id="drafts-left">19 drafts · nothing is sent until you approve it</p></div>
+    <div class="row"><span class="n">5</span><button class="btn" id="bulk">Approve polite reminders (11)</button><button class="btn dark" data-go="report">Continue to report →</button></div>
+  </div>
+  <div class="follow">
+    <div class="card queue">
+      <div class="label">Drafts by ITC at risk <span class="n">1</span></div>
+      <div id="queue"></div>
+      <div class="qitem small" style="cursor:default">+ 15 more</div>
+    </div>
+    <div class="card">
+      <div class="label">Draft email <span class="n">2</span></div>
+      <div class="tones">Tone
+        <button class="tone" data-t="Polite">Polite</button>
+        <button class="tone" data-t="Firm">Firm</button>
+        <button class="tone" data-t="Final reminder">Final reminder</button>
+      </div>
+      <div class="meta"><span>To</span><span>accounts@supplier.example</span></div>
+      <div class="meta"><span>Subject</span><span id="subj"></span></div>
+      <div class="body" id="body"></div>
+      <div class="why"><span class="n">3</span><span id="why"></span></div>
+      <div class="row right"><span class="n">4</span><button class="btn" id="skip">Skip</button><button class="btn" id="edit">Edit</button><button class="btn dark" id="send">Approve &amp; send</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 · REPORT ============ -->
+<section class="screen" id="s5" hidden>
+  <div class="top"><h1>ITC summary report <span class="n">1</span></h1></div>
+  <div class="card report">
+    <div class="rhead">
+      <div><h2>Input Tax Credit Summary — November 2026</h2><div class="small">Company · GSTIN</div></div>
+      <div class="small" style="text-align:right">Prepared by LedgerLens<br><span id="rstatus">Status: Draft — awaiting approval</span></div>
+    </div>
+    <div class="totals">
+      <div><span class="small">Claim this month</span><b>₹ 18,40,000</b></div>
+      <div><span class="small">Defer (at risk)</span><b>₹ 2,70,000</b></div>
+      <div><span class="small">Suppliers contacted</span><b>19</b></div>
+    </div>
+    <div class="label">By category <span class="n">2</span></div>
+    <table id="cat">
+      <tr><th>Category</th><th class="num">Invoices</th><th class="num">ITC claimable</th><th class="num">ITC deferred</th></tr>
+      <tr><td>Matched</td><td class="num">361</td><td class="num">₹ 18,40,000</td><td class="num">—</td></tr>
+      <tr><td>Amount mismatch</td><td class="num">17</td><td class="num">—</td><td class="num">₹ 38,500</td></tr>
+      <tr><td>Missing in GSTR-2B</td><td class="num">22</td><td class="num">—</td><td class="num">₹ 1,95,500</td></tr>
+      <tr><td>Wrong GSTIN</td><td class="num">4</td><td class="num">—</td><td class="num">₹ 36,000</td></tr>
+      <tr><td>Missing in books (review)</td><td class="num">8</td><td class="num">—</td><td class="num">—</td></tr>
+      <tr class="total"><td>Total</td><td class="num">412</td><td class="num">₹ 18,40,000</td><td class="num">₹ 2,70,000</td></tr>
+    </table>
+    <div class="cols">
+      <div><div class="label">Top suppliers to chase <span class="n">3</span></div>
+        <ol><li>Gujarat Chem Supplies — ₹ 36,000</li><li>Patel Packaging — ₹ 31,200 (late 3 months)</li><li>Kiran Polymers — ₹ 22,800</li></ol></div>
+      <div><div class="label">Agent notes <span class="n">4</span></div>
+        <div>8 invoices appear in 2B but not in your books — check whether these purchases were received before booking them. Deferred credit can be claimed once suppliers correct their filings.</div></div>
+    </div>
+    <p class="small" style="margin-top:30px">Academic prototype. Not tax advice; verify before filing GSTR-3B.</p>
+  </div>
+  <div class="card">
+    <div class="label">Review &amp; approve <span class="n">5</span></div>
+    <div class="small" style="color:#444;margin-bottom:6px">Reviewer</div>
+    <div class="row" style="margin-bottom:18px">
+      <input type="text" id="reviewer" placeholder="CA / owner name" style="max-width:340px">
+      <label class="row" style="gap:8px"><input type="checkbox" id="agree" style="transform:scale(1.3)"> I've checked the deferred items and agree with the claim amount</label>
+    </div>
+    <div class="row right"><button class="btn" id="pdf">Download PDF</button><button class="btn" id="xls">Download Excel</button><button class="btn dark" id="approve" disabled>Approve report</button></div>
+  </div>
+</section>
+
+</main>
+<aside><div class="notes"><h3>Notes</h3><ol id="notes"></ol></div></aside>
+</div>
+<div id="toast"></div>
+
+<script>
+const NOTES = {
+  upload: ["Period picker sets which 2B file is expected.", "Accepts Excel/CSV and Tally exports; shows row count once read.", "2B JSON is downloaded by the user from the GST portal — no portal login in the app.", "Auto-detected mapping; low-confidence fields need confirmation.", "Tolerances feed the fuzzy matching engine; defaults work for most users.", "Sample files load synthetic data for the demo."],
+  reconcile: ["Answers: how much credit can I take this month, and how much is stuck?", "Filter chips mirror the five classification buckets.", "Each row carries the agent's suggested action; click opens screen 3.", "Plain-language chat about this run."],
+  invoice: ["Side-by-side view shows exactly which field broke the match.", "Explainability: agent states its reasoning and the rules it tried, in order.", "Human picks the claim decision; agent's suggestion is preselected.", "Agent memory of supplier behaviour sets the follow-up tone."],
+  suppliers: ["Queue sorted by money at risk.", "Agent picks the tone; user can switch and the draft rewrites.", "Every draft explains its tone.", "Approval gate — nothing leaves without a click.", "Bulk approve only for low-risk polite reminders."],
+  report: ["One-page, printable report for the accountant or owner.", "Totals reconcile to the dashboard KPIs.", "Ranked chase list ties back to screen 4.", "Agent writes plain-language notes and caveats.", "Approval required before export; approval is logged."]
+};
+const SCREEN = { upload:"s-upload", reconcile:"s-reconcile", invoice:"s-invoice", suppliers:"s-suppliers", report:"s5" };
+const STEP = { upload:"upload", reconcile:"reconcile", invoice:"reconcile", suppliers:"suppliers", report:"report" };
+
+const $ = s => document.querySelector(s);
+const toast = msg => { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2200); };
+
+function show(name) {
+  if (!SCREEN[name]) name = "upload";
+  for (const [k, id] of Object.entries(SCREEN)) document.getElementById(id).hidden = k !== name;
+  document.querySelectorAll(".step").forEach(b => b.classList.toggle("on", b.dataset.go === STEP[name]));
+  $("#notes").innerHTML = NOTES[name].map((t, i) => `<li><span class="n">${i + 1}</span><span>${t}</span></li>`).join("");
+  if (location.hash.slice(1) !== name) history.replaceState(null, "", "#" + name);
+  window.scrollTo(0, 0);
+}
+document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (g) show(g.dataset.go); });
+window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+
+/* ---- 1 · Upload ---- */
+let have2B = false;
+document.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => $("#" + b.dataset.pick + "-file").click());
+$("#pr-file").onchange = e => { const f = e.target.files[0]; if (f) $("#pr-line").textContent = "✓ " + f.name; };
+$("#gb-file").onchange = e => { const f = e.target.files[0]; if (f) { $("#gb-line").textContent = "✓ " + f.name; have2B = true; } };
+$("#confirm-amt").onclick = () => { $("#confirm-amt").textContent = "Confirmed"; toast("Invoice value mapping confirmed"); };
+$("#sample").onclick = () => { $("#pr-line").textContent = "✓ purchase_register_nov.xlsx · 412 rows"; $("#gb-line").textContent = "✓ GSTR2B_nov_2026.json · 398 documents"; have2B = true; toast("Sample files loaded"); };
+$("#run").onclick = () => { if (!have2B) { toast("Add the GSTR-2B file, or use the sample files"); return; } show("reconcile"); };
+
+/* ---- 2 · Reconcile ---- */
+const ROWS = [
+  ["Shree Steel Traders", "24BBBBB1111B1Z2", "INV/0871", "04 Nov", "₹ 1,18,000", "₹ 1,06,200", "Amount mismatch", "₹ 1,800", "Chase · claim ₹ 16,200 now"],
+  ["Patel Packaging", "24CCCCC2222C1Z8", "PP-1142", "11 Nov", "₹ 64,900", "—", "Missing in 2B", "₹ 9,900", "Defer · late 3 months"],
+  ["Gujarat Chem Supplies", "24DDDDD3333D1Z4", "GCS/553", "15 Nov", "₹ 2,36,000", "₹ 2,36,000", "Wrong GSTIN", "₹ 36,000", "Confirm GSTIN with supplier"],
+  ["Mehta Logistics", "24EEEEE4444E1Z1", "ML-0098", "20 Nov", "—", "₹ 17,700", "Missing in books", "₹ 0", "Check with accounts"],
+  ["Rathod Electricals", "24FFFFF5555F1Z9", "RE/24/310", "22 Nov", "₹ 47,200", "₹ 47,200", "Matched (fuzzy)", "₹ 0", "Claim · matched at 94%"],
+  ["Agarwal Hardware", "24GGGGG6666G1Z3", "AH-7781", "27 Nov", "₹ 29,500", "—", "Missing in 2B", "₹ 4,500", "Polite reminder"],
+];
+let filt = "all";
+function drawRows() {
+  const q = $("#search").value.trim().toLowerCase();
+  const list = ROWS.filter(r => (filt === "all" || r[6] === filt) && (!q || (r[0] + r[1] + r[2]).toLowerCase().includes(q)));
+  $("#rows").innerHTML = list.map(r => `<tr>
+    <td><b>${r[0]}</b><br><span class="small">${r[1]}</span></td>
+    <td><button class="inv" data-inv="${r[2]}">${r[2]}</button><br><span class="small">${r[3]}</span></td>
+    <td style="white-space:nowrap">${r[4]}</td><td style="white-space:nowrap">${r[5]}</td>
+    <td><span class="pill ${r[6] === "Matched (fuzzy)" ? "out" : ""}">${r[6]}</span></td>
+    <td style="white-space:nowrap"><b>${r[7]}</b></td><td>${r[8]}</td></tr>`).join("") || `<tr><td colspan="7" class="small">No invoices match this search.</td></tr>`;
+  $("#showing").firstChild.textContent = `Showing ${list.length} of ${filt === "all" ? 51 : $(".chip.on").textContent.match(/\d+$/)[0]} · click an invoice for detail `;
+}
+$("#chips").onclick = e => { const c = e.target.closest(".chip"); if (!c) return; document.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === c)); filt = c.dataset.f; drawRows(); };
+$("#search").oninput = drawRows;
+$("#rows").onclick = e => {
+  const b = e.target.closest("[data-inv]"); if (!b) return;
+  if (b.dataset.inv === "INV/0871") show("invoice");
+  else if (b.dataset.inv === "GCS/553") { pick(0); show("suppliers"); }
+  else toast("The wireframe draws the detail screen for INV/0871 only");
+};
+$("#rerun").onclick = () => toast("Reconciliation re-run · same result");
+$("#export").onclick = () => download("november_2026_issues.csv",
+  [["Supplier", "GSTIN", "Invoice", "Date", "Books", "GSTR-2B", "Status", "ITC at risk", "Agent suggests"], ...ROWS].map(r => r.map(c => `"${c}"`).join(",")).join("\n"));
+$("#ask").onclick = () => { const q = $("#q").value.trim(); if (!q) return;
+  $("#answer").textContent = "In this wireframe demo the chat isn't connected, so it can only repeat the run summary: most of the ₹ 2.7 L at risk sits with 4 suppliers, and Gujarat Chem's ₹ 36,000 is the largest."; };
+
+/* ---- 3 · Invoice ---- */
+$("#choices").onchange = () => document.querySelectorAll(".choice").forEach(c => c.classList.toggle("on", c.querySelector("input").checked));
+$("#save-dec").onclick = () => toast("Decision saved: " + document.querySelector("input[name=dec]:checked").value);
+$("#draft-shree").onclick = () => { pick(2); show("suppliers"); };
+
+/* ---- 4 · Suppliers ---- */
+const DRAFTS = [
+  { name: "Gujarat Chem Supplies", amt: "₹ 36,000", line: "1 invoice · wrong GSTIN", tone: "Firm", greet: "Gujarat Chem team",
+    subj: "GSTIN correction needed – invoice GCS/553 (Nov 2026)",
+    fact: "Your invoice GCS/553 dated 15 Nov 2026 (₹ 2,36,000) shows your GSTIN as 24DDDDD3333D1Z4, but it was reported in our GSTR-2B under 24DDDDD3333D2Z3. Until the two match, we cannot safely claim the ITC of ₹ 36,000.",
+    ask: "Could you please confirm the correct GSTIN and issue a corrected invoice or amend your GSTR-1?",
+    why: "largest amount at risk this month, and a similar GSTIN error in August." },
+  { name: "Patel Packaging", amt: "₹ 31,200", line: "4 invoices · missing in 2B", tone: "Final reminder", greet: "Patel Packaging team",
+    subj: "4 invoices missing from GSTR-2B (Nov 2026)",
+    fact: "Four of your invoices to us, including PP-1142 dated 11 Nov 2026 (₹ 64,900), do not appear in our GSTR-2B. Together they carry ₹ 31,200 of ITC that we cannot claim until they are filed.",
+    ask: "Could you please file these invoices in your GSTR-1 and confirm once done?",
+    why: "invoices have been late 3 months in a row." },
+  { name: "Shree Steel Traders", amt: "₹ 1,800", line: "1 invoice · amount mismatch", tone: "Polite", greet: "Shree Steel Traders team",
+    subj: "Amount difference – invoice INV/24-25/0871 (Nov 2026)",
+    fact: "Your invoice INV/24-25/0871 dated 04 Nov 2026 shows a taxable value of ₹ 1,00,000, but GSTR-2B shows ₹ 90,000 for INV-871. The ₹ 1,800 GST difference cannot be claimed until the two match.",
+    ask: "Could you please check whether a credit note was issued, or correct the amount in your GSTR-1?",
+    why: "small amount, and they usually fix issues within 10 days." },
+  { name: "Agarwal Hardware", amt: "₹ 4,500", line: "1 invoice · missing in 2B", tone: "Polite", greet: "Agarwal Hardware team",
+    subj: "Invoice AH-7781 missing from GSTR-2B (Nov 2026)",
+    fact: "Your invoice AH-7781 dated 27 Nov 2026 (₹ 29,500) does not yet appear in our GSTR-2B, so we cannot claim its ITC of ₹ 4,500.",
+    ask: "Could you please include it in your next GSTR-1 filing?",
+    why: "first issue this year, and the invoice is recent." },
+];
+const OPEN = { Polite: "Hope you are well. A quick note about one of your invoices.\n\n", Firm: "", "Final reminder": "This is our final reminder about the invoices below.\n\n" };
+const CLOSE = { Polite: "Thank you for your help.", Firm: "", "Final reminder": "If we do not hear back this week, we will defer this credit and hold further orders for review." };
+let cur = 0, left = 19;
+function drawQueue() {
+  $("#queue").innerHTML = DRAFTS.map((d, i) => `<div class="qitem ${i === cur ? "on" : ""} ${d.done ? "done" : ""}" data-i="${i}">
+    <div class="t"><span>${d.name}</span><span>${d.amt}</span></div><div class="small">${d.line} · ${d.done || (d.tone === "Final reminder" ? "Final" : d.tone)}</div></div>`).join("");
+}
+function drawDraft() {
+  const d = DRAFTS[cur];
+  document.querySelectorAll(".tone").forEach(b => b.classList.toggle("on", b.dataset.t === d.tone));
+  $("#subj").textContent = d.subj;
+  $("#body").contentEditable = false; $("#edit").textContent = "Edit";
+  $("#body").textContent = `Dear ${d.greet},\n\n${OPEN[d.tone]}${d.fact}\n\n${d.ask}${CLOSE[d.tone] ? "\n\n" + CLOSE[d.tone] : ""}\n\nRegards,\nAccounts team`;
+  d.suggested = d.suggested || d.tone;
+  const short = t => t === "Final reminder" ? "Final" : t;
+  $("#why").textContent = d.tone === d.suggested ? `Why ${short(d.tone)}: ${d.why}`
+    : `You changed the tone to ${short(d.tone)}. The agent suggested ${short(d.suggested)}: ${d.why}`;
+  const sent = !!d.done; $("#send").disabled = sent; $("#skip").disabled = sent;
+}
+function pick(i) { cur = i; drawQueue(); drawDraft(); }
+function next() { const i = DRAFTS.findIndex((d, k) => k > cur && !d.done); const j = i >= 0 ? i : DRAFTS.findIndex(d => !d.done); if (j >= 0) pick(j); else drawQueue(); }
+$("#queue").onclick = e => { const q = e.target.closest("[data-i]"); if (q) pick(+q.dataset.i); };
+document.querySelectorAll(".tone").forEach(b => b.onclick = () => { DRAFTS[cur].suggested ||= DRAFTS[cur].tone; DRAFTS[cur].tone = b.dataset.t; drawQueue(); drawDraft(); });
+$("#edit").onclick = () => { const on = $("#body").contentEditable !== "true"; $("#body").contentEditable = on; $("#edit").textContent = on ? "Done editing" : "Edit"; if (on) $("#body").focus(); };
+$("#skip").onclick = () => { toast("Skipped " + DRAFTS[cur].name); next(); };
+$("#send").onclick = () => { DRAFTS[cur].done = "Approved"; left--; $("#drafts-left").textContent = `${left} drafts · nothing is sent until you approve it`; toast("Approved: " + DRAFTS[cur].name + " (demo — no email is actually sent)"); next(); };
+$("#bulk").onclick = () => { if ($("#bulk").disabled) return; let n = 0; DRAFTS.forEach(d => { if (d.tone === "Polite" && !d.done) { d.done = "Approved"; n++; } });
+  left -= 11; $("#drafts-left").textContent = `${left} drafts · nothing is sent until you approve it`; $("#bulk").disabled = true; drawQueue(); drawDraft(); toast("11 polite reminders approved (demo — nothing is sent)"); };
+
+/* ---- 5 · Report ---- */
+const ready = () => $("#approve").disabled = !($("#reviewer").value.trim() && $("#agree").checked);
+$("#reviewer").oninput = ready; $("#agree").onchange = ready;
+$("#approve").onclick = () => { const who = $("#reviewer").value.trim(); const when = new Date().toLocaleString("en-IN");
+  $("#rstatus").textContent = `Status: Approved by ${who} · ${when}`; $("#approve").disabled = true; $("#approve").textContent = "Approved"; toast("Report approved and logged"); };
+$("#pdf").onclick = () => window.print();
+$("#xls").onclick = () => download("itc_summary_nov_2026.csv",
+  [...document.querySelectorAll("#cat tr")].map(tr => [...tr.children].map(c => `"${c.textContent}"`).join(",")).join("\n"));
+
+function download(name, text) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + text], { type: "text/csv" })); a.download = name; a.click(); }
+
+drawRows(); pick(0); show(location.hash.slice(1) || "upload");
+</script>
+</body>
+</html>
