@@ -27,4 +27,4 @@ Until `js/config.js` is filled in, the login page says sign-in is not connected 
 
 ## Still to fill in
 
-The team name, booth number and contact email are dashed placeholders (`class="fill"`).
+The booth number and contact email are dashed placeholders (`class="fill"`).
