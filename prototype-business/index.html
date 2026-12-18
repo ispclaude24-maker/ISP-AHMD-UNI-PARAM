@@ -881,7 +881,15 @@ function loadSample(problem){
   readReg(csv); read2B(json);
 }
 function readReg(text){ try { S.reg = parseRegister(text); S.regErr = ""; } catch (e){ S.reg = null; S.regErr = e.message; } }
-function read2B(text){ try { S.g2b = parse2B(text); S.g2bErr = ""; } catch (e){ S.g2b = null; S.g2bErr = e.message; } }
+function read2B(text){ try { S.g2b = parse2B(text); S.g2bErr = ""; adoptCompany(S.g2b.gstin); } catch (e){ S.g2b = null; S.g2bErr = e.message; } }
+// An uploaded 2B for one of the sample businesses makes that business the company,
+// with its supplier emails and history, so downloaded sample files run like the built-in demos.
+function adoptCompany(gstin){
+  const key = Object.keys(DEMOS).find(k => DEMOS[k].company.gstin === gstin);
+  if (!key || key === S.demo) return;
+  sampleFor(key); S.demo = key; COMPANY = DEMOS[key].company;
+  try { const u = new URL(location.href); u.searchParams.set("demo", key); history.replaceState(null, "", u); } catch {}
+}
 function takeFile(kind, file){
   if (!file) return;
   if (kind === "reg"){ S.regName = file.name;

@@ -1,0 +1,501 @@
+{
+ "data": {
+  "gstin": "24AAFFN4410C1ZY",
+  "rtnprd": "112026",
+  "gendt": "14-12-2026",
+  "docdata": {
+   "b2b": [
+    {
+     "ctin": "24AAFCS1201K1ZR",
+     "trdnm": "Sarvoday Yarns",
+     "inv": [
+      {
+       "inum": "SY/510",
+       "dt": "01-11-2026",
+       "val": 50740,
+       "txval": 43000,
+       "igst": 0,
+       "cgst": 3870,
+       "sgst": 3870,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SY/517",
+       "dt": "22-11-2026",
+       "val": 38586,
+       "txval": 32700,
+       "igst": 0,
+       "cgst": 2943,
+       "sgst": 2943,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SY/524",
+       "dt": "15-11-2026",
+       "val": 54915,
+       "txval": 52300,
+       "igst": 0,
+       "cgst": 1307.5,
+       "sgst": 1307.5,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SY/531",
+       "dt": "08-11-2026",
+       "val": 11092,
+       "txval": 9400,
+       "igst": 0,
+       "cgst": 846,
+       "sgst": 846,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SY/538",
+       "dt": "01-11-2026",
+       "val": 25760,
+       "txval": 23000,
+       "igst": 0,
+       "cgst": 1380,
+       "sgst": 1380,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SY/545",
+       "dt": "22-11-2026",
+       "val": 8715,
+       "txval": 8300,
+       "igst": 0,
+       "cgst": 207.5,
+       "sgst": 207.5,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24AAGFK3302L1ZK",
+     "trdnm": "Kalindi Dyes",
+     "inv": [
+      {
+       "inum": "KD/511",
+       "dt": "08-11-2026",
+       "val": 52752,
+       "txval": 47100,
+       "igst": 0,
+       "cgst": 2826,
+       "sgst": 2826,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KD/518",
+       "dt": "01-11-2026",
+       "val": 59118,
+       "txval": 50100,
+       "igst": 0,
+       "cgst": 4509,
+       "sgst": 4509,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KD/525",
+       "dt": "22-11-2026",
+       "val": 52967.26,
+       "txval": 50445,
+       "igst": 0,
+       "cgst": 1261.13,
+       "sgst": 1261.13,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KD/532",
+       "dt": "15-11-2026",
+       "val": 57820,
+       "txval": 49000,
+       "igst": 0,
+       "cgst": 4410,
+       "sgst": 4410,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KD/539",
+       "dt": "08-11-2026",
+       "val": 42448,
+       "txval": 37900,
+       "igst": 0,
+       "cgst": 2274,
+       "sgst": 2274,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KD/546",
+       "dt": "01-11-2026",
+       "val": 26904,
+       "txval": 22800,
+       "igst": 0,
+       "cgst": 2052,
+       "sgst": 2052,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24AAHFA4403M1ZN",
+     "trdnm": "Arihant Packaging",
+     "inv": [
+      {
+       "inum": "AP/512",
+       "dt": "15-11-2026",
+       "val": 35175,
+       "txval": 33500,
+       "igst": 0,
+       "cgst": 837.5,
+       "sgst": 837.5,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "AP/519",
+       "dt": "08-11-2026",
+       "val": 14868,
+       "txval": 12600,
+       "igst": 0,
+       "cgst": 1134,
+       "sgst": 1134,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "AP/526",
+       "dt": "01-11-2026",
+       "val": 11655,
+       "txval": 11100,
+       "igst": 0,
+       "cgst": 277.5,
+       "sgst": 277.5,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "AP/533",
+       "dt": "22-11-2026",
+       "val": 29904,
+       "txval": 26700,
+       "igst": 0,
+       "cgst": 1602,
+       "sgst": 1602,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "AP/540",
+       "dt": "15-11-2026",
+       "val": 22624,
+       "txval": 20200,
+       "igst": 0,
+       "cgst": 1212,
+       "sgst": 1212,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "AP/547",
+       "dt": "08-11-2026",
+       "val": 51968,
+       "txval": 46400,
+       "igst": 0,
+       "cgst": 2784,
+       "sgst": 2784,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24AAJFM5504N1Z3",
+     "trdnm": "Mahavir Transport",
+     "inv": [
+      {
+       "inum": "MT/513",
+       "dt": "22-11-2026",
+       "val": 55696,
+       "txval": 47200,
+       "igst": 0,
+       "cgst": 4248,
+       "sgst": 4248,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "MT/520",
+       "dt": "15-11-2026",
+       "val": 57750,
+       "txval": 55000,
+       "igst": 0,
+       "cgst": 1375,
+       "sgst": 1375,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "MT/527",
+       "dt": "08-11-2026",
+       "val": 51212,
+       "txval": 43400,
+       "igst": 0,
+       "cgst": 3906,
+       "sgst": 3906,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "MT/534",
+       "dt": "01-11-2026",
+       "val": 18644,
+       "txval": 15800,
+       "igst": 0,
+       "cgst": 1422,
+       "sgst": 1422,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "MT/541",
+       "dt": "22-11-2026",
+       "val": 50150,
+       "txval": 42500,
+       "igst": 0,
+       "cgst": 3825,
+       "sgst": 3825,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "MT/548",
+       "dt": "15-11-2026",
+       "val": 70210,
+       "txval": 59500,
+       "igst": 0,
+       "cgst": 5355,
+       "sgst": 5355,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24AAKFV6605P1ZL",
+     "trdnm": "Vimal Threads",
+     "inv": [
+      {
+       "inum": "VT/514",
+       "dt": "01-11-2026",
+       "val": 32214,
+       "txval": 27300,
+       "igst": 0,
+       "cgst": 2457,
+       "sgst": 2457,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "VT/521",
+       "dt": "22-11-2026",
+       "val": 55545,
+       "txval": 52900,
+       "igst": 0,
+       "cgst": 1322.5,
+       "sgst": 1322.5,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "VT/528",
+       "dt": "15-11-2026",
+       "val": 68558,
+       "txval": 58100,
+       "igst": 0,
+       "cgst": 5229,
+       "sgst": 5229,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "VT/549",
+       "dt": "22-11-2026",
+       "val": 45076,
+       "txval": 38200,
+       "igst": 0,
+       "cgst": 3438,
+       "sgst": 3438,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24AALFS7706Q1ZH",
+     "trdnm": "Sunrise Electricals",
+     "inv": [
+      {
+       "inum": "SE/515",
+       "dt": "08-11-2026",
+       "val": 65490,
+       "txval": 55500,
+       "igst": 0,
+       "cgst": 4995,
+       "sgst": 4995,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SE/522",
+       "dt": "01-11-2026",
+       "val": 47672,
+       "txval": 40400,
+       "igst": 0,
+       "cgst": 3636,
+       "sgst": 3636,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SE/529",
+       "dt": "22-11-2026",
+       "val": 53336,
+       "txval": 45200,
+       "igst": 0,
+       "cgst": 4068,
+       "sgst": 4068,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SE/536",
+       "dt": "15-11-2026",
+       "val": 45076,
+       "txval": 38200,
+       "igst": 0,
+       "cgst": 3438,
+       "sgst": 3438,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SE/543",
+       "dt": "08-11-2026",
+       "val": 24675,
+       "txval": 23500,
+       "igst": 0,
+       "cgst": 587.5,
+       "sgst": 587.5,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SE/550",
+       "dt": "01-11-2026",
+       "val": 64176,
+       "txval": 57300,
+       "igst": 0,
+       "cgst": 3438,
+       "sgst": 3438,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "27AAMCK8807R1ZI",
+     "trdnm": "Konkan Fibres",
+     "inv": [
+      {
+       "inum": "KF/516",
+       "dt": "15-11-2026",
+       "val": 42105,
+       "txval": 40100,
+       "igst": 2005,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KF/523",
+       "dt": "08-11-2026",
+       "val": 55104,
+       "txval": 49200,
+       "igst": 5904,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KF/530",
+       "dt": "01-11-2026",
+       "val": 55460,
+       "txval": 47000,
+       "igst": 8460,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KF/537",
+       "dt": "22-11-2026",
+       "val": 20475,
+       "txval": 19500,
+       "igst": 975,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KF/544",
+       "dt": "15-11-2026",
+       "val": 50386,
+       "txval": 42700,
+       "igst": 7686,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    }
+   ],
+   "cdnr": [
+    {
+     "ctin": "24AAFCS1201K1ZR",
+     "trdnm": "Sarvoday Yarns",
+     "nt": [
+      {
+       "ntnum": "SY-CN-04",
+       "typ": "C",
+       "dt": "20-11-2026",
+       "val": 6720,
+       "txval": 6000,
+       "igst": 0,
+       "cgst": 360,
+       "sgst": 360,
+       "cess": 0
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,4061 @@
+{
+ "data": {
+  "gstin": "24AAACS4821K1ZG",
+  "rtnprd": "112026",
+  "gendt": "14-12-2026",
+  "docdata": {
+   "b2b": [
+    {
+     "ctin": "24AAGCA1029M1ZU",
+     "trdnm": "Ambica Steel Corp",
+     "inv": [
+      {
+       "inum": "ASC/2100",
+       "dt": "14-11-2026",
+       "val": 38350,
+       "txval": 32500,
+       "igst": 0,
+       "cgst": 2925,
+       "sgst": 2925,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "ASC/2114",
+       "dt": "20-11-2026",
+       "val": 67850,
+       "txval": 57500,
+       "igst": 0,
+       "cgst": 5175,
+       "sgst": 5175,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "ASC/2128",
+       "dt": "20-11-2026",
+       "val": 45570,
+       "txval": 43400,
+       "igst": 0,
+       "cgst": 1085,
+       "sgst": 1085,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "ASC/2142",
+       "dt": "07-11-2026",
+       "val": 27022,
+       "txval": 22900,
+       "igst": 0,
+       "cgst": 2061,
+       "sgst": 2061,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "ASC/2156",
+       "dt": "23-11-2026",
+       "val": 17464,
+       "txval": 14800,
+       "igst": 0,
+       "cgst": 1332,
+       "sgst": 1332,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "ASC/2170",
+       "dt": "08-11-2026",
+       "val": 19005,
+       "txval": 18100,
+       "igst": 0,
+       "cgst": 452.5,
+       "sgst": 452.5,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "ASC/2184",
+       "dt": "27-11-2026",
+       "val": 45548,
+       "txval": 38600,
+       "igst": 0,
+       "cgst": 3474,
+       "sgst": 3474,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "ASC/2198",
+       "dt": "14-11-2026",
+       "val": 8850,
+       "txval": 7500,
+       "igst": 0,
+       "cgst": 675,
+       "sgst": 675,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "ASC/2212",
+       "dt": "04-11-2026",
+       "val": 12154,
+       "txval": 10300,
+       "igst": 0,
+       "cgst": 927,
+       "sgst": 927,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "ASC/2226",
+       "dt": "22-11-2026",
+       "val": 7431.64,
+       "txval": 6298,
+       "igst": 0,
+       "cgst": 566.82,
+       "sgst": 566.82,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "ASC/2240",
+       "dt": "26-11-2026",
+       "val": 17582,
+       "txval": 14900,
+       "igst": 0,
+       "cgst": 1341,
+       "sgst": 1341,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "ASC/2254",
+       "dt": "25-11-2026",
+       "val": 21240,
+       "txval": 18000,
+       "igst": 0,
+       "cgst": 1620,
+       "sgst": 1620,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "ASC/2268",
+       "dt": "16-11-2026",
+       "val": 43680,
+       "txval": 39000,
+       "igst": 0,
+       "cgst": 2340,
+       "sgst": 2340,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "ASC/2282",
+       "dt": "06-11-2026",
+       "val": 8024,
+       "txval": 6800,
+       "igst": 0,
+       "cgst": 612,
+       "sgst": 612,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "ASC/2296",
+       "dt": "16-11-2026",
+       "val": 50268,
+       "txval": 42600,
+       "igst": 0,
+       "cgst": 3834,
+       "sgst": 3834,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "ASC/2310",
+       "dt": "07-11-2026",
+       "val": 40946,
+       "txval": 34700,
+       "igst": 0,
+       "cgst": 3123,
+       "sgst": 3123,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "ASC/2324",
+       "dt": "14-11-2026",
+       "val": 53760,
+       "txval": 42000,
+       "igst": 0,
+       "cgst": 5880,
+       "sgst": 5880,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "ASC/2338",
+       "dt": "21-11-2026",
+       "val": 45076,
+       "txval": 38200,
+       "igst": 0,
+       "cgst": 3438,
+       "sgst": 3438,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "ASC/2352",
+       "dt": "18-11-2026",
+       "val": 49560,
+       "txval": 42000,
+       "igst": 0,
+       "cgst": 3780,
+       "sgst": 3780,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "ASC/2366",
+       "dt": "23-11-2026",
+       "val": 54988,
+       "txval": 46600,
+       "igst": 0,
+       "cgst": 4194,
+       "sgst": 4194,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "ASC/2380",
+       "dt": "11-11-2026",
+       "val": 42834,
+       "txval": 36300,
+       "igst": 0,
+       "cgst": 3267,
+       "sgst": 3267,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "ASC/2394",
+       "dt": "13-11-2026",
+       "val": 45548,
+       "txval": 38600,
+       "igst": 0,
+       "cgst": 3474,
+       "sgst": 3474,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "ASC/2408",
+       "dt": "24-11-2026",
+       "val": 41890,
+       "txval": 35500,
+       "igst": 0,
+       "cgst": 3195,
+       "sgst": 3195,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "ASC/2422",
+       "dt": "03-11-2026",
+       "val": 44368,
+       "txval": 37600,
+       "igst": 0,
+       "cgst": 3384,
+       "sgst": 3384,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "ASC/2436",
+       "dt": "03-11-2026",
+       "val": 54096,
+       "txval": 48300,
+       "igst": 0,
+       "cgst": 2898,
+       "sgst": 2898,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "ASC/2450",
+       "dt": "18-11-2026",
+       "val": 17152,
+       "txval": 13400,
+       "igst": 0,
+       "cgst": 1876,
+       "sgst": 1876,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24AACFB2231L1ZV",
+     "trdnm": "Bharat Plastics",
+     "inv": [
+      {
+       "inum": "BP/2101",
+       "dt": "16-11-2026",
+       "val": 25488,
+       "txval": 21600,
+       "igst": 0,
+       "cgst": 1944,
+       "sgst": 1944,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BP/2115",
+       "dt": "15-11-2026",
+       "val": 37288,
+       "txval": 31600,
+       "igst": 0,
+       "cgst": 2844,
+       "sgst": 2844,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BP/2129",
+       "dt": "04-11-2026",
+       "val": 54752,
+       "txval": 46400,
+       "igst": 0,
+       "cgst": 4176,
+       "sgst": 4176,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BP/2143",
+       "dt": "21-11-2026",
+       "val": 66434,
+       "txval": 56300,
+       "igst": 0,
+       "cgst": 5067,
+       "sgst": 5067,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BP/2157",
+       "dt": "05-11-2026",
+       "val": 41772,
+       "txval": 35400,
+       "igst": 0,
+       "cgst": 3186,
+       "sgst": 3186,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BP/2171",
+       "dt": "06-11-2026",
+       "val": 34692,
+       "txval": 29400,
+       "igst": 0,
+       "cgst": 2646,
+       "sgst": 2646,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BP/2185",
+       "dt": "14-11-2026",
+       "val": 52021.48,
+       "txval": 44086,
+       "igst": 0,
+       "cgst": 3967.74,
+       "sgst": 3967.74,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BP/2199",
+       "dt": "18-11-2026",
+       "val": 13806,
+       "txval": 11700,
+       "igst": 0,
+       "cgst": 1053,
+       "sgst": 1053,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BP/2213",
+       "dt": "17-11-2026",
+       "val": 56168,
+       "txval": 47600,
+       "igst": 0,
+       "cgst": 4284,
+       "sgst": 4284,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BP/2227",
+       "dt": "12-11-2026",
+       "val": 48498,
+       "txval": 41100,
+       "igst": 0,
+       "cgst": 3699,
+       "sgst": 3699,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BP/2241",
+       "dt": "20-11-2026",
+       "val": 17700,
+       "txval": 15000,
+       "igst": 0,
+       "cgst": 1350,
+       "sgst": 1350,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BP/2255",
+       "dt": "17-11-2026",
+       "val": 29618,
+       "txval": 25100,
+       "igst": 0,
+       "cgst": 2259,
+       "sgst": 2259,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BP/2269",
+       "dt": "06-11-2026",
+       "val": 34944,
+       "txval": 31200,
+       "igst": 0,
+       "cgst": 1872,
+       "sgst": 1872,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BP/2283",
+       "dt": "27-11-2026",
+       "val": 20736,
+       "txval": 16200,
+       "igst": 0,
+       "cgst": 2268,
+       "sgst": 2268,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BP/2297",
+       "dt": "05-11-2026",
+       "val": 53100,
+       "txval": 45000,
+       "igst": 0,
+       "cgst": 4050,
+       "sgst": 4050,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BP/2311",
+       "dt": "07-11-2026",
+       "val": 13568,
+       "txval": 10600,
+       "igst": 0,
+       "cgst": 1484,
+       "sgst": 1484,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BP/2325",
+       "dt": "27-11-2026",
+       "val": 53454,
+       "txval": 45300,
+       "igst": 0,
+       "cgst": 4077,
+       "sgst": 4077,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BP/2339",
+       "dt": "06-11-2026",
+       "val": 61832,
+       "txval": 52400,
+       "igst": 0,
+       "cgst": 4716,
+       "sgst": 4716,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BP/2353",
+       "dt": "12-11-2026",
+       "val": 61124,
+       "txval": 51800,
+       "igst": 0,
+       "cgst": 4662,
+       "sgst": 4662,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BP/2367",
+       "dt": "24-11-2026",
+       "val": 48734,
+       "txval": 41300,
+       "igst": 0,
+       "cgst": 3717,
+       "sgst": 3717,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BP/2381",
+       "dt": "11-11-2026",
+       "val": 11312,
+       "txval": 10100,
+       "igst": 0,
+       "cgst": 606,
+       "sgst": 606,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BP/2395",
+       "dt": "26-11-2026",
+       "val": 58646,
+       "txval": 49700,
+       "igst": 0,
+       "cgst": 4473,
+       "sgst": 4473,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BP/2409",
+       "dt": "20-11-2026",
+       "val": 32130,
+       "txval": 30600,
+       "igst": 0,
+       "cgst": 765,
+       "sgst": 765,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BP/2423",
+       "dt": "25-11-2026",
+       "val": 57584,
+       "txval": 48800,
+       "igst": 0,
+       "cgst": 4392,
+       "sgst": 4392,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BP/2437",
+       "dt": "23-11-2026",
+       "val": 34304,
+       "txval": 26800,
+       "igst": 0,
+       "cgst": 3752,
+       "sgst": 3752,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BP/2451",
+       "dt": "10-11-2026",
+       "val": 40880,
+       "txval": 36500,
+       "igst": 0,
+       "cgst": 2190,
+       "sgst": 2190,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BP/2207",
+       "dt": "09-11-2026",
+       "val": 27140,
+       "txval": 23000,
+       "igst": 0,
+       "cgst": 2070,
+       "sgst": 2070,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "27AADCD5512P1ZE",
+     "trdnm": "Deccan Bearings",
+     "inv": [
+      {
+       "inum": "DB/2102",
+       "dt": "12-11-2026",
+       "val": 16874,
+       "txval": 14300,
+       "igst": 2574,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "DB/2116",
+       "dt": "25-11-2026",
+       "val": 29400,
+       "txval": 28000,
+       "igst": 1400,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "DB/2130",
+       "dt": "23-11-2026",
+       "val": 70784,
+       "txval": 55300,
+       "igst": 15484,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "DB/2144",
+       "dt": "04-11-2026",
+       "val": 32943.24,
+       "txval": 27918,
+       "igst": 5025.24,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "DB/2158",
+       "dt": "05-11-2026",
+       "val": 20178,
+       "txval": 17100,
+       "igst": 3078,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "DB/2172",
+       "dt": "26-11-2026",
+       "val": 32368,
+       "txval": 28900,
+       "igst": 3468,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "DB/2186",
+       "dt": "17-11-2026",
+       "val": 19264,
+       "txval": 17200,
+       "igst": 2064,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "DB/2200",
+       "dt": "28-11-2026",
+       "val": 32144,
+       "txval": 28700,
+       "igst": 3444,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "DB/2214",
+       "dt": "20-11-2026",
+       "val": 26314,
+       "txval": 22300,
+       "igst": 4014,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "DB/2228",
+       "dt": "09-11-2026",
+       "val": 47672,
+       "txval": 40400,
+       "igst": 7272,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "DB/2242",
+       "dt": "22-11-2026",
+       "val": 67378,
+       "txval": 57100,
+       "igst": 10278,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "DB/2256",
+       "dt": "17-11-2026",
+       "val": 32568,
+       "txval": 27600,
+       "igst": 4968,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "DB/2270",
+       "dt": "28-11-2026",
+       "val": 50268,
+       "txval": 42600,
+       "igst": 7668,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "DB/2284",
+       "dt": "05-11-2026",
+       "val": 48512,
+       "txval": 37900,
+       "igst": 10612,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "DB/2298",
+       "dt": "03-11-2026",
+       "val": 27258,
+       "txval": 23100,
+       "igst": 4158,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "DB/2312",
+       "dt": "28-11-2026",
+       "val": 28792,
+       "txval": 24400,
+       "igst": 4392,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "DB/2326",
+       "dt": "11-11-2026",
+       "val": 14514,
+       "txval": 12300,
+       "igst": 2214,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "DB/2340",
+       "dt": "12-11-2026",
+       "val": 26544,
+       "txval": 23700,
+       "igst": 2844,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "DB/2354",
+       "dt": "15-11-2026",
+       "val": 51684,
+       "txval": 43800,
+       "igst": 7884,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "DB/2368",
+       "dt": "21-11-2026",
+       "val": 9794,
+       "txval": 8300,
+       "igst": 1494,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "DB/2382",
+       "dt": "27-11-2026",
+       "val": 52608,
+       "txval": 41100,
+       "igst": 11508,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "DB/2396",
+       "dt": "07-11-2026",
+       "val": 58056,
+       "txval": 49200,
+       "igst": 8856,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "DB/2410",
+       "dt": "06-11-2026",
+       "val": 65844,
+       "txval": 55800,
+       "igst": 10044,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "DB/2424",
+       "dt": "28-11-2026",
+       "val": 34220,
+       "txval": 29000,
+       "igst": 5220,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "DB/2438",
+       "dt": "27-11-2026",
+       "val": 9765,
+       "txval": 9300,
+       "igst": 465,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24AAEFE7781Q1ZR",
+     "trdnm": "Excel Fasteners",
+     "inv": [
+      {
+       "inum": "EF/2103",
+       "dt": "23-11-2026",
+       "val": 43036.96,
+       "txval": 36472,
+       "igst": 0,
+       "cgst": 3282.48,
+       "sgst": 3282.48,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "EF/2117",
+       "dt": "23-11-2026",
+       "val": 63248,
+       "txval": 53600,
+       "igst": 0,
+       "cgst": 4824,
+       "sgst": 4824,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "EF/2131",
+       "dt": "16-11-2026",
+       "val": 35046,
+       "txval": 29700,
+       "igst": 0,
+       "cgst": 2673,
+       "sgst": 2673,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "EF/2145",
+       "dt": "15-11-2026",
+       "val": 55552,
+       "txval": 43400,
+       "igst": 0,
+       "cgst": 6076,
+       "sgst": 6076,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "EF/2159",
+       "dt": "27-11-2026",
+       "val": 13098,
+       "txval": 11100,
+       "igst": 0,
+       "cgst": 999,
+       "sgst": 999,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "EF/2173",
+       "dt": "16-11-2026",
+       "val": 17115,
+       "txval": 16300,
+       "igst": 0,
+       "cgst": 407.5,
+       "sgst": 407.5,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "EF/2187",
+       "dt": "10-11-2026",
+       "val": 20384,
+       "txval": 18200,
+       "igst": 0,
+       "cgst": 1092,
+       "sgst": 1092,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "EF/2201",
+       "dt": "23-11-2026",
+       "val": 50268,
+       "txval": 42600,
+       "igst": 0,
+       "cgst": 3834,
+       "sgst": 3834,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "EF/2215",
+       "dt": "17-11-2026",
+       "val": 50740,
+       "txval": 43000,
+       "igst": 0,
+       "cgst": 3870,
+       "sgst": 3870,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "EF/2229",
+       "dt": "02-11-2026",
+       "val": 60888,
+       "txval": 51600,
+       "igst": 0,
+       "cgst": 4644,
+       "sgst": 4644,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "EF/2243",
+       "dt": "15-11-2026",
+       "val": 45248,
+       "txval": 40400,
+       "igst": 0,
+       "cgst": 2424,
+       "sgst": 2424,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "EF/2257",
+       "dt": "20-11-2026",
+       "val": 15930,
+       "txval": 13500,
+       "igst": 0,
+       "cgst": 1215,
+       "sgst": 1215,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "EF/2271",
+       "dt": "19-11-2026",
+       "val": 24192,
+       "txval": 21600,
+       "igst": 0,
+       "cgst": 1296,
+       "sgst": 1296,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "EF/2285",
+       "dt": "02-11-2026",
+       "val": 7434,
+       "txval": 6300,
+       "igst": 0,
+       "cgst": 567,
+       "sgst": 567,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "EF/2299",
+       "dt": "28-11-2026",
+       "val": 66176,
+       "txval": 51700,
+       "igst": 0,
+       "cgst": 7238,
+       "sgst": 7238,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "EF/2313",
+       "dt": "23-11-2026",
+       "val": 13216,
+       "txval": 11200,
+       "igst": 0,
+       "cgst": 1008,
+       "sgst": 1008,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "EF/2327",
+       "dt": "11-11-2026",
+       "val": 32332,
+       "txval": 27400,
+       "igst": 0,
+       "cgst": 2466,
+       "sgst": 2466,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "EF/2341",
+       "dt": "13-11-2026",
+       "val": 52038,
+       "txval": 44100,
+       "igst": 0,
+       "cgst": 3969,
+       "sgst": 3969,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "EF/2355",
+       "dt": "04-11-2026",
+       "val": 16695,
+       "txval": 15900,
+       "igst": 0,
+       "cgst": 397.5,
+       "sgst": 397.5,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "EF/2369",
+       "dt": "15-11-2026",
+       "val": 48000,
+       "txval": 37500,
+       "igst": 0,
+       "cgst": 5250,
+       "sgst": 5250,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "EF/2383",
+       "dt": "15-11-2026",
+       "val": 54495,
+       "txval": 51900,
+       "igst": 0,
+       "cgst": 1297.5,
+       "sgst": 1297.5,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "EF/2397",
+       "dt": "27-11-2026",
+       "val": 10395,
+       "txval": 9900,
+       "igst": 0,
+       "cgst": 247.5,
+       "sgst": 247.5,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "EF/2411",
+       "dt": "21-11-2026",
+       "val": 16590,
+       "txval": 15800,
+       "igst": 0,
+       "cgst": 395,
+       "sgst": 395,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "EF/2425",
+       "dt": "08-11-2026",
+       "val": 14396,
+       "txval": 12200,
+       "igst": 0,
+       "cgst": 1098,
+       "sgst": 1098,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "EF/2439",
+       "dt": "18-11-2026",
+       "val": 24072,
+       "txval": 20400,
+       "igst": 0,
+       "cgst": 1836,
+       "sgst": 1836,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24AAGFG3302R1ZC",
+     "trdnm": "Ganesh Paints",
+     "inv": [
+      {
+       "inum": "GP/2104",
+       "dt": "12-11-2026",
+       "val": 54544,
+       "txval": 48700,
+       "igst": 0,
+       "cgst": 2922,
+       "sgst": 2922,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GP/2118",
+       "dt": "05-11-2026",
+       "val": 19635,
+       "txval": 18700,
+       "igst": 0,
+       "cgst": 467.5,
+       "sgst": 467.5,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GP/2132",
+       "dt": "11-11-2026",
+       "val": 13806,
+       "txval": 11700,
+       "igst": 0,
+       "cgst": 1053,
+       "sgst": 1053,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GP/2146",
+       "dt": "09-11-2026",
+       "val": 36934,
+       "txval": 31300,
+       "igst": 0,
+       "cgst": 2817,
+       "sgst": 2817,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GP/2160",
+       "dt": "20-11-2026",
+       "val": 40592,
+       "txval": 34400,
+       "igst": 0,
+       "cgst": 3096,
+       "sgst": 3096,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GP/2174",
+       "dt": "19-11-2026",
+       "val": 23718,
+       "txval": 20100,
+       "igst": 0,
+       "cgst": 1809,
+       "sgst": 1809,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GP/2188",
+       "dt": "16-11-2026",
+       "val": 50032,
+       "txval": 42400,
+       "igst": 0,
+       "cgst": 3816,
+       "sgst": 3816,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GP/2202",
+       "dt": "11-11-2026",
+       "val": 23364,
+       "txval": 19800,
+       "igst": 0,
+       "cgst": 1782,
+       "sgst": 1782,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GP/2216",
+       "dt": "17-11-2026",
+       "val": 47318,
+       "txval": 40100,
+       "igst": 0,
+       "cgst": 3609,
+       "sgst": 3609,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GP/2230",
+       "dt": "01-11-2026",
+       "val": 44250,
+       "txval": 37500,
+       "igst": 0,
+       "cgst": 3375,
+       "sgst": 3375,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GP/2244",
+       "dt": "15-11-2026",
+       "val": 40320,
+       "txval": 36000,
+       "igst": 0,
+       "cgst": 2160,
+       "sgst": 2160,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GP/2258",
+       "dt": "28-11-2026",
+       "val": 23808,
+       "txval": 18600,
+       "igst": 0,
+       "cgst": 2604,
+       "sgst": 2604,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GP/2272",
+       "dt": "21-11-2026",
+       "val": 44486,
+       "txval": 37700,
+       "igst": 0,
+       "cgst": 3393,
+       "sgst": 3393,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GP/2286",
+       "dt": "10-11-2026",
+       "val": 49152,
+       "txval": 38400,
+       "igst": 0,
+       "cgst": 5376,
+       "sgst": 5376,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GP/2300",
+       "dt": "27-11-2026",
+       "val": 23482,
+       "txval": 19900,
+       "igst": 0,
+       "cgst": 1791,
+       "sgst": 1791,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GP/2314",
+       "dt": "07-11-2026",
+       "val": 13552,
+       "txval": 12100,
+       "igst": 0,
+       "cgst": 726,
+       "sgst": 726,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GP/2328",
+       "dt": "09-11-2026",
+       "val": 50176,
+       "txval": 44800,
+       "igst": 0,
+       "cgst": 2688,
+       "sgst": 2688,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GP/2342",
+       "dt": "06-11-2026",
+       "val": 34338,
+       "txval": 29100,
+       "igst": 0,
+       "cgst": 2619,
+       "sgst": 2619,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GP/2356",
+       "dt": "15-11-2026",
+       "val": 60144,
+       "txval": 53700,
+       "igst": 0,
+       "cgst": 3222,
+       "sgst": 3222,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GP/2370",
+       "dt": "01-11-2026",
+       "val": 58880,
+       "txval": 46000,
+       "igst": 0,
+       "cgst": 6440,
+       "sgst": 6440,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GP/2384",
+       "dt": "23-11-2026",
+       "val": 51920,
+       "txval": 44000,
+       "igst": 0,
+       "cgst": 3960,
+       "sgst": 3960,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GP/2398",
+       "dt": "11-11-2026",
+       "val": 51200,
+       "txval": 40000,
+       "igst": 0,
+       "cgst": 5600,
+       "sgst": 5600,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GP/2412",
+       "dt": "26-11-2026",
+       "val": 58646,
+       "txval": 49700,
+       "igst": 0,
+       "cgst": 4473,
+       "sgst": 4473,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GP/2426",
+       "dt": "12-11-2026",
+       "val": 11392,
+       "txval": 8900,
+       "igst": 0,
+       "cgst": 1246,
+       "sgst": 1246,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GP/2440",
+       "dt": "03-11-2026",
+       "val": 53218,
+       "txval": 45100,
+       "igst": 0,
+       "cgst": 4059,
+       "sgst": 4059,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24AAHCH9913S1ZT",
+     "trdnm": "Hindustan Wires",
+     "inv": [
+      {
+       "inum": "HW/2105",
+       "dt": "02-11-2026",
+       "val": 18644,
+       "txval": 15800,
+       "igst": 0,
+       "cgst": 1422,
+       "sgst": 1422,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "HW/2119",
+       "dt": "25-11-2026",
+       "val": 42210,
+       "txval": 40200,
+       "igst": 0,
+       "cgst": 1005,
+       "sgst": 1005,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "HW/2133",
+       "dt": "20-11-2026",
+       "val": 71424,
+       "txval": 55800,
+       "igst": 0,
+       "cgst": 7812,
+       "sgst": 7812,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "HW/2147",
+       "dt": "11-11-2026",
+       "val": 34688,
+       "txval": 27100,
+       "igst": 0,
+       "cgst": 3794,
+       "sgst": 3794,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "HW/2161",
+       "dt": "02-11-2026",
+       "val": 63744,
+       "txval": 49800,
+       "igst": 0,
+       "cgst": 6972,
+       "sgst": 6972,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "HW/2175",
+       "dt": "21-11-2026",
+       "val": 35968,
+       "txval": 28100,
+       "igst": 0,
+       "cgst": 3934,
+       "sgst": 3934,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "HW/2189",
+       "dt": "04-11-2026",
+       "val": 18944,
+       "txval": 14800,
+       "igst": 0,
+       "cgst": 2072,
+       "sgst": 2072,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "HW/2203",
+       "dt": "09-11-2026",
+       "val": 14278,
+       "txval": 12100,
+       "igst": 0,
+       "cgst": 1089,
+       "sgst": 1089,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "HW/2217",
+       "dt": "26-11-2026",
+       "val": 37878,
+       "txval": 32100,
+       "igst": 0,
+       "cgst": 2889,
+       "sgst": 2889,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "HW/2231",
+       "dt": "20-11-2026",
+       "val": 46138,
+       "txval": 39100,
+       "igst": 0,
+       "cgst": 3519,
+       "sgst": 3519,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "HW/2245",
+       "dt": "25-11-2026",
+       "val": 39412,
+       "txval": 33400,
+       "igst": 0,
+       "cgst": 3006,
+       "sgst": 3006,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "HW/2259",
+       "dt": "22-11-2026",
+       "val": 17464,
+       "txval": 14800,
+       "igst": 0,
+       "cgst": 1332,
+       "sgst": 1332,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "HW/2273",
+       "dt": "15-11-2026",
+       "val": 32032,
+       "txval": 28600,
+       "igst": 0,
+       "cgst": 1716,
+       "sgst": 1716,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "HW/2287",
+       "dt": "10-11-2026",
+       "val": 8960,
+       "txval": 8000,
+       "igst": 0,
+       "cgst": 480,
+       "sgst": 480,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "HW/2301",
+       "dt": "27-11-2026",
+       "val": 36176,
+       "txval": 32300,
+       "igst": 0,
+       "cgst": 1938,
+       "sgst": 1938,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "HW/2315",
+       "dt": "08-11-2026",
+       "val": 46846,
+       "txval": 39700,
+       "igst": 0,
+       "cgst": 3573,
+       "sgst": 3573,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "HW/2329",
+       "dt": "21-11-2026",
+       "val": 54280,
+       "txval": 46000,
+       "igst": 0,
+       "cgst": 4140,
+       "sgst": 4140,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "HW/2343",
+       "dt": "20-11-2026",
+       "val": 38752,
+       "txval": 34600,
+       "igst": 0,
+       "cgst": 2076,
+       "sgst": 2076,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "HW/2357",
+       "dt": "20-11-2026",
+       "val": 50512,
+       "txval": 45100,
+       "igst": 0,
+       "cgst": 2706,
+       "sgst": 2706,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "HW/2371",
+       "dt": "25-11-2026",
+       "val": 65726,
+       "txval": 55700,
+       "igst": 0,
+       "cgst": 5013,
+       "sgst": 5013,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "HW/2385",
+       "dt": "23-11-2026",
+       "val": 30555,
+       "txval": 29100,
+       "igst": 0,
+       "cgst": 727.5,
+       "sgst": 727.5,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "HW/2399",
+       "dt": "24-11-2026",
+       "val": 28000,
+       "txval": 25000,
+       "igst": 0,
+       "cgst": 1500,
+       "sgst": 1500,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "HW/2413",
+       "dt": "15-11-2026",
+       "val": 50858,
+       "txval": 43100,
+       "igst": 0,
+       "cgst": 3879,
+       "sgst": 3879,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "HW/2427",
+       "dt": "21-11-2026",
+       "val": 59826,
+       "txval": 50700,
+       "igst": 0,
+       "cgst": 4563,
+       "sgst": 4563,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "HW/2441",
+       "dt": "07-11-2026",
+       "val": 44958,
+       "txval": 38100,
+       "igst": 0,
+       "cgst": 3429,
+       "sgst": 3429,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24AAJFJ4420T1ZX",
+     "trdnm": "Jay Ambe Transport",
+     "inv": [
+      {
+       "inum": "JAT/2106",
+       "dt": "21-11-2026",
+       "val": 43424,
+       "txval": 36800,
+       "igst": 0,
+       "cgst": 3312,
+       "sgst": 3312,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "JAT/2120",
+       "dt": "17-11-2026",
+       "val": 50622,
+       "txval": 42900,
+       "igst": 0,
+       "cgst": 3861,
+       "sgst": 3861,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "JAT/2134",
+       "dt": "14-11-2026",
+       "val": 14464,
+       "txval": 11300,
+       "igst": 0,
+       "cgst": 1582,
+       "sgst": 1582,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "JAT/2148",
+       "dt": "05-11-2026",
+       "val": 44688,
+       "txval": 39900,
+       "igst": 0,
+       "cgst": 2394,
+       "sgst": 2394,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "JAT/2162",
+       "dt": "27-11-2026",
+       "val": 60652,
+       "txval": 51400,
+       "igst": 0,
+       "cgst": 4626,
+       "sgst": 4626,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "JAT/2176",
+       "dt": "01-11-2026",
+       "val": 23625,
+       "txval": 22500,
+       "igst": 0,
+       "cgst": 562.5,
+       "sgst": 562.5,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "JAT/2190",
+       "dt": "15-11-2026",
+       "val": 37590,
+       "txval": 35800,
+       "igst": 0,
+       "cgst": 895,
+       "sgst": 895,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "JAT/2204",
+       "dt": "13-11-2026",
+       "val": 29736,
+       "txval": 25200,
+       "igst": 0,
+       "cgst": 2268,
+       "sgst": 2268,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "JAT/2218",
+       "dt": "22-11-2026",
+       "val": 61478,
+       "txval": 52100,
+       "igst": 0,
+       "cgst": 4689,
+       "sgst": 4689,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "JAT/2232",
+       "dt": "23-11-2026",
+       "val": 17936,
+       "txval": 15200,
+       "igst": 0,
+       "cgst": 1368,
+       "sgst": 1368,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "JAT/2246",
+       "dt": "04-11-2026",
+       "val": 24360,
+       "txval": 23200,
+       "igst": 0,
+       "cgst": 580,
+       "sgst": 580,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "JAT/2260",
+       "dt": "26-11-2026",
+       "val": 19456,
+       "txval": 15200,
+       "igst": 0,
+       "cgst": 2128,
+       "sgst": 2128,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "JAT/2274",
+       "dt": "15-11-2026",
+       "val": 32922,
+       "txval": 27900,
+       "igst": 0,
+       "cgst": 2511,
+       "sgst": 2511,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "JAT/2288",
+       "dt": "20-11-2026",
+       "val": 15435,
+       "txval": 14700,
+       "igst": 0,
+       "cgst": 367.5,
+       "sgst": 367.5,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "JAT/2302",
+       "dt": "12-11-2026",
+       "val": 36480,
+       "txval": 28500,
+       "igst": 0,
+       "cgst": 3990,
+       "sgst": 3990,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "JAT/2316",
+       "dt": "11-11-2026",
+       "val": 45150,
+       "txval": 43000,
+       "igst": 0,
+       "cgst": 1075,
+       "sgst": 1075,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "JAT/2330",
+       "dt": "16-11-2026",
+       "val": 57120,
+       "txval": 51000,
+       "igst": 0,
+       "cgst": 3060,
+       "sgst": 3060,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "JAT/2344",
+       "dt": "27-11-2026",
+       "val": 42244,
+       "txval": 35800,
+       "igst": 0,
+       "cgst": 3222,
+       "sgst": 3222,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "JAT/2358",
+       "dt": "15-11-2026",
+       "val": 39176,
+       "txval": 33200,
+       "igst": 0,
+       "cgst": 2988,
+       "sgst": 2988,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "JAT/2372",
+       "dt": "25-11-2026",
+       "val": 50622,
+       "txval": 42900,
+       "igst": 0,
+       "cgst": 3861,
+       "sgst": 3861,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "JAT/2386",
+       "dt": "27-11-2026",
+       "val": 41536,
+       "txval": 35200,
+       "igst": 0,
+       "cgst": 3168,
+       "sgst": 3168,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "JAT/2400",
+       "dt": "02-11-2026",
+       "val": 8378,
+       "txval": 7100,
+       "igst": 0,
+       "cgst": 639,
+       "sgst": 639,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "JAT/2414",
+       "dt": "19-11-2026",
+       "val": 64848,
+       "txval": 57900,
+       "igst": 0,
+       "cgst": 3474,
+       "sgst": 3474,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "JAT/2428",
+       "dt": "10-11-2026",
+       "val": 49206,
+       "txval": 41700,
+       "igst": 0,
+       "cgst": 3753,
+       "sgst": 3753,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "JAT/2442",
+       "dt": "26-11-2026",
+       "val": 9765,
+       "txval": 9300,
+       "igst": 0,
+       "cgst": 232.5,
+       "sgst": 232.5,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "29AAKCK6658U1Z5",
+     "trdnm": "Kaveri Lubricants",
+     "inv": [
+      {
+       "inum": "KL/2107",
+       "dt": "04-11-2026",
+       "val": 28556,
+       "txval": 24200,
+       "igst": 4356,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KL/2121",
+       "dt": "22-11-2026",
+       "val": 64074,
+       "txval": 54300,
+       "igst": 9774,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KL/2135",
+       "dt": "08-11-2026",
+       "val": 41772,
+       "txval": 35400,
+       "igst": 6372,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KL/2149",
+       "dt": "05-11-2026",
+       "val": 13688,
+       "txval": 11600,
+       "igst": 2088,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KL/2163",
+       "dt": "02-11-2026",
+       "val": 24426,
+       "txval": 20700,
+       "igst": 3726,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KL/2177",
+       "dt": "11-11-2026",
+       "val": 13452,
+       "txval": 11400,
+       "igst": 2052,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KL/2191",
+       "dt": "13-11-2026",
+       "val": 60144,
+       "txval": 53700,
+       "igst": 6444,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KL/2205",
+       "dt": "05-11-2026",
+       "val": 29120,
+       "txval": 26000,
+       "igst": 3120,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KL/2219",
+       "dt": "02-11-2026",
+       "val": 62608,
+       "txval": 55900,
+       "igst": 6708,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KL/2233",
+       "dt": "27-11-2026",
+       "val": 32922,
+       "txval": 27900,
+       "igst": 5022,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KL/2247",
+       "dt": "19-11-2026",
+       "val": 8624,
+       "txval": 7700,
+       "igst": 924,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KL/2261",
+       "dt": "01-11-2026",
+       "val": 18054,
+       "txval": 15300,
+       "igst": 2754,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KL/2275",
+       "dt": "24-11-2026",
+       "val": 19588,
+       "txval": 16600,
+       "igst": 2988,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KL/2289",
+       "dt": "13-11-2026",
+       "val": 59708,
+       "txval": 50600,
+       "igst": 9108,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KL/2303",
+       "dt": "21-11-2026",
+       "val": 66316,
+       "txval": 56200,
+       "igst": 10116,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KL/2317",
+       "dt": "05-11-2026",
+       "val": 39176,
+       "txval": 33200,
+       "igst": 5976,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KL/2331",
+       "dt": "19-11-2026",
+       "val": 58528,
+       "txval": 49600,
+       "igst": 8928,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KL/2345",
+       "dt": "05-11-2026",
+       "val": 50268,
+       "txval": 42600,
+       "igst": 7668,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KL/2359",
+       "dt": "26-11-2026",
+       "val": 53572,
+       "txval": 45400,
+       "igst": 8172,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KL/2373",
+       "dt": "08-11-2026",
+       "val": 67378,
+       "txval": 57100,
+       "igst": 10278,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KL/2387",
+       "dt": "28-11-2026",
+       "val": 32865,
+       "txval": 31300,
+       "igst": 1565,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KL/2401",
+       "dt": "18-11-2026",
+       "val": 56224,
+       "txval": 50200,
+       "igst": 6024,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KL/2415",
+       "dt": "18-11-2026",
+       "val": 15340,
+       "txval": 13000,
+       "igst": 2340,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KL/2429",
+       "dt": "23-11-2026",
+       "val": 12980,
+       "txval": 11000,
+       "igst": 1980,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KL/2443",
+       "dt": "26-11-2026",
+       "val": 54656,
+       "txval": 42700,
+       "igst": 11956,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24AALFL1187V1ZF",
+     "trdnm": "Laxmi Cartons",
+     "inv": [
+      {
+       "inum": "LC/2108",
+       "dt": "05-11-2026",
+       "val": 26196,
+       "txval": 22200,
+       "igst": 0,
+       "cgst": 1998,
+       "sgst": 1998,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "LC/2122",
+       "dt": "21-11-2026",
+       "val": 56522,
+       "txval": 47900,
+       "igst": 0,
+       "cgst": 4311,
+       "sgst": 4311,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "LC/2136",
+       "dt": "11-11-2026",
+       "val": 51802,
+       "txval": 43900,
+       "igst": 0,
+       "cgst": 3951,
+       "sgst": 3951,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "LC/2164",
+       "dt": "11-11-2026",
+       "val": 34720,
+       "txval": 31000,
+       "igst": 0,
+       "cgst": 1860,
+       "sgst": 1860,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "LC/2178",
+       "dt": "12-11-2026",
+       "val": 19824,
+       "txval": 16800,
+       "igst": 0,
+       "cgst": 1512,
+       "sgst": 1512,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "LC/2192",
+       "dt": "18-11-2026",
+       "val": 44912,
+       "txval": 40100,
+       "igst": 0,
+       "cgst": 2406,
+       "sgst": 2406,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "LC/2206",
+       "dt": "01-11-2026",
+       "val": 54784,
+       "txval": 42800,
+       "igst": 0,
+       "cgst": 5992,
+       "sgst": 5992,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "LC/2234",
+       "dt": "13-11-2026",
+       "val": 47554,
+       "txval": 40300,
+       "igst": 0,
+       "cgst": 3627,
+       "sgst": 3627,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "LC/2248",
+       "dt": "12-11-2026",
+       "val": 38586,
+       "txval": 32700,
+       "igst": 0,
+       "cgst": 2943,
+       "sgst": 2943,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "LC/2262",
+       "dt": "16-11-2026",
+       "val": 59944,
+       "txval": 50800,
+       "igst": 0,
+       "cgst": 4572,
+       "sgst": 4572,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "LC/2276",
+       "dt": "16-11-2026",
+       "val": 62894,
+       "txval": 53300,
+       "igst": 0,
+       "cgst": 4797,
+       "sgst": 4797,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "LC/2304",
+       "dt": "18-11-2026",
+       "val": 44132,
+       "txval": 37400,
+       "igst": 0,
+       "cgst": 3366,
+       "sgst": 3366,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "LC/2318",
+       "dt": "25-11-2026",
+       "val": 53025,
+       "txval": 50500,
+       "igst": 0,
+       "cgst": 1262.5,
+       "sgst": 1262.5,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "LC/2332",
+       "dt": "26-11-2026",
+       "val": 25620,
+       "txval": 24400,
+       "igst": 0,
+       "cgst": 610,
+       "sgst": 610,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "LC/2346",
+       "dt": "20-11-2026",
+       "val": 29736,
+       "txval": 25200,
+       "igst": 0,
+       "cgst": 2268,
+       "sgst": 2268,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "LC/2374",
+       "dt": "05-11-2026",
+       "val": 38468,
+       "txval": 32600,
+       "igst": 0,
+       "cgst": 2934,
+       "sgst": 2934,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "LC/2388",
+       "dt": "01-11-2026",
+       "val": 15576,
+       "txval": 13200,
+       "igst": 0,
+       "cgst": 1188,
+       "sgst": 1188,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "LC/2402",
+       "dt": "01-11-2026",
+       "val": 60416,
+       "txval": 51200,
+       "igst": 0,
+       "cgst": 4608,
+       "sgst": 4608,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "LC/2416",
+       "dt": "15-11-2026",
+       "val": 32450,
+       "txval": 27500,
+       "igst": 0,
+       "cgst": 2475,
+       "sgst": 2475,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "LC/2444",
+       "dt": "03-11-2026",
+       "val": 41536,
+       "txval": 35200,
+       "igst": 0,
+       "cgst": 3168,
+       "sgst": 3168,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24AANCN2209W1ZQ",
+     "trdnm": "Narmada Chemicals",
+     "inv": [
+      {
+       "inum": "NC/2109",
+       "dt": "25-11-2026",
+       "val": 46256,
+       "txval": 39200,
+       "igst": 0,
+       "cgst": 3528,
+       "sgst": 3528,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "NC/2123",
+       "dt": "25-11-2026",
+       "val": 18290,
+       "txval": 15500,
+       "igst": 0,
+       "cgst": 1395,
+       "sgst": 1395,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "NC/2137",
+       "dt": "25-11-2026",
+       "val": 67732,
+       "txval": 57400,
+       "igst": 0,
+       "cgst": 5166,
+       "sgst": 5166,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "NC/2151",
+       "dt": "02-11-2026",
+       "val": 38468,
+       "txval": 32600,
+       "igst": 0,
+       "cgst": 2934,
+       "sgst": 2934,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "NC/2165",
+       "dt": "10-11-2026",
+       "val": 24045,
+       "txval": 22900,
+       "igst": 0,
+       "cgst": 572.5,
+       "sgst": 572.5,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "NC/2179",
+       "dt": "17-11-2026",
+       "val": 64768,
+       "txval": 50600,
+       "igst": 0,
+       "cgst": 7084,
+       "sgst": 7084,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "NC/2193",
+       "dt": "20-11-2026",
+       "val": 27258,
+       "txval": 23100,
+       "igst": 0,
+       "cgst": 2079,
+       "sgst": 2079,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "NC/2207",
+       "dt": "14-11-2026",
+       "val": 72192,
+       "txval": 56400,
+       "igst": 0,
+       "cgst": 7896,
+       "sgst": 7896,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "NC/2221",
+       "dt": "21-11-2026",
+       "val": 31624,
+       "txval": 26800,
+       "igst": 0,
+       "cgst": 2412,
+       "sgst": 2412,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "NC/2235",
+       "dt": "05-11-2026",
+       "val": 14868,
+       "txval": 12600,
+       "igst": 0,
+       "cgst": 1134,
+       "sgst": 1134,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "NC/2249",
+       "dt": "05-11-2026",
+       "val": 25872,
+       "txval": 23100,
+       "igst": 0,
+       "cgst": 1386,
+       "sgst": 1386,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "NC/2263",
+       "dt": "12-11-2026",
+       "val": 26786,
+       "txval": 22700,
+       "igst": 0,
+       "cgst": 2043,
+       "sgst": 2043,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "NC/2277",
+       "dt": "23-11-2026",
+       "val": 36698,
+       "txval": 31100,
+       "igst": 0,
+       "cgst": 2799,
+       "sgst": 2799,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "NC/2291",
+       "dt": "28-11-2026",
+       "val": 17408,
+       "txval": 13600,
+       "igst": 0,
+       "cgst": 1904,
+       "sgst": 1904,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "NC/2305",
+       "dt": "02-11-2026",
+       "val": 53926,
+       "txval": 45700,
+       "igst": 0,
+       "cgst": 4113,
+       "sgst": 4113,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "NC/2319",
+       "dt": "09-11-2026",
+       "val": 14396,
+       "txval": 12200,
+       "igst": 0,
+       "cgst": 1098,
+       "sgst": 1098,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "NC/2333",
+       "dt": "03-11-2026",
+       "val": 30208,
+       "txval": 25600,
+       "igst": 0,
+       "cgst": 2304,
+       "sgst": 2304,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "NC/2347",
+       "dt": "18-11-2026",
+       "val": 22144,
+       "txval": 17300,
+       "igst": 0,
+       "cgst": 2422,
+       "sgst": 2422,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "NC/2361",
+       "dt": "05-11-2026",
+       "val": 39176,
+       "txval": 33200,
+       "igst": 0,
+       "cgst": 2988,
+       "sgst": 2988,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "NC/2375",
+       "dt": "11-11-2026",
+       "val": 22302,
+       "txval": 18900,
+       "igst": 0,
+       "cgst": 1701,
+       "sgst": 1701,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "NC/2389",
+       "dt": "18-11-2026",
+       "val": 21358,
+       "txval": 18100,
+       "igst": 0,
+       "cgst": 1629,
+       "sgst": 1629,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "NC/2403",
+       "dt": "13-11-2026",
+       "val": 57645,
+       "txval": 54900,
+       "igst": 0,
+       "cgst": 1372.5,
+       "sgst": 1372.5,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "NC/2417",
+       "dt": "18-11-2026",
+       "val": 60180,
+       "txval": 51000,
+       "igst": 0,
+       "cgst": 4590,
+       "sgst": 4590,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "NC/2431",
+       "dt": "19-11-2026",
+       "val": 27043.8,
+       "txval": 25756,
+       "igst": 0,
+       "cgst": 643.9,
+       "sgst": 643.9,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "NC/2445",
+       "dt": "19-11-2026",
+       "val": 9204,
+       "txval": 7800,
+       "igst": 0,
+       "cgst": 702,
+       "sgst": 702,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24AAOFO8834X1ZX",
+     "trdnm": "Om Sai Tools",
+     "inv": [
+      {
+       "inum": "OST/2110",
+       "dt": "19-11-2026",
+       "val": 57540,
+       "txval": 54800,
+       "igst": 0,
+       "cgst": 1370,
+       "sgst": 1370,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "OST/2124",
+       "dt": "12-11-2026",
+       "val": 53504,
+       "txval": 41800,
+       "igst": 0,
+       "cgst": 5852,
+       "sgst": 5852,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "OST/2138",
+       "dt": "27-11-2026",
+       "val": 56448,
+       "txval": 50400,
+       "igst": 0,
+       "cgst": 3024,
+       "sgst": 3024,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "OST/2152",
+       "dt": "11-11-2026",
+       "val": 51212,
+       "txval": 43400,
+       "igst": 0,
+       "cgst": 3906,
+       "sgst": 3906,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "OST/2166",
+       "dt": "09-11-2026",
+       "val": 67496,
+       "txval": 57200,
+       "igst": 0,
+       "cgst": 5148,
+       "sgst": 5148,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "OST/2180",
+       "dt": "02-11-2026",
+       "val": 35392,
+       "txval": 31600,
+       "igst": 0,
+       "cgst": 1896,
+       "sgst": 1896,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "OST/2194",
+       "dt": "17-11-2026",
+       "val": 19072,
+       "txval": 14900,
+       "igst": 0,
+       "cgst": 2086,
+       "sgst": 2086,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "OST/2208",
+       "dt": "12-11-2026",
+       "val": 8260,
+       "txval": 7000,
+       "igst": 0,
+       "cgst": 630,
+       "sgst": 630,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "OST/2222",
+       "dt": "19-11-2026",
+       "val": 8732,
+       "txval": 7400,
+       "igst": 0,
+       "cgst": 666,
+       "sgst": 666,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "OST/2236",
+       "dt": "01-11-2026",
+       "val": 46610,
+       "txval": 39500,
+       "igst": 0,
+       "cgst": 3555,
+       "sgst": 3555,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "OST/2250",
+       "dt": "11-11-2026",
+       "val": 8260,
+       "txval": 7000,
+       "igst": 0,
+       "cgst": 630,
+       "sgst": 630,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "OST/2264",
+       "dt": "18-11-2026",
+       "val": 58065,
+       "txval": 55300,
+       "igst": 0,
+       "cgst": 1382.5,
+       "sgst": 1382.5,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "OST/2278",
+       "dt": "18-11-2026",
+       "val": 32804,
+       "txval": 27800,
+       "igst": 0,
+       "cgst": 2502,
+       "sgst": 2502,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "OST/2292",
+       "dt": "04-11-2026",
+       "val": 46728,
+       "txval": 39600,
+       "igst": 0,
+       "cgst": 3564,
+       "sgst": 3564,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "OST/2306",
+       "dt": "18-11-2026",
+       "val": 50944,
+       "txval": 39800,
+       "igst": 0,
+       "cgst": 5572,
+       "sgst": 5572,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "OST/2320",
+       "dt": "27-11-2026",
+       "val": 54044,
+       "txval": 45800,
+       "igst": 0,
+       "cgst": 4122,
+       "sgst": 4122,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "OST/2334",
+       "dt": "05-11-2026",
+       "val": 33512,
+       "txval": 28400,
+       "igst": 0,
+       "cgst": 2556,
+       "sgst": 2556,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "OST/2348",
+       "dt": "24-11-2026",
+       "val": 7392,
+       "txval": 6600,
+       "igst": 0,
+       "cgst": 396,
+       "sgst": 396,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "OST/2362",
+       "dt": "13-11-2026",
+       "val": 60800,
+       "txval": 47500,
+       "igst": 0,
+       "cgst": 6650,
+       "sgst": 6650,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "OST/2376",
+       "dt": "06-11-2026",
+       "val": 13806,
+       "txval": 11700,
+       "igst": 0,
+       "cgst": 1053,
+       "sgst": 1053,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "OST/2390",
+       "dt": "17-11-2026",
+       "val": 55962.9,
+       "txval": 53298,
+       "igst": 0,
+       "cgst": 1332.45,
+       "sgst": 1332.45,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "OST/2404",
+       "dt": "02-11-2026",
+       "val": 40946,
+       "txval": 34700,
+       "igst": 0,
+       "cgst": 3123,
+       "sgst": 3123,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "OST/2418",
+       "dt": "06-11-2026",
+       "val": 51448,
+       "txval": 43600,
+       "igst": 0,
+       "cgst": 3924,
+       "sgst": 3924,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "OST/2432",
+       "dt": "12-11-2026",
+       "val": 63488,
+       "txval": 49600,
+       "igst": 0,
+       "cgst": 6944,
+       "sgst": 6944,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "OST/2446",
+       "dt": "21-11-2026",
+       "val": 27022,
+       "txval": 22900,
+       "igst": 0,
+       "cgst": 2061,
+       "sgst": 2061,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "07AARCR5546Y1ZW",
+     "trdnm": "Rajdhani Motors",
+     "inv": [
+      {
+       "inum": "RM/2111",
+       "dt": "07-11-2026",
+       "val": 10395,
+       "txval": 9900,
+       "igst": 495,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "RM/2125",
+       "dt": "04-11-2026",
+       "val": 55040,
+       "txval": 43000,
+       "igst": 12040,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "RM/2139",
+       "dt": "15-11-2026",
+       "val": 15340,
+       "txval": 13000,
+       "igst": 2340,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "RM/2153",
+       "dt": "17-11-2026",
+       "val": 56385,
+       "txval": 53700,
+       "igst": 2685,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "RM/2167",
+       "dt": "27-11-2026",
+       "val": 30345,
+       "txval": 28900,
+       "igst": 1445,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "RM/2181",
+       "dt": "11-11-2026",
+       "val": 27776,
+       "txval": 21700,
+       "igst": 6076,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "RM/2195",
+       "dt": "06-11-2026",
+       "val": 42598,
+       "txval": 36100,
+       "igst": 6498,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "RM/2209",
+       "dt": "13-11-2026",
+       "val": 35282,
+       "txval": 29900,
+       "igst": 5382,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "RM/2223",
+       "dt": "08-11-2026",
+       "val": 50976,
+       "txval": 43200,
+       "igst": 7776,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "RM/2237",
+       "dt": "21-11-2026",
+       "val": 11564,
+       "txval": 9800,
+       "igst": 1764,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "RM/2251",
+       "dt": "23-11-2026",
+       "val": 15222,
+       "txval": 12900,
+       "igst": 2322,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "RM/2265",
+       "dt": "25-11-2026",
+       "val": 15645,
+       "txval": 14900,
+       "igst": 745,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "RM/2279",
+       "dt": "12-11-2026",
+       "val": 58880,
+       "txval": 46000,
+       "igst": 12880,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "RM/2293",
+       "dt": "19-11-2026",
+       "val": 59520,
+       "txval": 46500,
+       "igst": 13020,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "RM/2307",
+       "dt": "25-11-2026",
+       "val": 36736,
+       "txval": 32800,
+       "igst": 3936,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "RM/2321",
+       "dt": "21-11-2026",
+       "val": 44250,
+       "txval": 37500,
+       "igst": 6750,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "RM/2335",
+       "dt": "19-11-2026",
+       "val": 23072,
+       "txval": 20600,
+       "igst": 2472,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "RM/2349",
+       "dt": "14-11-2026",
+       "val": 32110.4,
+       "txval": 28670,
+       "igst": 3440.4,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "RM/2363",
+       "dt": "24-11-2026",
+       "val": 44486,
+       "txval": 37700,
+       "igst": 6786,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "RM/2377",
+       "dt": "28-11-2026",
+       "val": 41472,
+       "txval": 32400,
+       "igst": 9072,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "RM/2391",
+       "dt": "12-11-2026",
+       "val": 11536,
+       "txval": 10300,
+       "igst": 1236,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "RM/2405",
+       "dt": "09-11-2026",
+       "val": 12862,
+       "txval": 10900,
+       "igst": 1962,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "RM/2419",
+       "dt": "03-11-2026",
+       "val": 61040,
+       "txval": 54500,
+       "igst": 6540,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "RM/2433",
+       "dt": "26-11-2026",
+       "val": 63728,
+       "txval": 56900,
+       "igst": 6828,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "RM/2447",
+       "dt": "23-11-2026",
+       "val": 38350,
+       "txval": 32500,
+       "igst": 5850,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24AASFS3371Z1ZV",
+     "trdnm": "Swastik Electricals",
+     "inv": [
+      {
+       "inum": "SE/2112",
+       "dt": "07-11-2026",
+       "val": 33040,
+       "txval": 28000,
+       "igst": 0,
+       "cgst": 2520,
+       "sgst": 2520,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SE/2126",
+       "dt": "15-11-2026",
+       "val": 71168,
+       "txval": 55600,
+       "igst": 0,
+       "cgst": 7784,
+       "sgst": 7784,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SE/2140",
+       "dt": "23-11-2026",
+       "val": 32655,
+       "txval": 31100,
+       "igst": 0,
+       "cgst": 777.5,
+       "sgst": 777.5,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SE/2154",
+       "dt": "05-11-2026",
+       "val": 8614,
+       "txval": 7300,
+       "igst": 0,
+       "cgst": 657,
+       "sgst": 657,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SE/2168",
+       "dt": "13-11-2026",
+       "val": 24308,
+       "txval": 20600,
+       "igst": 0,
+       "cgst": 1854,
+       "sgst": 1854,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SE/2182",
+       "dt": "16-11-2026",
+       "val": 14805,
+       "txval": 14100,
+       "igst": 0,
+       "cgst": 352.5,
+       "sgst": 352.5,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SE/2196",
+       "dt": "21-11-2026",
+       "val": 27730,
+       "txval": 23500,
+       "igst": 0,
+       "cgst": 2115,
+       "sgst": 2115,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SE/2210",
+       "dt": "11-11-2026",
+       "val": 42224,
+       "txval": 37700,
+       "igst": 0,
+       "cgst": 2262,
+       "sgst": 2262,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SE/2224",
+       "dt": "11-11-2026",
+       "val": 13755,
+       "txval": 13100,
+       "igst": 0,
+       "cgst": 327.5,
+       "sgst": 327.5,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SE/2238",
+       "dt": "02-11-2026",
+       "val": 16520,
+       "txval": 14000,
+       "igst": 0,
+       "cgst": 1260,
+       "sgst": 1260,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SE/2252",
+       "dt": "14-11-2026",
+       "val": 73856,
+       "txval": 57700,
+       "igst": 0,
+       "cgst": 8078,
+       "sgst": 8078,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SE/2266",
+       "dt": "09-11-2026",
+       "val": 60416,
+       "txval": 47200,
+       "igst": 0,
+       "cgst": 6608,
+       "sgst": 6608,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SE/2280",
+       "dt": "13-11-2026",
+       "val": 73728,
+       "txval": 57600,
+       "igst": 0,
+       "cgst": 8064,
+       "sgst": 8064,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SE/2294",
+       "dt": "19-11-2026",
+       "val": 46480,
+       "txval": 41500,
+       "igst": 0,
+       "cgst": 2490,
+       "sgst": 2490,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SE/2308",
+       "dt": "17-11-2026",
+       "val": 61560.6,
+       "txval": 52170,
+       "igst": 0,
+       "cgst": 4695.3,
+       "sgst": 4695.3,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SE/2322",
+       "dt": "11-11-2026",
+       "val": 52640,
+       "txval": 47000,
+       "igst": 0,
+       "cgst": 2820,
+       "sgst": 2820,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SE/2336",
+       "dt": "26-11-2026",
+       "val": 34220,
+       "txval": 29000,
+       "igst": 0,
+       "cgst": 2610,
+       "sgst": 2610,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SE/2350",
+       "dt": "04-11-2026",
+       "val": 57856,
+       "txval": 45200,
+       "igst": 0,
+       "cgst": 6328,
+       "sgst": 6328,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SE/2364",
+       "dt": "22-11-2026",
+       "val": 33920,
+       "txval": 26500,
+       "igst": 0,
+       "cgst": 3710,
+       "sgst": 3710,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SE/2378",
+       "dt": "19-11-2026",
+       "val": 29854,
+       "txval": 25300,
+       "igst": 0,
+       "cgst": 2277,
+       "sgst": 2277,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SE/2392",
+       "dt": "13-11-2026",
+       "val": 24662,
+       "txval": 20900,
+       "igst": 0,
+       "cgst": 1881,
+       "sgst": 1881,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SE/2406",
+       "dt": "16-11-2026",
+       "val": 18032,
+       "txval": 16100,
+       "igst": 0,
+       "cgst": 966,
+       "sgst": 966,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SE/2420",
+       "dt": "08-11-2026",
+       "val": 57330,
+       "txval": 54600,
+       "igst": 0,
+       "cgst": 1365,
+       "sgst": 1365,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SE/2434",
+       "dt": "13-11-2026",
+       "val": 35164,
+       "txval": 29800,
+       "igst": 0,
+       "cgst": 2682,
+       "sgst": 2682,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SE/2448",
+       "dt": "15-11-2026",
+       "val": 8715,
+       "txval": 8300,
+       "igst": 0,
+       "cgst": 207.5,
+       "sgst": 207.5,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24AAUFU6612A1Z8",
+     "trdnm": "Umiya Castings",
+     "inv": [
+      {
+       "inum": "UC/2113",
+       "dt": "18-11-2026",
+       "val": 58128,
+       "txval": 51900,
+       "igst": 0,
+       "cgst": 3114,
+       "sgst": 3114,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "UC/2127",
+       "dt": "07-11-2026",
+       "val": 31978,
+       "txval": 27100,
+       "igst": 0,
+       "cgst": 2439,
+       "sgst": 2439,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "UC/2141",
+       "dt": "22-11-2026",
+       "val": 15812,
+       "txval": 13400,
+       "igst": 0,
+       "cgst": 1206,
+       "sgst": 1206,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "UC/2155",
+       "dt": "10-11-2026",
+       "val": 22624,
+       "txval": 20200,
+       "igst": 0,
+       "cgst": 1212,
+       "sgst": 1212,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "UC/2169",
+       "dt": "05-11-2026",
+       "val": 52224,
+       "txval": 40800,
+       "igst": 0,
+       "cgst": 5712,
+       "sgst": 5712,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "UC/2183",
+       "dt": "21-11-2026",
+       "val": 12744,
+       "txval": 10800,
+       "igst": 0,
+       "cgst": 972,
+       "sgst": 972,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "UC/2197",
+       "dt": "02-11-2026",
+       "val": 47488,
+       "txval": 37100,
+       "igst": 0,
+       "cgst": 5194,
+       "sgst": 5194,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "UC/2211",
+       "dt": "02-11-2026",
+       "val": 23836,
+       "txval": 20200,
+       "igst": 0,
+       "cgst": 1818,
+       "sgst": 1818,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "UC/2225",
+       "dt": "19-11-2026",
+       "val": 45076,
+       "txval": 38200,
+       "igst": 0,
+       "cgst": 3438,
+       "sgst": 3438,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "UC/2239",
+       "dt": "13-11-2026",
+       "val": 50740,
+       "txval": 43000,
+       "igst": 0,
+       "cgst": 3870,
+       "sgst": 3870,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "UC/2253",
+       "dt": "03-11-2026",
+       "val": 17664,
+       "txval": 13800,
+       "igst": 0,
+       "cgst": 1932,
+       "sgst": 1932,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "UC/2267",
+       "dt": "05-11-2026",
+       "val": 49692.16,
+       "txval": 42112,
+       "igst": 0,
+       "cgst": 3790.08,
+       "sgst": 3790.08,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "UC/2281",
+       "dt": "14-11-2026",
+       "val": 34688,
+       "txval": 27100,
+       "igst": 0,
+       "cgst": 3794,
+       "sgst": 3794,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "UC/2295",
+       "dt": "03-11-2026",
+       "val": 52976,
+       "txval": 47300,
+       "igst": 0,
+       "cgst": 2838,
+       "sgst": 2838,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "UC/2309",
+       "dt": "25-11-2026",
+       "val": 33630,
+       "txval": 28500,
+       "igst": 0,
+       "cgst": 2565,
+       "sgst": 2565,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "UC/2323",
+       "dt": "13-11-2026",
+       "val": 62894,
+       "txval": 53300,
+       "igst": 0,
+       "cgst": 4797,
+       "sgst": 4797,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "UC/2337",
+       "dt": "13-11-2026",
+       "val": 16166,
+       "txval": 13700,
+       "igst": 0,
+       "cgst": 1233,
+       "sgst": 1233,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "UC/2351",
+       "dt": "23-11-2026",
+       "val": 18690,
+       "txval": 17800,
+       "igst": 0,
+       "cgst": 445,
+       "sgst": 445,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "UC/2365",
+       "dt": "03-11-2026",
+       "val": 45312,
+       "txval": 35400,
+       "igst": 0,
+       "cgst": 4956,
+       "sgst": 4956,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "UC/2379",
+       "dt": "04-11-2026",
+       "val": 23520,
+       "txval": 21000,
+       "igst": 0,
+       "cgst": 1260,
+       "sgst": 1260,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "UC/2393",
+       "dt": "15-11-2026",
+       "val": 59360,
+       "txval": 53000,
+       "igst": 0,
+       "cgst": 3180,
+       "sgst": 3180,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "UC/2407",
+       "dt": "12-11-2026",
+       "val": 71680,
+       "txval": 56000,
+       "igst": 0,
+       "cgst": 7840,
+       "sgst": 7840,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "UC/2421",
+       "dt": "13-11-2026",
+       "val": 23040,
+       "txval": 18000,
+       "igst": 0,
+       "cgst": 2520,
+       "sgst": 2520,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "UC/2435",
+       "dt": "26-11-2026",
+       "val": 48970,
+       "txval": 41500,
+       "igst": 0,
+       "cgst": 3735,
+       "sgst": 3735,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "UC/2449",
+       "dt": "02-11-2026",
+       "val": 12862,
+       "txval": 10900,
+       "igst": 0,
+       "cgst": 981,
+       "sgst": 981,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24BBBBB1111B1ZT",
+     "trdnm": "Shree Steel Traders",
+     "inv": [
+      {
+       "inum": "INV-871",
+       "dt": "05-11-2026",
+       "val": 106200,
+       "txval": 90000,
+       "igst": 0,
+       "cgst": 8100,
+       "sgst": 8100,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "27BBBPS2222Q1ZC",
+     "trdnm": "Shree Steel Traders",
+     "inv": [
+      {
+       "inum": "SST/1190",
+       "dt": "08-11-2026",
+       "val": 63720,
+       "txval": 54000,
+       "igst": 9720,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24DDDDD3333D2ZY",
+     "trdnm": "Gujarat Chem Supplies",
+     "inv": [
+      {
+       "inum": "GCS/553",
+       "dt": "15-11-2026",
+       "val": 236000,
+       "txval": 200000,
+       "igst": 0,
+       "cgst": 18000,
+       "sgst": 18000,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24EEEEE4444E1ZK",
+     "trdnm": "Mehta Logistics",
+     "inv": [
+      {
+       "inum": "ML-0098",
+       "dt": "20-11-2026",
+       "val": 17700,
+       "txval": 15000,
+       "igst": 0,
+       "cgst": 1350,
+       "sgst": 1350,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24FFFFF5555F1Z5",
+     "trdnm": "RATHOD ELECTRICALS PVT LTD",
+     "inv": [
+      {
+       "inum": "RE/24/0310",
+       "dt": "22-11-2026",
+       "val": 47200,
+       "txval": 40000,
+       "igst": 0,
+       "cgst": 3600,
+       "sgst": 3600,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24ABCDE1234F1Z6",
+     "trdnm": "Sai Enterprises",
+     "inv": [
+      {
+       "inum": "SE/442",
+       "dt": "12-11-2026",
+       "val": 35400,
+       "txval": 30000,
+       "igst": 0,
+       "cgst": 2700,
+       "sgst": 2700,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24LLLLL9999L1ZW",
+     "trdnm": "Krishna Traders",
+     "inv": [
+      {
+       "inum": "KT-77",
+       "dt": "16-11-2026",
+       "val": 23600,
+       "txval": 20000,
+       "igst": 0,
+       "cgst": 1800,
+       "sgst": 1800,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    }
+   ],
+   "cdnr": [
+    {
+     "ctin": "24AAGFG3302R1ZC",
+     "trdnm": "Ganesh Paints",
+     "nt": [
+      {
+       "ntnum": "CN-12",
+       "typ": "C",
+       "dt": "18-11-2026",
+       "val": 11800,
+       "txval": 10000,
+       "igst": 0,
+       "cgst": 900,
+       "sgst": 900,
+       "cess": 0
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -144,6 +144,8 @@ html:not(.js) .ledger3d__pause { display: none; }
 /* screenshots */
 .shot { margin: 0; }
 .shot img { border-radius: var(--radius-card); outline: var(--rule-hair) solid var(--color-rule-2); outline-offset: -1px; }
+.steps { margin-top: var(--space-xl); padding-left: var(--space-lg); display: grid; gap: var(--space-xs); }
+.steps a.link, .rows a.link { white-space: nowrap; }
 .demo video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-card); background: var(--color-paper-2); }
 .demo video:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 .demo figcaption { margin-top: var(--space-sm); }
