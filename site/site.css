@@ -28,7 +28,13 @@ h3 { font-size: var(--text-title); line-height: 1.1; }
 .banner .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-xs) var(--space-lg); padding-block: var(--space-xs); }
 .bar { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: color-mix(in oklab, var(--color-paper) 88%, transparent); backdrop-filter: blur(12px); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .bar .container { display: flex; align-items: center; gap: var(--space-lg); min-height: 64px; }
-.wordmark { font: 400 var(--text-xl)/1 var(--font-display); color: var(--color-ink); text-decoration: none; margin-right: auto; }
+.wordmark { display: inline-flex; align-items: center; gap: var(--space-xs); font: 400 var(--text-xl)/1 var(--font-display); color: var(--color-ink); text-decoration: none; margin-right: auto; }
+.logo { width: 1.35em; height: 1.35em; flex: none; }
+.logo__ring { stroke: var(--color-ink); }
+.logo__lines { stroke: var(--color-ink-2); }
+.logo__mark { stroke: var(--color-accent); }
+.mast__word { display: flex; align-items: center; gap: 0.12em; }
+.logo--big { width: 0.8em; height: 0.8em; }
 .nav { display: flex; gap: var(--space-2xs); list-style: none; margin: 0; padding: 0; }
 .nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-sm); border-radius: var(--radius-pill); color: var(--color-ink-2); text-decoration: none; white-space: nowrap; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
 .nav a:hover { background: var(--color-paper-2); color: var(--color-ink); }

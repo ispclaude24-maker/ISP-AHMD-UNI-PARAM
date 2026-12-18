@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LedgerLens – ITC reconciliation (business side)</title>
+<link rel="icon" href="../site/img/logo.svg" type="image/svg+xml">
 <style>
 *{box-sizing:border-box}
 :root{--ink:#1F1F1F;--soft:#5E5E5E;--line:#D9D9D9;--bg:#F2F2F2;--panel:#FFFFFF;--dark:#2B2B2B;--tint:#F0F0F0;--warn:#8A5A00;--bad:#9B1C1C;--good:#1E6B3A}
@@ -255,7 +256,7 @@ function parse2B(text){
 }
 
 /* ---------- synthetic sample (no real firms) ---------- */
-const COMPANY = { name:"Shah Industries Pvt Ltd", gstin:mkGstin("24", "AAACS4821K") };
+let COMPANY = null; // set from the chosen demo (see DEMOS)
 const MASTER = {}; // GSTIN -> { email, hist:[5 previous months: "ok"|"late"|"gstin"|"mismatch"] }
 function sample(){
   const rnd = mulberry32(20261130), books = [], twob = [];
@@ -316,7 +317,13 @@ function sample(){
   books.push({ g:saiWrong, name:sai.name, inv:"SE/442", d:D(12), taxable:30000, ...split("24", 30000, 18) }); T(sai, "SE/442", D(12), 30000, 18);
   B(krishnaA, "KT-77", D(16), 20000, 18); T(krishnaB, "KT-77", D(16), 20000, 18);                                    // same name + same invoice no, different PAN
 
-  // files exactly as a user would upload them
+  return toFiles(DEMOS.shah.company, books, twob);
+}
+
+
+
+/* files exactly as a user would upload them */
+function toFiles(company, books, twob){
   const csv = ["Party GSTIN,Party Name,Bill No.,Bill Dt,Taxable Value,IGST,CGST,SGST,Amt (incl.)"]
     .concat(books.map(b => [b.g, b.name, b.inv, b.d, b.taxable, b.igst, b.cgst, b.sgst, r2(b.taxable + b.igst + b.cgst + b.sgst)].map(csvCell).join(","))).join("\n");
   const groups = {};
@@ -325,14 +332,102 @@ function sample(){
     if (t.note) s.nt.push({ ntnum:t.inv, typ:"C", dt:t.d, val, txval:Math.abs(t.taxable), igst:Math.abs(t.igst), cgst:Math.abs(t.cgst), sgst:Math.abs(t.sgst), cess:0 });
     else s.inv.push({ inum:t.inv, dt:t.d, val, txval:t.taxable, igst:t.igst, cgst:t.cgst, sgst:t.sgst, cess:0, itcavl:"Y" }); }
   const g2 = Object.values(groups);
-  const json = JSON.stringify({ data:{ gstin:COMPANY.gstin, rtnprd:"112026", gendt:"14-12-2026",
+  const json = JSON.stringify({ data:{ gstin:company.gstin, rtnprd:"112026", gendt:"14-12-2026",
     docdata:{ b2b:g2.filter(s => s.inv.length).map(({nt, ...s}) => s), cdnr:g2.filter(s => s.nt.length).map(({inv, ...s}) => s) } } }, null, 1);
   return { csv, json };
 }
-const SAMPLE = sample();
+
+/* shared helpers for the smaller demos */
+function builder(seed){
+  const rnd = mulberry32(seed), books = [], twob = [];
+  const pick = a => a[Math.floor(rnd() * a.length)];
+  const split = (st, taxable, rate) => st === "24" ? { igst:0, cgst:r2(taxable * rate / 200), sgst:r2(taxable * rate / 200) } : { igst:r2(taxable * rate / 100), cgst:0, sgst:0 };
+  const sup = (name, st, p, email, hist, ent = "1") => { const g = mkGstin(st, p, ent); MASTER[g] = { email, hist:hist || ["ok","ok","ok","ok","ok"] }; return { name, st, g }; };
+  const B = (s, inv, d, taxable, rate, name) => { books.push({ g:s.g, name:name || s.name, inv, d, taxable, ...split(s.st, taxable, rate) }); };
+  const T = (s, inv, d, taxable, rate, name, g) => { twob.push({ g:g || s.g, name:name || s.name, inv, d, taxable, ...split(s.st, taxable, rate) }); };
+  const both = (s, inv, d, taxable, rate) => { B(s, inv, d, taxable, rate); T(s, inv, d, taxable, rate); };
+  const D = n => String(n).padStart(2, "0") + "-11-2026";
+  const amount = () => Math.round((8000 + rnd() * 52000) / 100) * 100;
+  return { rnd, pick, split, sup, B, T, both, D, amount, books, twob };
+}
+
+/* Demo 1: a calm month. 42 invoices, nearly all matched: two late from one supplier,
+   one amount short by 5%, one credit note. */
+function demoClean(){
+  const { sup, B, T, both, D, amount, pick, split, books, twob } = builder(20261101);
+  const regs = [
+    sup("Sarvoday Yarns","24","AAFCS1201K","accounts@sarvodayyarns.example"),
+    sup("Kalindi Dyes","24","AAGFK3302L","accounts@kalindidyes.example"),
+    sup("Arihant Packaging","24","AAHFA4403M","accounts@arihantpack.example"),
+    sup("Mahavir Transport","24","AAJFM5504N","accounts@mahavirtransport.example"),
+    sup("Vimal Threads","24","AAKFV6605P","accounts@vimalthreads.example",["ok","ok","late","ok","ok"]),
+    sup("Sunrise Electricals","24","AALFS7706Q","accounts@sunriseelec.example"),
+    sup("Konkan Fibres","27","AAMCK8807R","billing@konkanfibres.example"),
+  ];
+  let lateLeft = 2, shortDone = false;
+  for (let n = 0; n < 41; n++){
+    const s = regs[n % regs.length], pre = s.name.split(" ").map(w => w[0]).join("");
+    const inv = pre + "/" + (510 + n), d = D(1 + (n * 7) % 28), taxable = amount(), rate = pick([5,12,18,18]);
+    if (s.name === "Vimal Threads" && n > 20 && lateLeft){ lateLeft--; B(s, inv, d, taxable, rate); continue; }   // supplier files late
+    if (s.name === "Kalindi Dyes" && n > 10 && !shortDone){ shortDone = true; B(s, inv, d, taxable, rate); T(s, inv, d, Math.round(taxable * 0.95), rate); continue; } // 5% short
+    both(s, inv, d, taxable, rate);
+  }
+  const cn = split("24", -6000, 12);                                                                     // credit note, on both sides
+  books.push({ g:regs[0].g, name:regs[0].name, inv:"SY-CN-04", d:D(20), taxable:-6000, ...cn });
+  twob.push({ g:regs[0].g, name:regs[0].name, inv:"SY-CN-04", d:D(20), taxable:-6000, ...cn, note:true });
+  return toFiles(DEMOS.clean.company, books, twob);
+}
+
+/* Demo 2: the GSTIN traps. A short month built around suppliers that names alone would mix up. */
+function demoTrap(){
+  const k = builder(20261102), { sup, B, T, both, D, amount, pick, split, books, twob } = k;
+  const fill = [
+    sup("Saurashtra Spices","24","AANFS1301A","accounts@saurashtraspices.example"),
+    sup("Nandini Grains","24","AAPFN2402B","accounts@nandinigrains.example"),
+    sup("Girnar Packaging","24","AAQFG3503C","accounts@girnarpack.example"),
+    sup("Vatsal Cold Storage","24","AARFV4604D","accounts@vatsalcold.example"),
+  ];
+  for (let n = 0; n < 18; n++){
+    const s = fill[n % fill.length], pre = s.name.split(" ").map(w => w[0]).join("");
+    both(s, pre + "/" + (730 + n), D(1 + (n * 5) % 28), amount(), pick([5,12,18]));
+  }
+  // 1. Two different firms, both called Krishna Traders. Our books put KT-101 under the first;
+  //    the second firm filed an invoice with the same number. Different PAN, so never matched.
+  const krishnaA = sup("Krishna Traders","24","KRSPK1111A","accounts@krishnatraders.example");
+  const krishnaB = sup("Krishna Traders","24","KRTPK2222B","");
+  B(krishnaA, "KT-101", D(6), 60000, 18); T(krishnaB, "KT-101", D(6), 60000, 18);
+  // 2. Two firms called Shree Steel Traders, one in Ahmedabad, one in Mumbai. Each matches its own invoice.
+  const shreeA = sup("Shree Steel Traders","24","SSTPA3333C","accounts@shreesteelahd.example");
+  const shreeM = sup("Shree Steel Traders","27","SSTPM4444D","billing@shreesteelmum.example");
+  both(shreeA, "SST/2201", D(9), 84000, 18); both(shreeM, "SSTM/118", D(11), 47000, 18);
+  // 3. One company, two registrations (same PAN): the invoice was filed under its Maharashtra GSTIN.
+  const mehulG = sup("Mehul Oils","24","MHLPO5555E","accounts@mehuloils.example",["ok","gstin","ok","ok","ok"]);
+  const mehulM = mkGstin("27","MHLPO5555E","1");
+  B(mehulG, "MO/3390", D(14), 150000, 5); T({ ...mehulG, st:"27" }, "MO/3390", D(14), 150000, 5, null, mehulM);
+  // 4. A typo in the GSTIN's last character in our own books.
+  const saiF = sup("Sai Flour Mills","24","SFMPS6666F","accounts@saiflour.example");
+  const typo = saiF.g.slice(0, 14) + (saiF.g[14] === "9" ? "8" : "9");
+  books.push({ g:typo, name:saiF.name, inv:"SFM/0921", d:D(17), taxable:36000, ...split("24", 36000, 5) }); T(saiF, "SFM/0921", D(17), 36000, 5);
+  // 5. Same GSTIN, the name written two ways. Still one supplier.
+  const patel = sup("Patel Agro","24","PTLPA7777G","accounts@patelagro.example");
+  B(patel, "PA-56", D(21), 52000, 12, "Patel Agro"); T(patel, "PA-56", D(21), 52000, 12, "PATEL AGRO INDUSTRIES LLP");
+  // 6. The same invoice booked twice.
+  B(fill[1], "NG/0750", D(24), 28000, 5); T(fill[1], "NG/0750", D(24), 28000, 5); B(fill[1], "NG/0750", D(24), 28000, 5);
+  return toFiles(DEMOS.trap.company, books, twob);
+}
+
+const DEMOS = {
+  shah:  { label:"Shah Industries: a full month, every case (about 370 invoices)", company:{ name:"Shah Industries Pvt Ltd", gstin:mkGstin("24", "AAACS4821K") }, build:() => sample() },
+  clean: { label:"Demo 1, Navrang Textiles: a calm month (42 invoices)", company:{ name:"Navrang Textiles LLP", gstin:mkGstin("24", "AAFFN4410C") }, build:() => demoClean() },
+  trap:  { label:"Demo 2, Sabarmati Foods: same-name suppliers and GSTIN traps", company:{ name:"Sabarmati Foods Pvt Ltd", gstin:mkGstin("24", "AABCS7731D") }, build:() => demoTrap() },
+};
+const SAMPLES = {};
+const sampleFor = key => SAMPLES[key] || (SAMPLES[key] = DEMOS[key].build());
+const startDemo = (() => { const q = new URLSearchParams(location.search).get("demo"); return DEMOS[q] ? q : "shah"; })();
+COMPANY = DEMOS[startDemo].company;
 
 /* ---------- state ---------- */
-const S = { period:"2026-11", rules:{ fuzzy:90, tol:10, days:3 },
+const S = { demo:startDemo, period:"2026-11", rules:{ fuzzy:90, tol:10, days:3 },
   reg:null, regName:"", regErr:"", g2b:null, g2bName:"", g2bErr:"",
   run:null, filter:"issues", q:"", shown:25, decisions:{}, mail:{}, tone:{}, edits:{}, emails:{}, editing:null,
   reviewer:"", agreed:false, approval:null, answer:null, problem:"" };
@@ -568,6 +663,8 @@ function vUpload(){
       <label>Date window (± days)<input type="number" min="0" max="31" value="${S.rules.days}" data-rule="days"></label></div>
     <div class="pill-note"><b>Supplier identity = GSTIN.</b> Invoices are only compared within the same GSTIN. Names are shown but never used to match, so two firms called “Shree Steel Traders” stay separate, and “Rathod Elec.” and “Rathod Electricals Pvt Ltd” with one GSTIN stay one supplier.</div></div>
   <div class="actions" style="justify-content:flex-end">
+    <label class="small" style="display:flex;gap:8px;align-items:center">Sample company
+      <select id="demo" style="width:auto">${Object.entries(DEMOS).map(([k, d]) => `<option value="${k}"${k === S.demo ? " selected" : ""}>${esc(d.label)}</option>`).join("")}</select></label>
     <label class="small" style="display:flex;gap:8px;align-items:center">Try a problem file
       <select id="problem" style="width:auto"><option value="">—</option><option value="company">2B of another company</option><option value="month">2B of October</option><option value="nogstin">Register without GSTIN column</option><option value="notjson">2B that isn’t JSON</option></select></label>
     ${num_(6)}<button class="btn" data-act="dl-sample">Download sample files</button>
@@ -765,10 +862,18 @@ function render(){
 }
 window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
 
+/* ---------- demos ---------- */
+function switchDemo(key){
+  if (!DEMOS[key]) return;
+  S.demo = key; COMPANY = DEMOS[key].company;
+  Object.assign(S, { reg:null, g2b:null, run:null, filter:"issues", q:"", shown:25, decisions:{}, mail:{}, tone:{}, edits:{}, emails:{}, editing:null, reviewer:"", agreed:false, approval:null, answer:null, problem:"" });
+  try { const u = new URL(location.href); u.searchParams.set("demo", key); history.replaceState(null, "", u); } catch {}
+}
+
 /* ---------- files ---------- */
 function loadSample(problem){
   S.regName = "purchase_register_nov.csv"; S.g2bName = "GSTR2B_" + COMPANY.gstin + "_112026.json"; S.regErr = S.g2bErr = "";
-  let csv = SAMPLE.csv, json = SAMPLE.json;
+  const SAMPLE = sampleFor(S.demo); let csv = SAMPLE.csv, json = SAMPLE.json;
   if (problem === "company") json = json.replace(COMPANY.gstin, mkGstin("24", "AAACM9911P"));
   if (problem === "month") json = json.replace('"rtnprd": "112026"', '"rtnprd": "102026"');
   if (problem === "nogstin") csv = csv.replace("Party GSTIN", "Ref");
@@ -799,7 +904,7 @@ document.addEventListener("click", e => {
   if (el.dataset.dec){ document.querySelectorAll("[data-dec]").forEach(b => b.setAttribute("aria-checked", b === el)); return; }
   const a = el.dataset.act;
   if (a === "sample"){ loadSample(); S.run = null; render(); toast("Sample files loaded. Check the results, then run."); }
-  else if (a === "dl-sample"){ download("purchase_register_nov.csv", SAMPLE.csv, "text/csv"); setTimeout(() => download("GSTR2B_" + COMPANY.gstin + "_112026.json", SAMPLE.json, "application/json"), 300); }
+  else if (a === "dl-sample"){ const SAMPLE = sampleFor(S.demo); download("purchase_register_nov.csv", SAMPLE.csv, "text/csv"); setTimeout(() => download("GSTR2B_" + COMPANY.gstin + "_112026.json", SAMPLE.json, "application/json"), 300); }
   else if (a === "run"){ if (!canRun()) return; S.run = reconcile(); S.decisions = {}; S.mail = {}; S.approval = null; S.answer = null; go("reconcile"); }
   else if (a === "rerun"){ S.run = reconcile(); render(); toast("Re-ran with the current rules. Your decisions were kept."); }
   else if (a === "more"){ S.shown += 50; render(); }
@@ -828,6 +933,7 @@ document.addEventListener("input", e => {
 });
 document.addEventListener("change", e => {
   if (e.target.id === "period"){ S.period = e.target.value; S.run = null; render(); }
+  if (e.target.id === "demo"){ switchDemo(e.target.value); loadSample(); render(); toast("Loaded " + DEMOS[S.demo].company.name + ". Run the reconciliation to see it."); }
   if (e.target.id === "problem" && e.target.value){ loadSample(e.target.value); S.run = null; render(); toast("Loaded a problem file. See the upload checks."); }
   if (e.target.dataset.file){ takeFile(e.target.dataset.file, e.target.files[0]); }
   if (e.target.id === "agree"){ S.agreed = e.target.checked; render(); }
