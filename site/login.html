@@ -30,12 +30,13 @@
   <h1>sign in</h1>
   <p class="lead" style="margin-top: var(--space-md)">For the team and judges; the rest is open to all.</p>
   <form id="auth" novalidate>
-    <div class="field"><label for="email">email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-    <div class="field"><label for="password">password</label><input id="password" name="password" type="password" autocomplete="current-password" minlength="6" required></div>
+    <div class="field" id="email-field"><label for="email">email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+    <div class="field" id="password-field"><label for="password" id="password-label">password</label><input id="password" name="password" type="password" autocomplete="current-password" minlength="6" required></div>
     <button class="btn btn--primary" type="submit" id="submit">sign in</button>
     <p class="auth__help" id="help" aria-live="polite"></p>
   </form>
   <p class="auth__switch"><span id="switch-text">No account yet?</span> <button type="button" id="switch">create one</button></p>
+  <p class="auth__switch" id="forgot-row"><button type="button" id="forgot">forgot your password?</button></p>
 </div></section>
 <script type="module" src="js/login.js"></script>
 </main>

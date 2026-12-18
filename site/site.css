@@ -194,6 +194,7 @@ html:not(.js) .ledger3d__pause { display: none; }
 
 /* login */
 .auth { max-width: 440px; }
+.auth [hidden] { display: none; }
 .auth form { display: grid; gap: var(--space-md); margin-top: var(--space-xl); }
 .field { display: grid; gap: var(--space-2xs); }
 .field label { font-size: var(--text-sm); color: var(--color-ink-2); }
