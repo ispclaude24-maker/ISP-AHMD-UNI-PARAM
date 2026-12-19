@@ -20,3 +20,10 @@ Path("site/js/agent-data.js").write_text(
     "// Generated from the Python agent (src/agent/analysis.py, rating.py). Do not edit by hand:\n"
     "// run tools/export_agent_data.py to regenerate.\nexport default " + json.dumps(data, indent=1, ensure_ascii=False) + ";\n",
     encoding="utf-8")
+
+# The serverless function (site/api/investigate.js) holds its own copy of the prompt, so the browser
+# can only send evidence, never a different instruction.
+Path("site/api").mkdir(exist_ok=True)
+Path("site/api/_agent.json").write_text(json.dumps(
+    {"system": SYSTEM_PROMPT, "pasteInstructions": PASTE_INSTRUCTIONS, "schema": OUTPUT_SCHEMA},
+    indent=1, ensure_ascii=False), encoding="utf-8")

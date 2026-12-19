@@ -34,7 +34,7 @@
 </div></section>
 
 <section><div class="container">
-  <div class="notice" role="note" style="margin-bottom: var(--space-lg)"><b>your files stay here</b><p>The matching, the checks and the invoice reading all run in this page. Nothing is uploaded to a server. The one step that leaves your computer is the question you choose to paste into claude.ai.</p></div>
+  <div class="notice" role="note" style="margin-bottom: var(--space-lg)"><b>your files stay here</b><p>The matching, the checks and the invoice reading all run in this page. Nothing is uploaded. Text leaves your computer only if you press “get Claude's answer now”, or paste the question into claude.ai yourself.</p></div>
 
   <form id="case" class="agent well" novalidate>
     <h2>1. the case</h2>
@@ -67,7 +67,14 @@
 </div></section>
 
 <section id="s-ask" hidden><div class="container">
-  <div class="head"><h2>3. ask claude</h2><p class="lead">Free. Copy the question, paste it into claude.ai, then paste Claude's whole reply back here.</p></div>
+  <div class="head"><h2>3. ask claude</h2><p class="lead">Get Claude's answer here in under a minute, or do it by hand for free.</p></div>
+  <div class="agent well">
+    <div class="actions"><button class="btn btn--primary" id="auto" type="button">get Claude's answer now</button></div>
+    <p id="auto-status" class="muted" role="status"></p>
+    <p id="error4" class="agent__error" role="alert" hidden></p>
+    <p class="muted">Pressing the button sends the figures and the evidence text, not your files or photos, through the LedgerLens server to Claude. It needs a signed-in account. Leave it alone for real borrower data you may not share. The free steps below send nothing until you paste.</p>
+  </div>
+  <div class="head"><h3>or do it by hand, free</h3></div>
   <div class="agent well">
     <ol class="steps" style="margin-top:0">
       <li>Copy the question. <button class="btn btn--secondary" id="copy" type="button">copy the question</button> <a class="btn btn--secondary" href="https://claude.ai/new" target="_blank" rel="noopener">open claude.ai</a></li>

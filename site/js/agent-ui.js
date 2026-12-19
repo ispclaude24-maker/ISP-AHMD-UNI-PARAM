@@ -2,6 +2,7 @@
 // Everything happens in the page. The only network use is loading the OCR engine, when photos are added.
 import { AgentError, prepare, finish, extractInvoice, borrowerGstin } from "./agent.js";
 import { parseReport, toHtml } from "./report-view.js";
+import { getClient } from "./auth.js";
 
 const $ = (id) => document.getElementById(id);
 const FILES = ["figures", "evidence", "register", "gstr2b"];
@@ -88,7 +89,7 @@ function showPrepared(p) {
   if (p.prompt) {
     $("prompt").value = p.prompt;
     $("reply").value = "";
-    say("error2", "");
+    say("error2", ""); say("error4", "");
   } else showReport(p.result);
 }
 
@@ -113,12 +114,47 @@ $("case").addEventListener("submit", async (e) => {
 });
 
 $("finish").addEventListener("click", () => {
-  say("error2", "");
+  say("error2", ""); say("error4", "");
   try { showReport(finish(state.prepared, $("reply").value)); }
   catch (err) {
     say("error2", err instanceof AgentError ? err.message : `Something unexpected went wrong: ${err.message || err}`);
     if (!(err instanceof AgentError)) console.error(err);
   }
+});
+
+// "Get Claude's answer now": the evidence goes to our server function, which adds the fixed instructions,
+// asks Claude and sends the answer text back. It then goes through the same checks as a pasted answer.
+const apiBase = () => window.LEDGERLENS_API ?? (location.hostname.endsWith("vercel.app") ? "" : "https://isp-ahmd-uni-param-flame.vercel.app");
+async function sessionToken() {
+  try { const c = await getClient(); const { data } = await c.auth.getSession(); return data.session?.access_token || null; } catch { return null; }
+}
+$("auto")?.addEventListener("click", async () => {
+  const btn = $("auto"), label = btn.textContent, note = $("auto-status");
+  say("error4", ""); btn.disabled = true; btn.setAttribute("aria-busy", "true"); btn.textContent = "Claude is investigating";
+  note.textContent = "This usually takes 20 to 60 seconds. Keep this page open.";
+  try {
+    const token = await sessionToken();
+    const r = await fetch(`${apiBase()}/api/investigate`, {
+      method: "POST", headers: { "content-type": "application/json", ...(token ? { authorization: `Bearer ${token}` } : {}) },
+      body: JSON.stringify({ message: state.prepared.message }),
+    });
+    const data = await r.json().catch(() => null);
+    if (!r.ok) { const e = new Error(data?.message || `The server answered ${r.status}.`); e.code = data?.error; throw e; }
+    $("reply").value = data.text;
+    showReport(finish(state.prepared, data.text));
+  } catch (err) {
+    const box = $("error4");
+    if (err.code === "signin") {
+      box.textContent = "Sign in to get instant answers. "; const a = document.createElement("a"); a.href = "login.html"; a.textContent = "Go to sign in"; box.append(a); box.hidden = false;
+    } else if (err instanceof AgentError) {
+      say("error4", `${err.message} Claude's answer is in the box below if you want to look at it.`);
+    } else if (err.code) {
+      say("error4", err.message);
+    } else {
+      say("error4", "Could not reach the server. Use the free paste steps below.");
+      console.error(err);
+    }
+  } finally { btn.disabled = false; btn.removeAttribute("aria-busy"); btn.textContent = label; note.textContent = ""; }
 });
 
 $("copy").addEventListener("click", async () => {

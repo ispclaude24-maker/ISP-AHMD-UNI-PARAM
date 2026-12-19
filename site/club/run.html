@@ -32,7 +32,7 @@
     <p>The real agent, in your browser. Add any borrower’s GST files and get the report.</p>
   </div>
 
-  <div class="note" role="note"><b>your files stay here</b><p>The matching, the checks and the invoice reading all run in this page. Nothing is uploaded to a server. The one step that leaves your computer is the question you choose to paste into claude.ai.</p></div>
+  <div class="note" role="note"><b>your files stay here</b><p>The matching, the checks and the invoice reading all run in this page. Nothing is uploaded. Text leaves your computer only if you press “get Claude’s answer now”, or paste the question into claude.ai yourself.</p></div>
 
   <form id="case" class="panel" novalidate>
     <h2>1. the case</h2>
@@ -56,7 +56,12 @@
 
   <section id="s-ask" class="panel" hidden>
     <h2>3. ask claude</h2>
-    <p class="muted">Free. Copy the question, paste it into claude.ai, then paste Claude’s whole reply back here.</p>
+    <p class="muted">Get Claude’s answer here in under a minute, or do it by hand for free.</p>
+    <div class="actions"><button class="btn btn--solid" id="auto" type="button">get Claude’s answer now</button></div>
+    <p id="auto-status" class="muted" role="status"></p>
+    <p id="error4" class="agent__error" role="alert" hidden></p>
+    <p class="muted">Pressing the button sends the figures and the evidence text, not your files or photos, through the LedgerLens server to Claude. It needs a signed-in account. Leave it alone for real borrower data you may not share. The free steps below send nothing until you paste.</p>
+    <h3 class="rpt-label">or do it by hand, free</h3>
     <ol class="steps">
       <li>Copy the question. <button class="btn" id="copy" type="button">copy the question</button> <a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">open claude.ai</a></li>
       <li>In claude.ai start a new chat and paste it as one message. The free plan works.</li>

@@ -1,5 +1,6 @@
 {
   "buildCommand": "cp -r ../prototype ../prototype-business . && mkdir -p site && cp -r img site/img",
   "outputDirectory": ".",
-  "cleanUrls": false
+  "cleanUrls": false,
+  "functions": { "api/investigate.js": { "maxDuration": 60 } }
 }
