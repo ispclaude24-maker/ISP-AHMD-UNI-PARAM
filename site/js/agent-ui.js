@@ -166,7 +166,7 @@ $("reset").addEventListener("click", () => {
 
 // --------------------------------------------------------------------- the samples
 
-const BASE = "samples/agent/";
+const BASE = document.documentElement.dataset.samples || "samples/agent/";
 async function fetchText(url) {
   const r = await fetch(url);
   if (!r.ok) throw new AgentError(`Could not load ${url}`);
