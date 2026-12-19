@@ -1,0 +1,868 @@
+{
+ "data": {
+  "gstin": "24AAGCK2290E1ZS",
+  "rtnprd": "112026",
+  "gendt": "14-12-2026",
+  "docdata": {
+   "b2b": [
+    {
+     "ctin": "24AAGFK4101B1Z6",
+     "trdnm": "Kutch Alloys",
+     "inv": [
+      {
+       "inum": "KA/1300",
+       "dt": "01-11-2026",
+       "val": 24308,
+       "txval": 20600,
+       "igst": 0,
+       "cgst": 1854,
+       "sgst": 1854,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KA/1308",
+       "dt": "25-11-2026",
+       "val": 16640,
+       "txval": 13000,
+       "igst": 0,
+       "cgst": 1820,
+       "sgst": 1820,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KA/1316",
+       "dt": "21-11-2026",
+       "val": 41160,
+       "txval": 39200,
+       "igst": 0,
+       "cgst": 980,
+       "sgst": 980,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KA/1324",
+       "dt": "17-11-2026",
+       "val": 66976,
+       "txval": 59800,
+       "igst": 0,
+       "cgst": 3588,
+       "sgst": 3588,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KA/1332",
+       "dt": "13-11-2026",
+       "val": 42126,
+       "txval": 35700,
+       "igst": 0,
+       "cgst": 3213,
+       "sgst": 3213,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KA/1340",
+       "dt": "09-11-2026",
+       "val": 49616,
+       "txval": 44300,
+       "igst": 0,
+       "cgst": 2658,
+       "sgst": 2658,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KA/1348",
+       "dt": "05-11-2026",
+       "val": 11092,
+       "txval": 9400,
+       "igst": 0,
+       "cgst": 846,
+       "sgst": 846,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KA/1356",
+       "dt": "01-11-2026",
+       "val": 25488,
+       "txval": 21600,
+       "igst": 0,
+       "cgst": 1944,
+       "sgst": 1944,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KA/1364",
+       "dt": "25-11-2026",
+       "val": 43188,
+       "txval": 36600,
+       "igst": 0,
+       "cgst": 3294,
+       "sgst": 3294,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KA/1372",
+       "dt": "21-11-2026",
+       "val": 46561.2,
+       "txval": 44344,
+       "igst": 0,
+       "cgst": 1108.6,
+       "sgst": 1108.6,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KA/1380",
+       "dt": "17-11-2026",
+       "val": 19320,
+       "txval": 18400,
+       "igst": 0,
+       "cgst": 460,
+       "sgst": 460,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "KA/9901",
+       "dt": "10-11-2026",
+       "val": 44840,
+       "txval": 38000,
+       "igst": 0,
+       "cgst": 3420,
+       "sgst": 3420,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24AAHFM5202C1ZX",
+     "trdnm": "Morbi Ceramics Supply",
+     "inv": [
+      {
+       "inum": "MCS/1301",
+       "dt": "04-11-2026",
+       "val": 57230,
+       "txval": 48500,
+       "igst": 0,
+       "cgst": 4365,
+       "sgst": 4365,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "MCS/1309",
+       "dt": "28-11-2026",
+       "val": 38232,
+       "txval": 32400,
+       "igst": 0,
+       "cgst": 2916,
+       "sgst": 2916,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "MCS/1317",
+       "dt": "24-11-2026",
+       "val": 66670,
+       "txval": 56500,
+       "igst": 0,
+       "cgst": 5085,
+       "sgst": 5085,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "MCS/1325",
+       "dt": "20-11-2026",
+       "val": 55460,
+       "txval": 47000,
+       "igst": 0,
+       "cgst": 4230,
+       "sgst": 4230,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "MCS/1333",
+       "dt": "16-11-2026",
+       "val": 29190,
+       "txval": 27800,
+       "igst": 0,
+       "cgst": 695,
+       "sgst": 695,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "MCS/1341",
+       "dt": "12-11-2026",
+       "val": 41160,
+       "txval": 39200,
+       "igst": 0,
+       "cgst": 980,
+       "sgst": 980,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "MCS/1349",
+       "dt": "08-11-2026",
+       "val": 44940,
+       "txval": 42800,
+       "igst": 0,
+       "cgst": 1070,
+       "sgst": 1070,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "MCS/1357",
+       "dt": "04-11-2026",
+       "val": 51968,
+       "txval": 46400,
+       "igst": 0,
+       "cgst": 2784,
+       "sgst": 2784,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "MCS/1365",
+       "dt": "28-11-2026",
+       "val": 23600,
+       "txval": 20000,
+       "igst": 0,
+       "cgst": 1800,
+       "sgst": 1800,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "MCS/1373",
+       "dt": "24-11-2026",
+       "val": 52395,
+       "txval": 49900,
+       "igst": 0,
+       "cgst": 1247.5,
+       "sgst": 1247.5,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "MCS/1381",
+       "dt": "20-11-2026",
+       "val": 56385,
+       "txval": 53700,
+       "igst": 0,
+       "cgst": 1342.5,
+       "sgst": 1342.5,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24AAJFB6303D1Z0",
+     "trdnm": "Bhuj Fabricators",
+     "inv": [
+      {
+       "inum": "BF/1302",
+       "dt": "07-11-2026",
+       "val": 41984,
+       "txval": 32800,
+       "igst": 0,
+       "cgst": 4592,
+       "sgst": 4592,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BF/1310",
+       "dt": "03-11-2026",
+       "val": 35616,
+       "txval": 31800,
+       "igst": 0,
+       "cgst": 1908,
+       "sgst": 1908,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BF/1318",
+       "dt": "27-11-2026",
+       "val": 20768,
+       "txval": 17600,
+       "igst": 0,
+       "cgst": 1584,
+       "sgst": 1584,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BF/1326",
+       "dt": "23-11-2026",
+       "val": 58882,
+       "txval": 49900,
+       "igst": 0,
+       "cgst": 4491,
+       "sgst": 4491,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BF/1334",
+       "dt": "19-11-2026",
+       "val": 20768,
+       "txval": 17600,
+       "igst": 0,
+       "cgst": 1584,
+       "sgst": 1584,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BF/1342",
+       "dt": "15-11-2026",
+       "val": 52864,
+       "txval": 44800,
+       "igst": 0,
+       "cgst": 4032,
+       "sgst": 4032,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BF/1350",
+       "dt": "11-11-2026",
+       "val": 31860,
+       "txval": 27000,
+       "igst": 0,
+       "cgst": 2430,
+       "sgst": 2430,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BF/1358",
+       "dt": "07-11-2026",
+       "val": 61740,
+       "txval": 58800,
+       "igst": 0,
+       "cgst": 1470,
+       "sgst": 1470,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BF/1366",
+       "dt": "03-11-2026",
+       "val": 18054,
+       "txval": 15300,
+       "igst": 0,
+       "cgst": 1377,
+       "sgst": 1377,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BF/1374",
+       "dt": "27-11-2026",
+       "val": 14160,
+       "txval": 12000,
+       "igst": 0,
+       "cgst": 1080,
+       "sgst": 1080,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BF/1382",
+       "dt": "23-11-2026",
+       "val": 33040,
+       "txval": 28000,
+       "igst": 0,
+       "cgst": 2520,
+       "sgst": 2520,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BF/9902",
+       "dt": "19-11-2026",
+       "val": 29680,
+       "txval": 26500,
+       "igst": 0,
+       "cgst": 1590,
+       "sgst": 1590,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24AALFG8505F1ZH",
+     "trdnm": "Gandhidham Logistics",
+     "inv": [
+      {
+       "inum": "GL/1304",
+       "dt": "13-11-2026",
+       "val": 33545.04,
+       "txval": 28428,
+       "igst": 0,
+       "cgst": 2558.52,
+       "sgst": 2558.52,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GL/1312",
+       "dt": "09-11-2026",
+       "val": 22575,
+       "txval": 21500,
+       "igst": 0,
+       "cgst": 537.5,
+       "sgst": 537.5,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GL/1320",
+       "dt": "05-11-2026",
+       "val": 55440,
+       "txval": 49500,
+       "igst": 0,
+       "cgst": 2970,
+       "sgst": 2970,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GL/1328",
+       "dt": "01-11-2026",
+       "val": 36698,
+       "txval": 31100,
+       "igst": 0,
+       "cgst": 2799,
+       "sgst": 2799,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GL/1336",
+       "dt": "25-11-2026",
+       "val": 47600,
+       "txval": 42500,
+       "igst": 0,
+       "cgst": 2550,
+       "sgst": 2550,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GL/1344",
+       "dt": "21-11-2026",
+       "val": 66670,
+       "txval": 56500,
+       "igst": 0,
+       "cgst": 5085,
+       "sgst": 5085,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GL/1352",
+       "dt": "17-11-2026",
+       "val": 35990,
+       "txval": 30500,
+       "igst": 0,
+       "cgst": 2745,
+       "sgst": 2745,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GL/1360",
+       "dt": "13-11-2026",
+       "val": 29120,
+       "txval": 26000,
+       "igst": 0,
+       "cgst": 1560,
+       "sgst": 1560,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GL/1368",
+       "dt": "09-11-2026",
+       "val": 33600,
+       "txval": 32000,
+       "igst": 0,
+       "cgst": 800,
+       "sgst": 800,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GL/1376",
+       "dt": "05-11-2026",
+       "val": 52080,
+       "txval": 46500,
+       "igst": 0,
+       "cgst": 2790,
+       "sgst": 2790,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GL/1384",
+       "dt": "01-11-2026",
+       "val": 20608,
+       "txval": 16100,
+       "igst": 0,
+       "cgst": 2254,
+       "sgst": 2254,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "27AANCP1707H1ZC",
+     "trdnm": "Pune Precision Gauges",
+     "inv": [
+      {
+       "inum": "PPG/1306",
+       "dt": "19-11-2026",
+       "val": 35872,
+       "txval": 30400,
+       "igst": 5472,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "PPG/1314",
+       "dt": "15-11-2026",
+       "val": 50976,
+       "txval": 43200,
+       "igst": 7776,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "PPG/1322",
+       "dt": "11-11-2026",
+       "val": 65254,
+       "txval": 55300,
+       "igst": 9954,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "PPG/1330",
+       "dt": "07-11-2026",
+       "val": 28032,
+       "txval": 21900,
+       "igst": 6132,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "PPG/1338",
+       "dt": "03-11-2026",
+       "val": 51461.12,
+       "txval": 40204,
+       "igst": 11257.12,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "PPG/1346",
+       "dt": "27-11-2026",
+       "val": 9440,
+       "txval": 8000,
+       "igst": 1440,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "PPG/1354",
+       "dt": "23-11-2026",
+       "val": 40110,
+       "txval": 38200,
+       "igst": 1910,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "PPG/1362",
+       "dt": "19-11-2026",
+       "val": 63484,
+       "txval": 53800,
+       "igst": 9684,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "PPG/1370",
+       "dt": "15-11-2026",
+       "val": 34048,
+       "txval": 26600,
+       "igst": 7448,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "PPG/1378",
+       "dt": "11-11-2026",
+       "val": 36096,
+       "txval": 28200,
+       "igst": 7896,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "PPG/9903",
+       "dt": "23-11-2026",
+       "val": 51920,
+       "txval": 44000,
+       "igst": 7920,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "33AAPCC2808J1ZL",
+     "trdnm": "Chennai Bearings",
+     "inv": [
+      {
+       "inum": "CB/1307",
+       "dt": "22-11-2026",
+       "val": 22184,
+       "txval": 18800,
+       "igst": 3384,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "CB/1315",
+       "dt": "18-11-2026",
+       "val": 9975,
+       "txval": 9500,
+       "igst": 475,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "CB/1323",
+       "dt": "14-11-2026",
+       "val": 23310,
+       "txval": 22200,
+       "igst": 1110,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "CB/1331",
+       "dt": "10-11-2026",
+       "val": 18585,
+       "txval": 17700,
+       "igst": 885,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "CB/1339",
+       "dt": "06-11-2026",
+       "val": 37996,
+       "txval": 32200,
+       "igst": 5796,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "CB/1347",
+       "dt": "02-11-2026",
+       "val": 41064,
+       "txval": 34800,
+       "igst": 6264,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "CB/1355",
+       "dt": "26-11-2026",
+       "val": 29849.4,
+       "txval": 28428,
+       "igst": 1421.4,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "CB/1363",
+       "dt": "22-11-2026",
+       "val": 12744,
+       "txval": 10800,
+       "igst": 1944,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "CB/1371",
+       "dt": "18-11-2026",
+       "val": 17664,
+       "txval": 13800,
+       "igst": 3864,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "CB/1379",
+       "dt": "14-11-2026",
+       "val": 17584,
+       "txval": 15700,
+       "igst": 1884,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24AAMFM9606G1Z4",
+     "trdnm": "Mundra Marine Parts",
+     "inv": [
+      {
+       "inum": "MMP/1313",
+       "dt": "12-11-2026",
+       "val": 33630,
+       "txval": 28500,
+       "igst": 0,
+       "cgst": 2565,
+       "sgst": 2565,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "MMP/1321",
+       "dt": "08-11-2026",
+       "val": 11833.04,
+       "txval": 10028,
+       "igst": 0,
+       "cgst": 902.52,
+       "sgst": 902.52,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "MMP/1337",
+       "dt": "28-11-2026",
+       "val": 13952,
+       "txval": 10900,
+       "igst": 0,
+       "cgst": 1526,
+       "sgst": 1526,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "MMP/1345",
+       "dt": "24-11-2026",
+       "val": 36960,
+       "txval": 33000,
+       "igst": 0,
+       "cgst": 1980,
+       "sgst": 1980,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "MMP/1361",
+       "dt": "16-11-2026",
+       "val": 12160,
+       "txval": 9500,
+       "igst": 0,
+       "cgst": 1330,
+       "sgst": 1330,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "MMP/1369",
+       "dt": "12-11-2026",
+       "val": 52395,
+       "txval": 49900,
+       "igst": 0,
+       "cgst": 1247.5,
+       "sgst": 1247.5,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "MMP/1385",
+       "dt": "04-11-2026",
+       "val": 36736,
+       "txval": 28700,
+       "igst": 0,
+       "cgst": 4018,
+       "sgst": 4018,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    }
+   ],
+   "cdnr": []
+  }
+ }
+}

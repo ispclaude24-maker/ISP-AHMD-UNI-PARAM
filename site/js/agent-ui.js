@@ -1,6 +1,7 @@
 // The "run it" page: reads the files the visitor picks, runs the agent in agent.js, shows the result.
 // Everything happens in the page. The only network use is loading the OCR engine, when photos are added.
 import { AgentError, prepare, finish, extractInvoice, borrowerGstin } from "./agent.js";
+import { parseReport, toHtml } from "./report-view.js";
 
 const $ = (id) => document.getElementById(id);
 const FILES = ["figures", "evidence", "register", "gstr2b"];
@@ -65,36 +66,13 @@ async function readScans(files, gstr2bText) {
   return results;
 }
 
-// ------------------------------------------------------------ a tiny Markdown view
-
-function inline(s) {
-  return esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|[\s(])_(.+?)_(?=[\s).,;:]|$)/g, "$1<i>$2</i>");
-}
-function markdown(md) {
-  const out = [], lines = md.split("\n");
-  for (let i = 0; i < lines.length; i++) {
-    const l = lines[i];
-    if (/^\|/.test(l) && /^\|[-| ]+\|$/.test(lines[i + 1] || "")) {
-      const split = (row) => row.replace(/^\||\|$/g, "").split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, "|"));
-      const head = split(l); i += 2; const rows = [];
-      while (i < lines.length && /^\|/.test(lines[i])) rows.push(split(lines[i++])); i--;
-      out.push(`<table><thead><tr>${head.map((h) => `<th>${inline(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`);
-    } else if (/^# /.test(l)) out.push(`<h2>${inline(l.slice(2))}</h2>`);
-    else if (/^## /.test(l)) out.push(`<h3>${inline(l.slice(3))}</h3>`);
-    else if (/^- /.test(l)) { const items = []; while (i < lines.length && /^- /.test(lines[i])) items.push(lines[i++].slice(2)); i--; out.push(`<ul>${items.map((x) => `<li>${inline(x)}</li>`).join("")}</ul>`); }
-    else if (/^\d+\. /.test(l)) { const items = []; while (i < lines.length && /^\d+\. /.test(lines[i])) items.push(lines[i++].replace(/^\d+\. /, "")); i--; out.push(`<ol>${items.map((x) => `<li>${inline(x)}</li>`).join("")}</ol>`); }
-    else if (l.trim()) out.push(`<p>${inline(l)}</p>`);
-  }
-  return out.join("\n");
-}
-
 // ----------------------------------------------------------------- showing results
 
 function showReport(result) {
   state.result = result;
   $("level").textContent = result.rating.level;
   $("reason").textContent = result.rating.reason;
-  $("report").innerHTML = markdown(result.report);
+  $("report").innerHTML = toHtml(parseReport(result.report));
   $("s-report").hidden = false;
   $("s-report").scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -155,6 +133,20 @@ $("download").addEventListener("click", () => {
   a.href = URL.createObjectURL(new Blob([state.result.report], { type: "text/markdown" }));
   a.download = `${($("name").value || "report").trim().replace(/[^\w.-]+/g, "_")}.md`;
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+
+$("download-pdf")?.addEventListener("click", async () => {
+  const btn = $("download-pdf"), label = btn.textContent;
+  say("error3", ""); btn.disabled = true; btn.setAttribute("aria-busy", "true"); btn.textContent = "building the PDF";
+  try {
+    const { downloadPdf } = await import("./report-pdf.js");
+    const title = (state.result.report.match(/^# (.+)$/m) || [, "LedgerLens report"])[1];
+    const file = `${($("name").value || "report").trim().replace(/[^\w.-]+/g, "_")}.pdf`;
+    await downloadPdf(state.result.report, { title, level: state.result.rating.level, reason: state.result.rating.reason }, file);
+  } catch (err) {
+    console.error(err);
+    say("error3", `The PDF could not be built (${err.message || err}). You can still press Ctrl+P and choose Save as PDF, or download the Markdown.`);
+  } finally { btn.disabled = false; btn.removeAttribute("aria-busy"); btn.textContent = label; }
 });
 
 $("reset").addEventListener("click", () => {

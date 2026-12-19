@@ -1,0 +1,771 @@
+{
+ "data": {
+  "gstin": "24AAHCR3315F1ZQ",
+  "rtnprd": "112026",
+  "gendt": "14-12-2026",
+  "docdata": {
+   "b2b": [
+    {
+     "ctin": "27AAQCP3101K1ZA",
+     "trdnm": "Pune Auto Forgings",
+     "inv": [
+      {
+       "inum": "PAF/2400",
+       "dt": "01-11-2026",
+       "val": 48944,
+       "txval": 43700,
+       "igst": 5244,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "PAF/2407",
+       "dt": "01-11-2026",
+       "val": 21888,
+       "txval": 17100,
+       "igst": 4788,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "PAF/2414",
+       "dt": "01-11-2026",
+       "val": 51856,
+       "txval": 46300,
+       "igst": 5556,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "PAF/2421",
+       "dt": "01-11-2026",
+       "val": 52640,
+       "txval": 47000,
+       "igst": 5640,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "PAF/2428",
+       "dt": "01-11-2026",
+       "val": 52274,
+       "txval": 44300,
+       "igst": 7974,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "PAF/2435",
+       "dt": "01-11-2026",
+       "val": 36934,
+       "txval": 31300,
+       "igst": 5634,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "PAF/2442",
+       "dt": "01-11-2026",
+       "val": 26544,
+       "txval": 23700,
+       "igst": 2844,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "PAF/2449",
+       "dt": "01-11-2026",
+       "val": 10528,
+       "txval": 9400,
+       "igst": 1128,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "PAF/2456",
+       "dt": "01-11-2026",
+       "val": 37248,
+       "txval": 29100,
+       "igst": 8148,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "33AARCC4202L1ZN",
+     "trdnm": "Chennai Gaskets",
+     "inv": [
+      {
+       "inum": "CG/2401",
+       "dt": "05-11-2026",
+       "val": 54272,
+       "txval": 42400,
+       "igst": 11872,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "CG/2408",
+       "dt": "05-11-2026",
+       "val": 52392,
+       "txval": 44400,
+       "igst": 7992,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "CG/2415",
+       "dt": "05-11-2026",
+       "val": 64256,
+       "txval": 50200,
+       "igst": 14056,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "CG/2422",
+       "dt": "05-11-2026",
+       "val": 51584,
+       "txval": 40300,
+       "igst": 11284,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "CG/2429",
+       "dt": "05-11-2026",
+       "val": 27216,
+       "txval": 24300,
+       "igst": 2916,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "CG/2436",
+       "dt": "05-11-2026",
+       "val": 19588,
+       "txval": 16600,
+       "igst": 2988,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "CG/2443",
+       "dt": "05-11-2026",
+       "val": 34338,
+       "txval": 29100,
+       "igst": 5238,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "CG/2450",
+       "dt": "05-11-2026",
+       "val": 66080,
+       "txval": 56000,
+       "igst": 10080,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "CG/2457",
+       "dt": "05-11-2026",
+       "val": 35840,
+       "txval": 28000,
+       "igst": 7840,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "CG/8801",
+       "dt": "25-11-2026",
+       "val": 34220,
+       "txval": 29000,
+       "igst": 5220,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "29AASCB5303M1Z6",
+     "trdnm": "Bengaluru Fasteners",
+     "inv": [
+      {
+       "inum": "BF/2402",
+       "dt": "09-11-2026",
+       "val": 34720,
+       "txval": 31000,
+       "igst": 3720,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BF/2409",
+       "dt": "09-11-2026",
+       "val": 36992,
+       "txval": 28900,
+       "igst": 8092,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BF/2416",
+       "dt": "09-11-2026",
+       "val": 24752,
+       "txval": 22100,
+       "igst": 2652,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BF/2423",
+       "dt": "09-11-2026",
+       "val": 10368,
+       "txval": 8100,
+       "igst": 2268,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BF/2430",
+       "dt": "09-11-2026",
+       "val": 11136,
+       "txval": 8700,
+       "igst": 2436,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BF/2437",
+       "dt": "09-11-2026",
+       "val": 33936,
+       "txval": 30300,
+       "igst": 3636,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BF/2444",
+       "dt": "09-11-2026",
+       "val": 63248,
+       "txval": 53600,
+       "igst": 9648,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BF/2451",
+       "dt": "09-11-2026",
+       "val": 16240,
+       "txval": 14500,
+       "igst": 1740,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BF/8802",
+       "dt": "26-11-2026",
+       "val": 71980,
+       "txval": 61000,
+       "igst": 10980,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "03AATCL6404N1Z3",
+     "trdnm": "Ludhiana Castings",
+     "inv": [
+      {
+       "inum": "LC/2403",
+       "dt": "13-11-2026",
+       "val": 13688,
+       "txval": 11600,
+       "igst": 2088,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "LC/2410",
+       "dt": "13-11-2026",
+       "val": 58056,
+       "txval": 49200,
+       "igst": 8856,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "LC/2417",
+       "dt": "13-11-2026",
+       "val": 38704,
+       "txval": 32800,
+       "igst": 5904,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "LC/2424",
+       "dt": "13-11-2026",
+       "val": 63720,
+       "txval": 54000,
+       "igst": 9720,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "LC/2431",
+       "dt": "13-11-2026",
+       "val": 13056,
+       "txval": 10200,
+       "igst": 2856,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "LC/2438",
+       "dt": "13-11-2026",
+       "val": 64428,
+       "txval": 54600,
+       "igst": 9828,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "LC/2445",
+       "dt": "13-11-2026",
+       "val": 41418,
+       "txval": 35100,
+       "igst": 6318,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "LC/2452",
+       "dt": "13-11-2026",
+       "val": 33936,
+       "txval": 30300,
+       "igst": 3636,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24AAUFR7505P1ZE",
+     "trdnm": "Rajkot Bearings",
+     "inv": [
+      {
+       "inum": "RB/2404",
+       "dt": "17-11-2026",
+       "val": 22176,
+       "txval": 19800,
+       "igst": 0,
+       "cgst": 1188,
+       "sgst": 1188,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "RB/2411",
+       "dt": "17-11-2026",
+       "val": 67968,
+       "txval": 53100,
+       "igst": 0,
+       "cgst": 7434,
+       "sgst": 7434,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "RB/2418",
+       "dt": "17-11-2026",
+       "val": 53690,
+       "txval": 45500,
+       "igst": 0,
+       "cgst": 4095,
+       "sgst": 4095,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "RB/2425",
+       "dt": "17-11-2026",
+       "val": 44928,
+       "txval": 35100,
+       "igst": 0,
+       "cgst": 4914,
+       "sgst": 4914,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "RB/2432",
+       "dt": "17-11-2026",
+       "val": 18688,
+       "txval": 14600,
+       "igst": 0,
+       "cgst": 2044,
+       "sgst": 2044,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "RB/2439",
+       "dt": "17-11-2026",
+       "val": 58576,
+       "txval": 52300,
+       "igst": 0,
+       "cgst": 3138,
+       "sgst": 3138,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "RB/2446",
+       "dt": "17-11-2026",
+       "val": 49024,
+       "txval": 38300,
+       "igst": 0,
+       "cgst": 5362,
+       "sgst": 5362,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "RB/2453",
+       "dt": "17-11-2026",
+       "val": 64310,
+       "txval": 54500,
+       "igst": 0,
+       "cgst": 4905,
+       "sgst": 4905,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "RB/3012",
+       "dt": "12-11-2026",
+       "val": 38940,
+       "txval": 33000,
+       "igst": 0,
+       "cgst": 2970,
+       "sgst": 2970,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24AAVFJ8606Q1ZF",
+     "trdnm": "Jamnagar Brass Parts",
+     "inv": [
+      {
+       "inum": "JBP/2405",
+       "dt": "21-11-2026",
+       "val": 27008,
+       "txval": 21100,
+       "igst": 0,
+       "cgst": 2954,
+       "sgst": 2954,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "JBP/2412",
+       "dt": "21-11-2026",
+       "val": 56576,
+       "txval": 44200,
+       "igst": 0,
+       "cgst": 6188,
+       "sgst": 6188,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "JBP/2419",
+       "dt": "21-11-2026",
+       "val": 10856,
+       "txval": 9200,
+       "igst": 0,
+       "cgst": 828,
+       "sgst": 828,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "JBP/2426",
+       "dt": "21-11-2026",
+       "val": 44722,
+       "txval": 37900,
+       "igst": 0,
+       "cgst": 3411,
+       "sgst": 3411,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "JBP/2433",
+       "dt": "21-11-2026",
+       "val": 19352,
+       "txval": 16400,
+       "igst": 0,
+       "cgst": 1476,
+       "sgst": 1476,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "JBP/2440",
+       "dt": "21-11-2026",
+       "val": 59118,
+       "txval": 50100,
+       "igst": 0,
+       "cgst": 4509,
+       "sgst": 4509,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "JBP/2447",
+       "dt": "21-11-2026",
+       "val": 19234,
+       "txval": 16300,
+       "igst": 0,
+       "cgst": 1467,
+       "sgst": 1467,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "JBP/2454",
+       "dt": "21-11-2026",
+       "val": 9440,
+       "txval": 8000,
+       "igst": 0,
+       "cgst": 720,
+       "sgst": 720,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "JBP/771",
+       "dt": "18-11-2026",
+       "val": 54280,
+       "txval": 46000,
+       "igst": 0,
+       "cgst": 4140,
+       "sgst": 4140,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "27AAWCA9707R1ZH",
+     "trdnm": "Aurangabad Dies",
+     "inv": [
+      {
+       "inum": "AD/2406",
+       "dt": "25-11-2026",
+       "val": 25724,
+       "txval": 21800,
+       "igst": 3924,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "AD/2413",
+       "dt": "25-11-2026",
+       "val": 13452,
+       "txval": 11400,
+       "igst": 2052,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "AD/2420",
+       "dt": "25-11-2026",
+       "val": 55440,
+       "txval": 49500,
+       "igst": 5940,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "AD/2427",
+       "dt": "25-11-2026",
+       "val": 25472,
+       "txval": 19900,
+       "igst": 5572,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "AD/2434",
+       "dt": "25-11-2026",
+       "val": 55664,
+       "txval": 49700,
+       "igst": 5964,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "AD/2441",
+       "dt": "25-11-2026",
+       "val": 70564,
+       "txval": 59800,
+       "igst": 10764,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "AD/2448",
+       "dt": "25-11-2026",
+       "val": 47104,
+       "txval": 36800,
+       "igst": 10304,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "AD/2455",
+       "dt": "25-11-2026",
+       "val": 72704,
+       "txval": 56800,
+       "igst": 15904,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    }
+   ],
+   "cdnr": [
+    {
+     "ctin": "27AAQCP3101K1ZA",
+     "trdnm": "Pune Auto Forgings",
+     "nt": [
+      {
+       "ntnum": "PAF-CN-07",
+       "typ": "C",
+       "dt": "21-11-2026",
+       "val": 16520,
+       "txval": 14000,
+       "igst": 2520,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0
+      }
+     ]
+    },
+    {
+     "ctin": "03AATCL6404N1Z3",
+     "trdnm": "Ludhiana Castings",
+     "nt": [
+      {
+       "ntnum": "LC-CN-02",
+       "typ": "C",
+       "dt": "21-11-2026",
+       "val": 10080,
+       "txval": 9000,
+       "igst": 1080,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
