@@ -81,6 +81,24 @@
     <div class="actions"><button class="btn btn--solid" id="download-pdf" type="button">download as PDF</button><button class="btn" id="download" type="button">download as Markdown</button></div>
     <p id="error3" class="agent__error" role="alert" hidden></p>
   </section>
+
+<section id="s-mail" class="section-gap" hidden><div class="mailwrap">
+  <div class="head"><h2>5. email the suppliers</h2></div>
+  <p class="lead" id="mail-intro"></p>
+  <div class="mail">
+    <div class="mail__queue" id="mail-queue" aria-label="Suppliers to email"></div>
+    <div class="mail__draft">
+      <div class="chips" id="mail-tones" role="group" aria-label="Tone of the email"></div>
+      <div class="field"><label for="mail-to">To</label><input id="mail-to" type="text" inputmode="email" autocomplete="off" spellcheck="false" placeholder="supplier@example.com"><small id="mail-to-note"></small></div>
+      <div class="field"><label for="mail-subject">Subject</label><input id="mail-subject" type="text" autocomplete="off"></div>
+      <div class="field"><label for="mail-body">Email text, edit it if you like</label><textarea id="mail-body" rows="15"></textarea></div>
+      <p class="muted" id="mail-why"></p>
+      <div class="actions"><button class="btn btn--solid" id="mail-open" type="button">open in my email app</button><button class="btn " id="mail-copy" type="button">copy the email</button><button class="btn " id="mail-done" type="button">mark as handled</button></div>
+      <p id="mail-status" class="muted" role="status"></p>
+    </div>
+  </div>
+  <div class="field mail__list"><label for="f-mails">optional: supplier emails, a csv with gstin and email columns</label><input id="f-mails" type="file" accept=".csv,text/csv"><output id="o-mails"></output></div>
+</div></section>
 </div></main>
 
 <footer class="foot"><div class="wrap">

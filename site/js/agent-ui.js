@@ -3,6 +3,7 @@
 import { AgentError, prepare, finish, extractInvoice, borrowerGstin } from "./agent.js";
 import { parseReport, toHtml } from "./report-view.js";
 import { getClient } from "./auth.js";
+import { buildQueue, makeDraft, TONES, isEmail, parseEmails, mailtoUrl } from "./supplier-mail.js";
 
 const $ = (id) => document.getElementById(id);
 const FILES = ["figures", "evidence", "register", "gstr2b"];
@@ -86,12 +87,87 @@ function showPrepared(p) {
   $("s-flags").hidden = false;
   $("s-ask").hidden = !p.prompt;
   $("s-report").hidden = true;
+  showMail(p);
   if (p.prompt) {
     $("prompt").value = p.prompt;
     $("reply").value = "";
     say("error2", ""); say("error4", "");
   } else showReport(p.result);
 }
+
+
+// ------------------------------------------------------------- supplier emails
+// For each supplier whose invoices GSTR-2B does not back: a Polite, Firm or Last warning draft the person can edit.
+// Nothing is sent from the site. "open in my email app" hands the draft to the person's own mail program.
+
+const mail = { queue: [], sel: null, tone: {}, to: {}, edits: {}, done: {}, preset: {} };
+const inrText = (n) => "Rs " + Math.round(n).toLocaleString("en-IN");
+const mailCtx = () => ({ company: state.prepared?.name, companyGstin: state.files.gstr2b ? borrowerGstin(state.files.gstr2b.text) : null });
+const mailSay = (msg, bad = false) => { const el = $("mail-status"); el.textContent = msg || ""; el.classList.toggle("is-bad", !!bad); };
+const curSupplier = () => mail.queue.find((s) => s.gstin === mail.sel);
+const curTone = (s) => mail.tone[s.gstin] || s.auto;
+const curDraft = (s) => { const t = curTone(s); return mail.edits[`${s.gstin}|${t}`] || makeDraft(s, t, mailCtx()); };
+
+function renderMail() {
+  const s = curSupplier(); if (!s) return;
+  const tone = curTone(s), d = curDraft(s);
+  $("mail-queue").innerHTML = mail.queue.map((x) => `<button type="button" class="mailq" data-g="${esc(x.gstin)}"${x.gstin === s.gstin ? ' aria-current="true"' : ""}>
+    <span class="mailq__t"><span>${esc(x.name)}</span><span>${inrText(x.risk)}</span></span>
+    <span class="mailq__s">${x.rows.length} invoice${x.rows.length > 1 ? "s" : ""}, ${esc(mail.tone[x.gstin] || x.auto)}${mail.done[x.gstin] ? ", handled" : ""}</span>
+    <span class="mailq__s">${esc(x.gstin)}</span></button>`).join("");
+  $("mail-tones").innerHTML = TONES.map((t) => `<button type="button" class="chip" data-tone="${esc(t)}" aria-pressed="${t === tone}">${esc(t)}</button>`).join("");
+  const to = mail.to[s.gstin] ?? mail.preset[s.gstin] ?? "";
+  $("mail-to").value = to; $("mail-to").removeAttribute("aria-invalid");
+  $("mail-to-note").textContent = to ? "" : "No email on file for this supplier. Type it here, or load a list of supplier emails below.";
+  $("mail-subject").value = d.subject; $("mail-body").value = d.body;
+  $("mail-why").textContent = tone === s.auto ? `Why ${tone}: ${s.why}` : `You chose ${tone} instead of the suggested ${s.auto}. (${s.why})`;
+  $("mail-done").textContent = mail.done[s.gstin] ? "mark as not handled" : "mark as handled";
+}
+
+function showMail(p) {
+  mail.queue = p.results ? buildQueue(p.results) : []; mail.sel = mail.queue[0]?.gstin ?? null;
+  mail.tone = {}; mail.to = {}; mail.edits = {}; mail.done = {};
+  $("s-mail").hidden = !mail.queue.length; mailSay("");
+  if (!mail.queue.length) return;
+  const total = mail.queue.reduce((a, s) => a + s.risk, 0);
+  $("mail-intro").textContent = `${mail.queue.length} supplier${mail.queue.length > 1 ? "s have" : " has"} invoices that GSTR-2B does not back, ${inrText(total)} of credit in all. Pick a tone, check the text, then open it in your own email app. Nothing is sent from this site.`;
+  renderMail();
+}
+
+$("mail-queue")?.addEventListener("click", (e) => { const b = e.target.closest("[data-g]"); if (b) { mail.sel = b.dataset.g; mailSay(""); renderMail(); } });
+$("mail-tones")?.addEventListener("click", (e) => { const b = e.target.closest("[data-tone]"); if (b && curSupplier()) { mail.tone[mail.sel] = b.dataset.tone; mailSay(""); renderMail(); } });
+$("mail-to")?.addEventListener("input", () => { if (mail.sel) { mail.to[mail.sel] = $("mail-to").value; $("mail-to").removeAttribute("aria-invalid"); $("mail-to-note").textContent = ""; } });
+for (const id of ["mail-subject", "mail-body"]) $(id)?.addEventListener("input", () => {
+  const s = curSupplier(); if (s) mail.edits[`${s.gstin}|${curTone(s)}`] = { subject: $("mail-subject").value, body: $("mail-body").value };
+});
+const mailReady = () => {
+  const to = $("mail-to").value.trim();
+  if (!isEmail(to)) { $("mail-to").setAttribute("aria-invalid", "true"); $("mail-to").focus(); mailSay("Add a valid email address in To first.", true); return null; }
+  return to;
+};
+$("mail-open")?.addEventListener("click", () => {
+  const to = mailReady(); if (!to) return;
+  window.location.href = mailtoUrl(to, $("mail-subject").value, $("mail-body").value);
+  mailSay("Opened in your email app. Check it there and press send. If nothing opened, use “copy the email”.");
+});
+$("mail-copy")?.addEventListener("click", async () => {
+  const text = `To: ${$("mail-to").value.trim()}\nSubject: ${$("mail-subject").value}\n\n${$("mail-body").value}`;
+  try { await navigator.clipboard.writeText(text); mailSay("Copied. Paste it into any email."); }
+  catch { $("mail-body").focus(); $("mail-body").select(); mailSay("Press Ctrl+C to copy the text.", true); }
+});
+$("mail-done")?.addEventListener("click", () => { if (mail.sel) { mail.done[mail.sel] = !mail.done[mail.sel]; renderMail(); } });
+$("f-mails")?.addEventListener("change", async (e) => {
+  const file = e.target.files[0]; if (!file) { $("o-mails").textContent = ""; return; }
+  try {
+    const r = parseEmails(await readText(file));
+    if (r.error) { $("o-mails").textContent = r.error; return; }
+    Object.assign(mail.preset, r.map);
+    const hits = mail.queue.filter((s) => r.map[s.gstin]).length;
+    $("o-mails").textContent = `Read ${Object.keys(r.map).length} email${Object.keys(r.map).length === 1 ? "" : "s"}, ${hits} match${hits === 1 ? "es" : ""} the suppliers below${r.skipped ? `, ${r.skipped} row${r.skipped === 1 ? "" : "s"} skipped` : ""}.`;
+    for (const s of mail.queue) delete mail.to[s.gstin];
+    renderMail();
+  } catch (err) { $("o-mails").textContent = err.message; }
+});
 
 // ------------------------------------------------------------------------ actions
 
@@ -188,7 +264,8 @@ $("download-pdf")?.addEventListener("click", async () => {
 $("startover").addEventListener("click", () => {
   $("case").reset(); state.files = {}; state.scanFiles = []; state.prepared = state.result = null;
   document.querySelectorAll("#case output").forEach((o) => (o.textContent = ""));
-  for (const id of ["s-flags", "s-ask", "s-report"]) $(id).hidden = true;
+  for (const id of ["s-flags", "s-ask", "s-report", "s-mail"]) $(id).hidden = true;
+  mail.queue = []; mail.sel = null; $("o-mails").textContent = ""; mailSay("");
   say("error", ""); status("");
 });
 
