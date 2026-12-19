@@ -281,7 +281,13 @@ async function fetchText(url) {
 (async () => {
   let manifest = [];
   try { manifest = JSON.parse(await fetchText(BASE + "manifest.json")); } catch { return; }
-  for (const c of manifest) $("sample").add(new Option(c.label, c.id));
+  // Cases that finish on their own come first; the others need Claude's answer in step 3.
+  for (const [label, list] of [["no Claude needed, the answer is instant", manifest.filter((c) => c.instant)], ["Claude's answer needed in step 3", manifest.filter((c) => !c.instant)]]) {
+    if (!list.length) continue;
+    const group = document.createElement("optgroup"); group.label = label;
+    for (const c of list) group.append(new Option(c.label, c.id));
+    $("sample").append(group);
+  }
   $("sample").addEventListener("change", async () => {
     const c = manifest.find((m) => m.id === $("sample").value);
     if (!c) return;

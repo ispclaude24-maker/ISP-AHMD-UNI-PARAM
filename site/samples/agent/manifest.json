@@ -1,12 +1,20 @@
 [
  {
+  "id": "clean",
+  "label": "clean: nothing odd (Low)",
+  "figures": "figures.csv",
+  "evidence": "evidence.csv",
+  "instant": true
+ },
+ {
   "id": "fake_invoices",
   "label": "fake_invoices: cancelled suppliers, nothing paid (High)",
   "figures": "figures.csv",
   "evidence": "evidence.csv",
   "register": "purchase_register.csv",
   "gstr2b": "gstr2b.json",
-  "reply": "sample_reply.json"
+  "reply": "sample_reply.json",
+  "instant": false
  },
  {
   "id": "fake_invoices_scanned",
@@ -23,36 +31,35 @@
    "SG-14.png",
    "SG-15.png"
   ],
-  "reply": "sample_reply.json"
- },
- {
-  "id": "clean",
-  "label": "clean: nothing odd (Low)",
-  "figures": "figures.csv",
-  "evidence": "evidence.csv"
+  "reply": "sample_reply.json",
+  "instant": false
  },
  {
   "id": "timing_gap",
   "label": "timing_gap: suppliers filed late, gap closes (Low)",
   "figures": "figures.csv",
-  "evidence": "evidence.csv"
+  "evidence": "evidence.csv",
+  "instant": false
  },
  {
   "id": "supplier_not_filing",
   "label": "supplier_not_filing: real suppliers stopped filing (Watch)",
   "figures": "figures.csv",
-  "evidence": "evidence.csv"
+  "evidence": "evidence.csv",
+  "instant": false
  },
  {
   "id": "circular_trading",
   "label": "circular_trading: related parties in a loop (High)",
   "figures": "figures.csv",
-  "evidence": "evidence.csv"
+  "evidence": "evidence.csv",
+  "instant": false
  },
  {
   "id": "ineligible_credit",
   "label": "ineligible_credit: cars and club fees claimed (High)",
   "figures": "figures.csv",
-  "evidence": "evidence.csv"
+  "evidence": "evidence.csv",
+  "instant": false
  }
 ]
