@@ -236,3 +236,19 @@ html:not(.js) .ledger3d__pause { display: none; }
 .mast__row a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) { .verb::after { animation: none; } .btn, .nav a, .routes a { transition: none; } }
+
+/* run it page */
+.agent { padding: var(--space-lg); display: grid; gap: var(--space-lg); }
+.agent__row, .agent__files { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-md); }
+.agent .field select, .agent .field input[type="text"] { min-height: 48px; padding: 0 var(--space-md); border: 1px solid var(--color-muted); border-radius: var(--radius-card); background: var(--color-paper); color: var(--color-ink); }
+.agent .field input[type="file"] { padding: var(--space-xs); border: 1px dashed var(--color-rule-2); border-radius: var(--radius-card); background: var(--color-paper); color: var(--color-ink-2); }
+.agent small { font-size: var(--text-xs); }
+.agent output { font-size: var(--text-xs); color: var(--color-live); }
+.agent .actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.agent__box { width: 100%; padding: var(--space-md); border: 1px solid var(--color-rule-2); border-radius: var(--radius-card); background: var(--color-paper); color: var(--color-ink); font: 400 var(--text-xs)/1.5 var(--font-outlier); resize: vertical; }
+.agent__error { margin: 0; padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-error); border-radius: var(--radius-card); color: var(--color-error); }
+.agent__report { margin: var(--space-xl) 0; display: grid; gap: var(--space-md); overflow-x: auto; }
+.agent__report h2, .agent__report h3 { margin-top: var(--space-lg); }
+.agent__report table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.agent__report th, .agent__report td { padding: var(--space-xs) var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); text-align: left; vertical-align: top; }
+.agent__flag { padding: var(--space-sm) var(--space-md); border-left: 3px solid var(--color-accent); background: var(--color-paper-2); margin-bottom: var(--space-xs); }

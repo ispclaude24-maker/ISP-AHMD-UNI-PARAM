@@ -1,0 +1,6 @@
+id,source,finding
+E1,Owner's statement,The owner says the business is growing fast because it won large orders from new customers.
+E2,MCA company records,Three of the borrower's five largest suppliers and its two largest customers list the same two directors and the same registered address.
+E3,Bank statements,"Within 48 hours of each large receipt from a customer, almost the same amount leaves to a supplier, and returns to the customer account the following week."
+E4,E-way bill portal,The same two vehicle numbers appear on e-way bills for sales and purchases between these parties.
+E5,GST portal filing history,"All of these parties file on time, so GSTR-2B shows the credit; the borrower's cash GST paid is under 5% of output tax."

@@ -1,0 +1,5 @@
+id,source,finding
+E1,Owner's statement,The owner says every purchase is for the business and that all credit is allowed.
+E2,GSTR-2B invoice details (HSN codes),"From January 2026 the credit includes invoices under HSN 8703 (motor cars) and a hotel and club membership, together about Rs 1.9 lakh of tax."
+E3,GST portal GSTR-3B Table 4(B),"No ITC reversal is shown for any month, though the same filing history shows blocked-credit invoices were claimed."
+E4,Bank statements,"Payments for the car and the membership came from the business account, not the owner's."

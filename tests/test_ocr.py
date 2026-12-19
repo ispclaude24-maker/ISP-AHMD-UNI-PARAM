@@ -98,3 +98,22 @@ def test_real_ocr_reads_a_typed_invoice_and_feeds_the_matcher(tmp_path):
     assert result is not None  # clean figures: no question for Claude
     assert "1 invoices compared; 1 matched" in result.report
     assert "Scanned invoices to check" in result.report
+
+
+def test_garbled_gstin_split_by_a_space_is_recovered():
+    # Tesseract-style misread: "...H1Z4" came out as "H 174"
+    r = extract_invoice(lines([t.replace(f"GSTIN: {GOOD}", "GSTIN: 27AAPFU0939F 1Z V".replace("1Z V", "1ZV")) for t in TYPED]))
+    assert r.invoice.gstin == GOOD
+    r = extract_invoice(lines([t.replace(GOOD, "27AAPFU0939F 17V") for t in TYPED]))
+    assert r.invoice.gstin == GOOD
+
+
+def test_look_alike_invoice_numbers_still_match():
+    from datetime import date
+    from decimal import Decimal
+    from matching import MATCHED, reconcile
+    from parsers import Invoice
+    book = Invoice(GOOD, "P", "0S-221", date(2026, 3, 12), Decimal(500000), Decimal(90000))  # OCR read O as 0
+    portal = Invoice(GOOD, "P", "OS-221", date(2026, 3, 12), Decimal(500000), Decimal(90000))
+    (result,) = reconcile([book], [portal])
+    assert result.classification == MATCHED and "differs" in result.reason

@@ -1,0 +1,6 @@
+id,source,finding
+E1,Note of call with the borrower's accountant,The accountant says the two suppliers are slow with paperwork but the goods were received and paid for.
+E2,GST portal filing history,Balaji Metals and Ruchi Castings have filed no GSTR-1 since November 2025; their GSTR-3B returns are also overdue.
+E3,E-way bill portal,"E-way bills exist for every invoice from both suppliers, with vehicle numbers and delivery dates."
+E4,Bank statements,Payments for those invoices cleared by RTGS to the suppliers' registered accounts within 30 days.
+E5,Supplier's letter,Balaji Metals writes that it will file its pending returns once it clears its dues.

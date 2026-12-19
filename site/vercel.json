@@ -1,0 +1,5 @@
+{
+  "buildCommand": "cp -r ../prototype ../prototype-business . && mkdir -p site && cp -r img site/img",
+  "outputDirectory": ".",
+  "cleanUrls": false
+}

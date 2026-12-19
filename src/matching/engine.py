@@ -51,6 +51,17 @@ def normalize_number(number: str) -> str:
     return re.sub(r"[^A-Z0-9]", "", s)
 
 
+def _fold(s: str) -> str:
+    """Letters and digits OCR confuses, folded together (see _number_score)."""
+    return s.translate(str.maketrans("OQDILSBZ", "00011582"))
+
+
+def _number_score(a: str, b: str) -> float:
+    """Similarity of two normalised invoice numbers. Numbers equal once OCR's look-alike letters and
+    digits are folded together are almost certainly the same invoice read twice."""
+    return max(fuzz.ratio(a, b), fuzz.ratio(_fold(a), _fold(b)))
+
+
 def _rs(x: Decimal) -> str:
     return f"Rs {x:,.2f}"
 
@@ -87,7 +98,7 @@ def reconcile(books: list[Invoice], portal: list[Invoice]) -> list[MatchResult]:
         for p in open_portal:
             if p.gstin != b.gstin:
                 continue
-            score = fuzz.ratio(normalize_number(b.number), normalize_number(p.number))
+            score = _number_score(normalize_number(b.number), normalize_number(p.number))
             if score > best_score:
                 best, best_score = p, score
         if best and best_score >= NUMBER_SIMILARITY:
@@ -103,7 +114,7 @@ def reconcile(books: list[Invoice], portal: list[Invoice]) -> list[MatchResult]:
         hit = next((p for p in open_portal
                     if p.gstin != b.gstin
                     and fuzz.ratio(p.gstin, b.gstin) >= GSTIN_SIMILARITY
-                    and fuzz.ratio(normalize_number(b.number), normalize_number(p.number)) >= NUMBER_SIMILARITY
+                    and _number_score(normalize_number(b.number), normalize_number(p.number)) >= NUMBER_SIMILARITY
                     and abs(p.tax - b.tax) <= TOLERANCE), None)
         if hit:
             open_portal.remove(hit)

@@ -1,0 +1,86 @@
+{
+  "evidence_origins": [
+    {"id": "E1", "origin": "statement", "why": "The borrower's own explanation in an email."},
+    {"id": "E2", "origin": "independent", "why": "GST portal registration records, outside the borrower's control."},
+    {"id": "E3", "origin": "independent", "why": "E-way bill portal records."},
+    {"id": "E4", "origin": "independent", "why": "The borrower's bank statements, produced by the bank."},
+    {"id": "E5", "origin": "statement", "why": "A letter written by the supplier about its own filing."},
+    {"id": "M1", "origin": "independent", "why": "Matching engine result from the purchase register and GSTR-2B."},
+    {"id": "M2", "origin": "independent", "why": "Matching engine result from the purchase register and GSTR-2B."},
+    {"id": "M3", "origin": "independent", "why": "Matching engine result from the purchase register and GSTR-2B."},
+    {"id": "M4", "origin": "independent", "why": "Matching engine result from the purchase register and GSTR-2B."}
+  ],
+  "hypotheses": [
+    {
+      "id": "timing_gap", "name": "Timing gap", "severity": "benign",
+      "expectations": [
+        "The missing invoices appear in a later month's GSTR-2B.",
+        "The suppliers are active GST registrants that file, only late.",
+        "The gap is temporary and does not grow month after month."
+      ],
+      "verdict": "contradicted", "evidence_ids": ["E2", "M2"],
+      "reasoning": "Both suppliers' registrations were cancelled in January 2026 (E2), so they cannot file late returns that would bring these invoices into a later GSTR-2B. The unbacked credit grew every month to Rs 414,000 (M2) instead of catching up. E1 and E5 claim late filing, but they are statements and cannot support it."
+    },
+    {
+      "id": "clerical_error", "name": "Clerical error", "severity": "watch",
+      "expectations": [
+        "The missing invoices match 2B entries under a slightly different GSTIN or invoice number.",
+        "The difference is small or one-off, not concentrated in two new suppliers."
+      ],
+      "verdict": "contradicted", "evidence_ids": ["M2", "M3", "M4"],
+      "reasoning": "The matching engine found no near-match in GSTR-2B for the 4 invoices; all of the unbacked credit sits with two specific suppliers (M3, M4) and rises every month, which is not the shape of a typo."
+    },
+    {
+      "id": "supplier_not_filing", "name": "Supplier not filing", "severity": "watch",
+      "expectations": [
+        "Real goods moved: e-way bills exist for consignments over Rs 50,000.",
+        "The borrower paid the suppliers through the bank.",
+        "The suppliers are registered but missing returns."
+      ],
+      "verdict": "contradicted", "evidence_ids": ["E3", "E4"],
+      "reasoning": "This pattern needs real purchases from real suppliers. No e-way bills exist for invoices above Rs 50,000 (E3) and no payments to either supplier appear in six months of bank statements (E4)."
+    },
+    {
+      "id": "ineligible_credit", "name": "Blocked or ineligible credit", "severity": "serious",
+      "expectations": [
+        "The invoices are for items blocked under section 17(5), or unpaid after 180 days.",
+        "The invoices themselves appear in GSTR-2B but were wrongly claimed."
+      ],
+      "verdict": "untested", "evidence_ids": [],
+      "reasoning": "Nothing in the evidence describes what the invoices were for. The invoices are not in GSTR-2B at all, which points away from this pattern, but it has not been tested directly."
+    },
+    {
+      "id": "fake_invoices", "name": "Fake invoices", "severity": "serious",
+      "expectations": [
+        "The suppliers are new or short-lived registrations, often later cancelled.",
+        "No e-way bills for goods that would need them.",
+        "No bank payments to the suppliers.",
+        "The invoices are missing from GSTR-2B."
+      ],
+      "verdict": "supported", "evidence_ids": ["E2", "E3", "E4", "M2", "M3", "M4"],
+      "reasoning": "Every expectation is met by independent evidence: both suppliers registered in September 2025 and were cancelled in January 2026 (E2); no e-way bills for goods over Rs 50,000 (E3); no bank payments in six months (E4); and their 4 invoices make up all Rs 414,000 of unbacked credit (M2 to M4)."
+    },
+    {
+      "id": "circular_trading", "name": "Circular trading", "severity": "serious",
+      "expectations": [
+        "Sales go back to the same suppliers or their related parties.",
+        "Money moves in a loop between related accounts.",
+        "Turnover rises with little real margin."
+      ],
+      "verdict": "untested", "evidence_ids": [],
+      "reasoning": "Purchases and output tax both rose sharply, which is consistent with inflated turnover, but there is no evidence about who the borrower sells to or about related parties."
+    }
+  ],
+  "next_checks": [
+    {"check": "Get the reason and date for the cancellation of both supplier GSTINs from the GST portal, and whether the cancellation was suo motu by the department.", "settles": ["fake_invoices", "timing_gap"], "why": "A department-initiated cancellation of both suppliers within four months of registration would close the timing-gap story."},
+    {"check": "Ask the borrower for proof of payment to Shree Ganesh Traders and Om Sai Enterprises, and check it against the bank statements.", "settles": ["fake_invoices", "supplier_not_filing"], "why": "Real purchases are paid for; no payment is the strongest sign of invoices without goods."},
+    {"check": "Pull the borrower's GSTR-1 and match its largest customers against related parties of the two suppliers.", "settles": ["circular_trading"], "why": "Circular trading only shows up on the sales side."},
+    {"check": "Obtain the four invoices (SG-14, SG-15, OS-221, OS-222) with transport documents and goods-received notes.", "settles": ["fake_invoices", "ineligible_credit"], "why": "Shows what was supposedly bought and whether anything was delivered."}
+  ],
+  "questions": [
+    {"ask": "borrower", "question": "How and on which dates did you pay Shree Ganesh Traders and Om Sai Enterprises? Please share the bank transaction references."},
+    {"ask": "borrower", "question": "Which vehicle or transporter delivered the goods on invoices SG-14 and OS-221, and where are the e-way bills?"},
+    {"ask": "Om Sai Enterprises", "question": "Your GST registration was cancelled in January 2026. Under which GSTIN did you file the November to March invoices to this borrower?"},
+    {"ask": "Shree Ganesh Traders", "question": "Please send the GSTR-1 acknowledgement numbers for invoices SG-14 and SG-15."}
+  ]
+}

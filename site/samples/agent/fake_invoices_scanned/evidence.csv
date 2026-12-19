@@ -1,0 +1,6 @@
+id,source,finding
+E1,borrower's email,The owner says the two new suppliers just filed late and their invoices will appear in GSTR-2B next month.
+E2,GST portal registration search,Shree Ganesh Traders (24GGGPG7777G1Z3) and Om Sai Enterprises (24HHHPH8888H1Z4) both registered in September 2025. Both registrations were cancelled in January 2026.
+E3,e-way bill portal,No e-way bills were generated for any invoice from Shree Ganesh Traders or Om Sai Enterprises. Each of those invoices is for goods worth more than Rs 50000.
+E4,bank statements,No payments to Shree Ganesh Traders or Om Sai Enterprises appear in the borrower's bank statements from October 2025 to March 2026.
+E5,supplier's letter,Om Sai Enterprises writes that it filed every invoice on time.

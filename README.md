@@ -133,3 +133,16 @@ register for matching, and every doubtful scan is listed in section 6 of the rep
 Install once: `pip install -e ".[ocr]"`. Try one file: `python -m parsers.ocr invoice.pdf`
 (or `ledgerlens-scan invoice.pdf` after reinstalling). Handwritten notes are not read reliably;
 they are left out and listed for a person to type in.
+
+## The agent on the website
+
+`site/agent.html` ("run it") is the same agent as a web page: `site/js/agent.js` is a port of the
+Python agent that runs entirely in the visitor's browser. Anyone can add their own `figures.csv`,
+`evidence.csv`, purchase register, GSTR-2B JSON and invoice photos (read by Tesseract OCR in the page).
+The step that needs Claude stays the free paste-into-claude.ai step. Nothing is sent to a server.
+
+The page's prompt, schema and known patterns come from the Python agent (`site/js/agent-data.js`,
+regenerate with `python tools/export_agent_data.py`). Keep the two agents identical by running:
+
+    node tools/check_agent_js.mjs     # same question and report as Python, same matching on 5 businesses
+    node tools/fuzz_agent_js.mjs      # odd and broken files must give a plain message, never a crash

@@ -24,6 +24,7 @@ Gap across the period: 40.3% of credit backed by GSTR-2B
 - Credit claimed in GSTR-3B exceeded what GSTR-2B backs by more than 10% in 4 month(s): 2025-12, 2026-01, 2026-02, 2026-03. Worst: 2026-03, unbacked 94% (Rs 414,000).
 - Across the period, credit claimed exceeded what GSTR-2B backs by 40% (limit 5%).
 - Credit claimed covered more than 90% of output tax for 4 months in a row (2025-12 to 2026-03), so almost no GST was paid in cash.
+- The matching engine found Rs 414,000 of the Rs 855,000 credit in the books (48%) not backed by GSTR-2B (limit 10%).
 </red_flags>
 
 <known_patterns>
@@ -36,11 +37,11 @@ Gap across the period: 40.3% of credit backed by GSTR-2B
 </known_patterns>
 
 <evidence_items>
-<evidence id="E1" source="borrower's email">The owner says the two new suppliers just filed late and their invoices will appear in GSTR-2B next month.</evidence>
+<evidence id="E1" source="borrower&#x27;s email">The owner says the two new suppliers just filed late and their invoices will appear in GSTR-2B next month.</evidence>
 <evidence id="E2" source="GST portal registration search">Shree Ganesh Traders (24GGGPG7777G1Z3) and Om Sai Enterprises (24HHHPH8888H1Z4) both registered in September 2025. Both registrations were cancelled in January 2026.</evidence>
 <evidence id="E3" source="e-way bill portal">No e-way bills were generated for any invoice from Shree Ganesh Traders or Om Sai Enterprises. Each of those invoices is for goods worth more than Rs 50000.</evidence>
 <evidence id="E4" source="bank statements">No payments to Shree Ganesh Traders or Om Sai Enterprises appear in the borrower's bank statements from October 2025 to March 2026.</evidence>
-<evidence id="E5" source="supplier's letter">Om Sai Enterprises writes that it filed every invoice on time.</evidence>
+<evidence id="E5" source="supplier&#x27;s letter">Om Sai Enterprises writes that it filed every invoice on time.</evidence>
 <evidence id="M1" source="Matching engine (purchase register vs GSTR-2B)">7 invoices compared; 3 matched.</evidence>
 <evidence id="M2" source="Matching engine (purchase register vs GSTR-2B)">Missing in 2B: 4 invoice(s), Rs 414,000 of credit in the books not backed by GSTR-2B (SG-14, SG-15, OS-221, OS-222).</evidence>
 <evidence id="M3" source="Matching engine (purchase register vs GSTR-2B)">Supplier Shree Ganesh Traders (24GGGPG7777G1Z3) is behind 65% of the unbacked credit: Rs 270,000 across 2 invoice(s).</evidence>

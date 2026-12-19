@@ -1,9 +1,22 @@
 import csv
+from decimal import Decimal
 from pathlib import Path
 
 from .invoice import Invoice, parse_date, parse_money
 
 COLUMNS = ("supplier_name", "gstin", "invoice_no", "invoice_date", "taxable_value", "tax_amount")
+
+# Other names the same column goes by in Tally, Busy, Zoho and hand-made sheets (matched in lower case).
+ALIASES = {
+    "supplier_name": ("supplier_name", "party name", "supplier name", "supplier", "party", "name of supplier", "ledger name"),
+    "gstin": ("gstin", "party gstin", "supplier gstin", "gstin/uin", "gstin of supplier", "gst no", "gstin no"),
+    "invoice_no": ("invoice_no", "bill no.", "bill no", "invoice number", "invoice no", "inv no", "inv no.",
+                   "voucher no", "voucher no."),
+    "invoice_date": ("invoice_date", "bill dt", "bill dt.", "bill date", "invoice dt", "invoice date", "date", "inv date"),
+    "taxable_value": ("taxable_value", "taxable value", "taxable amt", "taxable amount", "taxable"),
+    "tax_amount": ("tax_amount", "tax amount", "total tax", "tax"),
+}
+TAX_PARTS = ("igst", "cgst", "sgst", "cess")  # used when there is no single tax column
 
 
 def _rows(path: Path) -> list[dict]:
@@ -16,21 +29,27 @@ def _rows(path: Path) -> list[dict]:
 
 
 def load_purchase_register(path) -> list[Invoice]:
-    """Read a purchase register (CSV or Excel) with the columns in COLUMNS."""
+    """Read a purchase register (CSV or Excel). The columns in COLUMNS, or their usual other names."""
     path = Path(path)
     rows = _rows(path)
-    if rows:
-        missing = [c for c in COLUMNS if c not in {k.strip().lower() for k in rows[0]}]
-        if missing:
-            raise ValueError(f"{path.name}: missing columns {', '.join(missing)}")
+    if not rows:
+        return []
+    header = {k.strip().lower() for k in rows[0]}
+    col = {key: next((a for a in names if a in header), None) for key, names in ALIASES.items()}
+    parts = [p for p in TAX_PARTS if p in header]
+    missing = [k for k in COLUMNS if col[k] is None and not (k == "tax_amount" and parts)]
+    if missing:
+        raise ValueError(f"{path.name}: missing columns {', '.join(missing)}")
     invoices = []
     for n, raw in enumerate(rows, start=2):  # row 1 is the header
         row = {k.strip().lower(): str(v).strip() for k, v in raw.items()}
         try:
+            tax = (parse_money(row[col["tax_amount"]]) if col["tax_amount"]
+                   else sum((parse_money(row[p]) for p in parts if row[p]), Decimal(0)))
             invoices.append(Invoice(
-                gstin=row["gstin"].upper(), supplier_name=row["supplier_name"],
-                number=row["invoice_no"], date=parse_date(row["invoice_date"]),
-                taxable_value=parse_money(row["taxable_value"]), tax=parse_money(row["tax_amount"])))
+                gstin=row[col["gstin"]].upper().replace(" ", ""), supplier_name=row[col["supplier_name"]],
+                number=row[col["invoice_no"]], date=parse_date(row[col["invoice_date"]]),
+                taxable_value=parse_money(row[col["taxable_value"]]), tax=tax))
         except ValueError as e:
             raise ValueError(f"{path.name} row {n}: {e}") from None
     return invoices

@@ -141,6 +141,8 @@ def _fix_gstin(token: str) -> str:
             chars[i] = digit[c]
         elif i in (2, 3, 4, 5, 6, 11) and c in alpha:
             chars[i] = alpha[c]
+        elif i == 13 and c in "127IL":
+            chars[i] = "Z"  # the 14th character of a GSTIN is always Z
     return "".join(chars)
 
 
@@ -154,8 +156,13 @@ def _amount(line: str) -> Decimal | None:
 def _find_gstins(lines: list[Line], skip: str | None) -> list[tuple[str, float]]:
     found: list[tuple[str, float]] = []
     for ln in lines:
-        for tok in re.findall(r"[A-Za-z0-9]{15}", ln.text):
-            fixed = _fix_gstin(tok)
+        # OCR splits and garbles GSTINs ("24HHHPH8888H 174"): slide a 15-character window over the
+        # letters and digits after the word GSTIN and repair each one before testing its layout.
+        up = ln.text.upper()
+        at = up.find("GST")
+        run = re.sub(r"[^A-Z0-9]", "", up[at:] if at >= 0 else up)
+        for i in range(len(run) - 14):
+            fixed = _fix_gstin(run[i:i + 15])
             if GSTIN_RE.fullmatch(fixed) and fixed != skip and fixed not in [f for f, _ in found]:
                 found.append((fixed, ln.confidence))
     return found

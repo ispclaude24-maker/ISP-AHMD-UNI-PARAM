@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run LedgerLens on your own files</title>
+<meta name="description" content="Run the LedgerLens agent in your browser on any borrower's GST files. Nothing is uploaded to a server.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=Geist:wght@400;500&amp;family=Geist+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js');</script>
+<script type="module" src="js/auth.js"></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="banner"><div class="container">
+  <span>ISP expo 2026, team LedgerLens, booth <span class="fill">booth number</span></span>
+  <span>Devanshu Dadia, Dhwanan Rathod, Raghav Agarawal, Param Patel</span>
+</div></div>
+<header class="bar"><div class="container">
+  <a class="wordmark" href="index.html"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="round"><circle cx="27" cy="27" r="16" class="logo__ring" stroke-width="4"/><path d="M19 21.5h16M19 33h13" class="logo__lines" stroke-width="3.2"/><path d="M19 27.25h12" class="logo__mark" stroke-width="3.6"/><path d="M39 39l11.5 11.5" class="logo__ring" stroke-width="5.5"/></g></svg><span>ledgerlens</span></a>
+  <nav aria-label="Pages"><ul class="nav"><li><a href="index.html">home</a></li><li><a href="how.html">how it works</a></li><li><a href="try.html">try it</a></li><li><a href="agent.html" aria-current="page">run it</a></li><li><a href="trust.html">trust</a></li><li><a href="team.html">team</a></li></ul></nav>
+  <span class="who" data-who><a href="login.html">sign in</a></span>
+</div></header>
+<main id="main">
+<section class="intro"><div class="container">
+  <div class="head">
+    <h1>run it on your files</h1>
+    <p class="lead">The real agent, in your browser. Add any borrower's GST files and get the report.</p>
+  </div>
+</div></section>
+
+<section><div class="container">
+  <div class="notice" role="note" style="margin-bottom: var(--space-lg)"><b>your files stay here</b><p>The matching, the checks and the invoice reading all run in this page. Nothing is uploaded to a server. The one step that leaves your computer is the question you choose to paste into claude.ai.</p></div>
+
+  <form id="case" class="agent well" novalidate>
+    <h2>1. the case</h2>
+    <div class="agent__row">
+      <div class="field"><label for="sample">start from a sample</label>
+        <select id="sample"><option value="">choose a sample case</option></select></div>
+      <div class="field"><label for="name">borrower name</label><input id="name" type="text" value="my_case" autocomplete="off"></div>
+    </div>
+    <div class="agent__files">
+      <div class="field"><label for="f-figures">figures.csv <span class="muted">required</span></label>
+        <input id="f-figures" type="file" accept=".csv,text/csv"><small class="muted">columns: month, itc_claimed_3b, itc_available_2b, output_tax, purchases (6 months or more)</small><output id="o-figures"></output></div>
+      <div class="field"><label for="f-evidence">evidence.csv <span class="muted">required</span></label>
+        <input id="f-evidence" type="file" accept=".csv,text/csv"><small class="muted">columns: id, source, finding. Say where each finding came from.</small><output id="o-evidence"></output></div>
+      <div class="field"><label for="f-register">purchase register <span class="muted">optional</span></label>
+        <input id="f-register" type="file" accept=".csv,text/csv"><small class="muted">CSV. Tally, Busy and Zoho column names work. Save Excel as CSV first.</small><output id="o-register"></output></div>
+      <div class="field"><label for="f-gstr2b">GSTR-2B <span class="muted">optional, with the register or invoices</span></label>
+        <input id="f-gstr2b" type="file" accept=".json,application/json"><small class="muted">the JSON downloaded from the GST portal</small><output id="o-gstr2b"></output></div>
+      <div class="field"><label for="f-scans">invoice photos <span class="muted">optional</span></label>
+        <input id="f-scans" type="file" accept="image/png,image/jpeg,image/webp,image/bmp" multiple><small class="muted">typed GST invoices as PNG or JPG. Read in this page by OCR; every doubt is listed for a person to check.</small><output id="o-scans"></output></div>
+    </div>
+    <div class="actions"><button class="btn btn--primary" id="run" type="submit">run the agent</button><button class="btn btn--secondary" id="reset" type="button">start over</button></div>
+    <p id="error" class="agent__error" role="alert" hidden></p>
+    <p id="status" class="muted" role="status"></p>
+  </form>
+</div></section>
+
+<section id="s-flags" hidden><div class="container">
+  <div class="head"><h2>2. what looks odd</h2></div>
+  <div id="flags"></div>
+</div></section>
+
+<section id="s-ask" hidden><div class="container">
+  <div class="head"><h2>3. ask claude</h2><p class="lead">Free. Copy the question, paste it into claude.ai, then paste Claude's whole reply back here.</p></div>
+  <div class="agent well">
+    <ol class="steps" style="margin-top:0">
+      <li>Copy the question. <button class="btn btn--secondary" id="copy" type="button">copy the question</button> <a class="btn btn--secondary" href="https://claude.ai/new" target="_blank" rel="noopener">open claude.ai</a></li>
+      <li>In claude.ai start a new chat and paste it as one message. The free plan works.</li>
+      <li>Copy Claude's whole reply and paste it below.</li>
+    </ol>
+    <label for="prompt" class="visually-hidden">The question for Claude</label>
+    <textarea id="prompt" class="agent__box" rows="6" readonly></textarea>
+    <div class="field"><label for="reply">claude's reply</label><textarea id="reply" class="agent__box" rows="8" placeholder='{"evidence_origins": ...}'></textarea></div>
+    <div class="actions"><button class="btn btn--primary" id="finish" type="button">finish the report</button><button class="btn btn--secondary" id="sample-reply" type="button" hidden>paste the sample reply</button></div>
+    <p id="error2" class="agent__error" role="alert" hidden></p>
+  </div>
+</div></section>
+
+<section id="s-report" hidden><div class="container">
+  <div class="head"><h2>4. the report</h2></div>
+  <div class="rating"><b id="level"></b><p id="reason"></p></div>
+  <article id="report" class="agent__report"></article>
+  <div class="actions"><button class="btn btn--primary" id="download" type="button">download the report</button></div>
+</div></section>
+</main>
+<footer class="mast"><div class="container">
+  <p class="mast__word" aria-hidden="true"><svg class="logo logo--big" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="round"><circle cx="27" cy="27" r="16" class="logo__ring" stroke-width="4"/><path d="M19 21.5h16M19 33h13" class="logo__lines" stroke-width="3.2"/><path d="M19 27.25h12" class="logo__mark" stroke-width="3.6"/><path d="M39 39l11.5 11.5" class="logo__ring" stroke-width="5.5"/></g></svg>ledgerlens</p>
+  <div class="mast__row">
+    <p>A student prototype on synthetic data. Not financial, tax or credit advice.</p>
+    <ul>
+      <li><a href="https://github.com/paramp1-afk/ISP-AHMD-UNI-PARAM">source on GitHub</a></li>
+      <li><a href="trust.html">how we tested it</a></li>
+      <li><a href="team.html">who built it</a></li>
+    </ul>
+  </div>
+</div></footer>
+<script type="module" src="js/agent-ui.js"></script>
+</body>
+</html>

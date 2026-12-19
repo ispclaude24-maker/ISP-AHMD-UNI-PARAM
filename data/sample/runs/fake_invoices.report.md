@@ -16,6 +16,7 @@ Gap across the period: 40%.
 - Credit claimed in GSTR-3B exceeded what GSTR-2B backs by more than 10% in 4 month(s): 2025-12, 2026-01, 2026-02, 2026-03. Worst: 2026-03, unbacked 94% (Rs 414,000).
 - Across the period, credit claimed exceeded what GSTR-2B backs by 40% (limit 5%).
 - Credit claimed covered more than 90% of output tax for 4 months in a row (2025-12 to 2026-03), so almost no GST was paid in cash.
+- The matching engine found Rs 414,000 of the Rs 855,000 credit in the books (48%) not backed by GSTR-2B (limit 10%).
 
 ## 2. Explanations tested
 
