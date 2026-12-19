@@ -240,6 +240,15 @@ html:not(.js) .six .desc { display: block; }
 .agent__report b { color: var(--ink); font-weight: 500; }
 
 /* print: only the report, on white */
+/* reconciliation figures */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: var(--s-3); }
+.kpi { display: grid; gap: var(--s-1); padding: var(--s-4); border: 1px solid var(--line-2); border-radius: 2px; background: var(--night); min-width: 0; }
+.kpi b { font: 800 clamp(1.25rem, 2vw, 1.625rem)/1.2 var(--font-display); color: var(--ink); overflow-wrap: anywhere; }
+.kpi span { color: var(--muted); font-size: 0.875rem; }
+.kpi[data-tone="good"] b { color: var(--live); }
+.kpi[data-tone="bad"] b { color: var(--alert); }
+.kpi[data-tone="warn"] b { color: var(--brass); }
+
 /* supplier emails: the queue of suppliers, the tone chips and the editable draft */
 .mailwrap { display: grid; gap: var(--s-5); }
 .mailwrap h2 { font: 800 clamp(1.5rem, 2.4vw, 2rem)/1.15 var(--font-display); }
@@ -263,7 +272,7 @@ html:not(.js) .six .desc { display: block; }
 @media (max-width: 900px) { .mail { grid-template-columns: minmax(0, 1fr); } }
 
 @media print {
-  .bar, .foot, .progress, .skip, body::after, .page__head, .note, #case, #s-flags, #s-ask, #s-mail, #s-report .actions { display: none !important; }
+  .bar, .foot, .progress, .skip, body::after, .page__head, .note, #case, #s-flags, #s-ask, #s-mail, #s-recon .actions, #s-report .actions { display: none !important; }
   html, body, .page, .section-gap { background: var(--paper) !important; color: var(--print-ink) !important; }
   .page { padding-top: 0; }
   .rating b, .agent__report * { color: var(--print-ink) !important; background: transparent !important; text-shadow: none; }

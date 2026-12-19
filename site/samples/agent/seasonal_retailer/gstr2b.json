@@ -1,0 +1,136 @@
+{
+ "data": {
+  "gstin": "24AABCS5521K1ZP",
+  "rtnprd": "032026",
+  "docdata": {
+   "b2b": [
+    {
+     "ctin": "24MMMPM1101M1Z1",
+     "trdnm": "Mehta Packaging Works",
+     "inv": [
+      {
+       "inum": "MP-4401",
+       "dt": "01-03-2026",
+       "val": 1073800,
+       "txval": 910000,
+       "igst": 0,
+       "cgst": 81900.0,
+       "sgst": 81900.0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "MP-4415",
+       "dt": "09-03-2026",
+       "val": 1038400,
+       "txval": 880000,
+       "igst": 0,
+       "cgst": 79200.0,
+       "sgst": 79200.0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24ZZZPZ2202Z1Z2",
+     "trdnm": "Zaveri Fasteners",
+     "inv": [
+      {
+       "inum": "ZF-0712",
+       "dt": "04-03-2026",
+       "val": 755200,
+       "txval": 640000,
+       "igst": 0,
+       "cgst": 57600.0,
+       "sgst": 57600.0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "ZF-0730",
+       "dt": "16-03-2026",
+       "val": 826000,
+       "txval": 700000,
+       "igst": 0,
+       "cgst": 63000.0,
+       "sgst": 63000.0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24KKKPK3303K1Z3",
+     "trdnm": "Kothari Industrial Gases",
+     "inv": [
+      {
+       "inum": "KG-521",
+       "dt": "06-03-2026",
+       "val": 365800,
+       "txval": 310000,
+       "igst": 0,
+       "cgst": 27900.0,
+       "sgst": 27900.0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24PPPPP4404P1Z4",
+     "trdnm": "Patel Tool Room",
+     "inv": [
+      {
+       "inum": "PT-111",
+       "dt": "12-03-2026",
+       "val": 324500,
+       "txval": 275000,
+       "igst": 0,
+       "cgst": 24750.0,
+       "sgst": 24750.0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24DDDPD5505D1Z5",
+     "trdnm": "Desai Lubricants",
+     "inv": [
+      {
+       "inum": "DL-1205",
+       "dt": "14-03-2026",
+       "val": 224200,
+       "txval": 190000,
+       "igst": 0,
+       "cgst": 17100.0,
+       "sgst": 17100.0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24RRRPR6606R1Z6",
+     "trdnm": "Rathod Steel Centre",
+     "inv": [
+      {
+       "inum": "RS-6601",
+       "dt": "18-03-2026",
+       "val": 967600,
+       "txval": 820000,
+       "igst": 0,
+       "cgst": 73800.0,
+       "sgst": 73800.0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "RS-6622",
+       "dt": "26-03-2026",
+       "val": 896800,
+       "txval": 760000,
+       "igst": 0,
+       "cgst": 68400.0,
+       "sgst": 68400.0,
+       "itcavl": "Y"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

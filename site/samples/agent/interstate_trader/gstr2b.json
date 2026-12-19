@@ -1,0 +1,114 @@
+{
+ "data": {
+  "gstin": "24AABCS5521K1ZP",
+  "rtnprd": "032026",
+  "docdata": {
+   "b2b": [
+    {
+     "ctin": "27BBBPB1111B1Z1",
+     "trdnm": "Bombay Bearings Co",
+     "inv": [
+      {
+       "inum": "BB-8101",
+       "dt": "03-03-2026",
+       "val": 601800,
+       "txval": 510000,
+       "igst": 91800,
+       "cgst": 0,
+       "sgst": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "BB-8120",
+       "dt": "17-03-2026",
+       "val": 566400,
+       "txval": 480000,
+       "igst": 86400,
+       "cgst": 0,
+       "sgst": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "33CCCPC2222C1Z2",
+     "trdnm": "Chennai Castings",
+     "inv": [
+      {
+       "inum": "CC-4410",
+       "dt": "05-03-2026",
+       "val": 430700,
+       "txval": 365000,
+       "igst": 65700,
+       "cgst": 0,
+       "sgst": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "CC-4432",
+       "dt": "21-03-2026",
+       "val": 401200,
+       "txval": 340000,
+       "igst": 61200,
+       "cgst": 0,
+       "sgst": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "07DDDPD3333D1Z3",
+     "trdnm": "Delhi Hardware Mart",
+     "inv": [
+      {
+       "inum": "DH-612",
+       "dt": "08-03-2026",
+       "val": 143960,
+       "txval": 122000,
+       "igst": 21960,
+       "cgst": 0,
+       "sgst": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "DH-640",
+       "dt": "25-03-2026",
+       "val": 164020,
+       "txval": 139000,
+       "igst": 25020,
+       "cgst": 0,
+       "sgst": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "27PPPPP4444P1Z4",
+     "trdnm": "Pune Gaskets",
+     "inv": [
+      {
+       "inum": "PG-3301",
+       "dt": "10-03-2026",
+       "val": 103840,
+       "txval": 88000,
+       "igst": 15840,
+       "cgst": 0,
+       "sgst": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "PG-3318",
+       "dt": "27-03-2026",
+       "val": 109100,
+       "txval": 95000,
+       "igst": 14100,
+       "cgst": 0,
+       "sgst": 0,
+       "itcavl": "Y"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

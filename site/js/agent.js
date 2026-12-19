@@ -551,7 +551,7 @@ const pctText = (p) => (isInf(p) ? "n/a" : `${p.toFixed(0)}%`);
 const SEV_ORDER = { serious: 0, watch: 1 };
 const VERDICT = { supported: "**Supported**", contradicted: "Contradicted", untested: "Not yet tested" };
 
-export function renderReport(name, months, flags, evidence, rating, analysis, scanNotes) {
+export function renderReport(name, months, flags, evidence, rating, analysis, scanNotes, answeredBy = null) {
   const out = [`# LedgerLens report: ${name}`, "", "## 1. What looks odd", "",
     "| Month | ITC claimed (3B) | ITC in 2B | Gap | Gap % | Credit / output tax |", "|---|---|---|---|---|---|"];
   for (const v of viewMonths(months)) out.push(`| ${v.month.label} | ${num0(v.month.itcClaimed)} | ${num0(v.month.itcAvailable)} | ${num0(v.gap)} | ${pctText(v.gapPct)} | ${pctText(v.coveragePct)} |`);
@@ -559,6 +559,7 @@ export function renderReport(name, months, flags, evidence, rating, analysis, sc
   out.push(...(flags.length ? flags.map((f) => `- ${f}`) : ["Nothing looks odd in the GST figures."]), "");
 
   out.push("## 2. Explanations tested", "");
+  if (analysis && answeredBy) out.push(`_Answered by ${answeredBy}. They read the evidence text for known signs, so write findings plainly. Ask Claude for a deeper second opinion._`, "");
   if (analysis) {
     out.push("| Explanation | Severity | Verdict | Evidence | Reasoning |", "|---|---|---|---|---|");
     for (const h of [...analysis.hypotheses].sort((a, b) => (SEV_ORDER[a.severity] ?? 2) - (SEV_ORDER[b.severity] ?? 2))) {
@@ -622,10 +623,10 @@ export function prepare(inputs) {
   return prepared;
 }
 
-export function finish(prepared, answerText) {
+export function finish(prepared, answerText, answeredBy = null) {
   if (!String(answerText ?? "").trim()) throw new AgentError("The pasted answer is empty.");
   const analysis = checkAndEnforce(parseAnswerText(answerText), prepared.evidence);
   const rating = rate(analysis.hypotheses);
   return { rating, flags: prepared.flags, evidence: prepared.evidence, analysis,
-    report: renderReport(prepared.name, prepared.months, prepared.flags, prepared.evidence, rating, analysis, prepared.scanNotes) };
+    report: renderReport(prepared.name, prepared.months, prepared.flags, prepared.evidence, rating, analysis, prepared.scanNotes, answeredBy) };
 }

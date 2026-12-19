@@ -1,0 +1,4 @@
+id,source,finding
+E1,owner's statement,"The owner says two suppliers issued credit notes for returned goods, and one invoice was corrected by the supplier."
+E2,GST portal GSTR-2B,"GSTR-2B for March 2026 lists two credit notes and an amended invoice, MP-3309, from three suppliers."
+E3,bank statements,Refunds for the returned goods were received from both suppliers in April 2026.

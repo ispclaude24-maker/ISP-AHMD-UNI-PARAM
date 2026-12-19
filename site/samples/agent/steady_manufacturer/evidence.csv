@@ -1,0 +1,4 @@
+id,source,finding
+E1,owner's statement,The owner says purchases are steady and every supplier is paid within 30 days.
+E2,GST portal filing history,All of the borrower's main suppliers filed GSTR-1 on time in every month from October 2025 to March 2026.
+E3,bank statements,Supplier payments match purchase volumes and go to the same registered accounts every month.

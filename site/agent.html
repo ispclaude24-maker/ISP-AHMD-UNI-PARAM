@@ -34,7 +34,7 @@
 </div></section>
 
 <section><div class="container">
-  <div class="notice" role="note" style="margin-bottom: var(--space-lg)"><b>your files stay here</b><p>The matching, the checks and the invoice reading all run in this page. Nothing is uploaded. Text leaves your computer only if you press “get Claude's answer now”, or paste the question into claude.ai yourself.</p></div>
+  <div class="notice" role="note" style="margin-bottom: var(--space-lg)"><b>your files stay here</b><p>The matching, the checks and the invoice reading all run in this page. Nothing is uploaded. Text leaves your computer only if you press “get Claude's second opinion”, or paste the question into claude.ai yourself.</p></div>
 
   <form id="case" class="agent well" novalidate>
     <h2>1. the case</h2>
@@ -66,35 +66,23 @@
   <div id="flags"></div>
 </div></section>
 
-<section id="s-ask" hidden><div class="container">
-  <div class="head"><h2>3. ask claude</h2><p class="lead">Get Claude's answer here in under a minute, or do it by hand for free.</p></div>
-  <div class="agent well">
-    <div class="actions"><button class="btn btn--primary" id="auto" type="button">get Claude's answer now</button></div>
-    <p id="auto-status" class="muted" role="status"></p>
-    <p id="error4" class="agent__error" role="alert" hidden></p>
-    <p class="muted">Pressing the button sends the figures and the evidence text, not your files or photos, through the LedgerLens server to Claude. It needs a signed-in account. Leave it alone for real borrower data you may not share. The free steps below send nothing until you paste.</p>
-  </div>
-  <div class="head"><h3>or do it by hand, free</h3></div>
-  <div class="agent well">
-    <ol class="steps" style="margin-top:0">
-      <li>Copy the question. <button class="btn btn--secondary" id="copy" type="button">copy the question</button> <a class="btn btn--secondary" href="https://claude.ai/new" target="_blank" rel="noopener">open claude.ai</a></li>
-      <li>In claude.ai start a new chat and paste it as one message. The free plan works.</li>
-      <li>Copy Claude's whole reply and paste it below.</li>
-    </ol>
-    <label for="prompt" class="visually-hidden">The question for Claude</label>
-    <textarea id="prompt" class="agent__box" rows="6" readonly></textarea>
-    <div class="field"><label for="reply">claude's reply</label><textarea id="reply" class="agent__box" rows="8" placeholder='{"evidence_origins": ...}'></textarea></div>
-    <div class="actions"><button class="btn btn--primary" id="finish" type="button">finish the report</button><button class="btn btn--secondary" id="sample-reply" type="button" hidden>paste the sample reply</button></div>
-    <p id="error2" class="agent__error" role="alert" hidden></p>
-  </div>
-</div></section>
 
 <section id="s-report" hidden><div class="container">
-  <div class="head"><h2>4. the report</h2></div>
+  <div class="head"><h2>3. the report</h2></div>
+  <p id="by-note" class="muted"></p>
   <div class="rating"><b id="level"></b><p id="reason"></p></div>
   <article id="report" class="agent__report"></article>
   <div class="actions"><button class="btn btn--primary" id="download-pdf" type="button">download as PDF</button><button class="btn btn--secondary" id="download" type="button">download as Markdown</button></div>
     <p id="error3" class="agent__error" role="alert" hidden></p>
+</div></section>
+
+<section id="s-recon" hidden><div class="container">
+  <div class="head"><h2>4. the reconciliation</h2></div>
+  <p class="lead" id="recon-intro"></p>
+  <div class="kpis" id="recon-kpis"></div>
+  <div class="agent__report"><table id="recon-table"></table></div>
+  <p class="muted" id="recon-more"></p>
+  <div class="actions"><button class="btn btn--secondary" id="recon-csv" type="button">download as CSV</button></div>
 </div></section>
 
 <section id="s-mail" class="section-gap" hidden><div class="container">
@@ -113,6 +101,29 @@
     </div>
   </div>
   <div class="field mail__list"><label for="f-mails">optional: supplier emails, a csv with gstin and email columns</label><input id="f-mails" type="file" accept=".csv,text/csv"><output id="o-mails"></output></div>
+</div></section>
+
+<section id="s-ask" hidden><div class="container">
+  <div class="head"><h2>6. a second opinion from Claude, optional</h2><p class="lead">The report above is already complete. Ask Claude for a deeper read of the evidence, here or by hand for free.</p></div>
+  <div class="agent well">
+    <div class="actions"><button class="btn btn--primary" id="auto" type="button">get Claude's second opinion</button></div>
+    <p id="auto-status" class="muted" role="status"></p>
+    <p id="error4" class="agent__error" role="alert" hidden></p>
+    <p class="muted">Pressing the button sends the figures and the evidence text, not your files or photos, through the LedgerLens server to Claude. It needs a signed-in account. Leave it alone for real borrower data you may not share. The free steps below send nothing until you paste.</p>
+  </div>
+  <div class="head"><h3>or do it by hand, free</h3></div>
+  <div class="agent well">
+    <ol class="steps" style="margin-top:0">
+      <li>Copy the question. <button class="btn btn--secondary" id="copy" type="button">copy the question</button> <a class="btn btn--secondary" href="https://claude.ai/new" target="_blank" rel="noopener">open claude.ai</a></li>
+      <li>In claude.ai start a new chat and paste it as one message. The free plan works.</li>
+      <li>Copy Claude's whole reply and paste it below.</li>
+    </ol>
+    <label for="prompt" class="visually-hidden">The question for Claude</label>
+    <textarea id="prompt" class="agent__box" rows="6" readonly></textarea>
+    <div class="field"><label for="reply">claude's reply</label><textarea id="reply" class="agent__box" rows="8" placeholder='{"evidence_origins": ...}'></textarea></div>
+    <div class="actions"><button class="btn btn--primary" id="finish" type="button">finish the report</button><button class="btn btn--secondary" id="sample-reply" type="button" hidden>paste the sample reply</button></div>
+    <p id="error2" class="agent__error" role="alert" hidden></p>
+  </div>
 </div></section>
 </main>
 <footer class="mast"><div class="container">

@@ -4,6 +4,8 @@ import { AgentError, prepare, finish, extractInvoice, borrowerGstin } from "./ag
 import { parseReport, toHtml } from "./report-view.js";
 import { getClient } from "./auth.js";
 import { buildQueue, makeDraft, TONES, isEmail, parseEmails, mailtoUrl } from "./supplier-mail.js";
+import { analyseLocally, BY_RULES } from "./local-analyst.js";
+import * as recon from "./reconcile-view.js";
 
 const $ = (id) => document.getElementById(id);
 const FILES = ["figures", "evidence", "register", "gstr2b"];
@@ -70,11 +72,16 @@ async function readScans(files, gstr2bText) {
 
 // ----------------------------------------------------------------- showing results
 
-function showReport(result) {
-  state.result = result;
+// `by` says who wrote the explanations: the built-in rules, or Claude. The reconciliation tables join the report,
+// so the PDF and the Markdown download carry them too.
+function showReport(result, by = null) {
+  const full = state.prepared?.results?.length ? `${result.report}\n\n${recon.markdown(state.prepared.results)}` : result.report;
+  state.result = { ...result, report: full };
   $("level").textContent = result.rating.level;
   $("reason").textContent = result.rating.reason;
-  $("report").innerHTML = toHtml(parseReport(result.report));
+  $("by-note").textContent = by === "Claude" ? "Explanations written by Claude and checked by LedgerLens."
+    : by ? `Answered on the spot by ${by}, no AI involved. Press “get Claude's second opinion” below for a deeper read.` : "";
+  $("report").innerHTML = toHtml(parseReport(full));
   $("s-report").hidden = false;
   $("s-report").scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -82,19 +89,48 @@ function showReport(result) {
 function showPrepared(p) {
   $("flags").innerHTML = p.flags.length
     ? p.flags.map((f) => `<div class="agent__flag">${esc(f)}</div>`).join("")
-    : `<p class="muted">Nothing looks odd in the GST figures. LedgerLens rates this borrower Low without asking Claude.</p>`;
+    : `<p class="muted">Nothing looks odd in the GST figures. LedgerLens rates this borrower Low straight away.</p>`;
   if (p.scanNotes.length) $("flags").innerHTML += `<h3>invoice photos</h3><ul>${p.scanNotes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`;
   $("s-flags").hidden = false;
   $("s-ask").hidden = !p.prompt;
   $("s-report").hidden = true;
-  showMail(p);
+  showMail(p); showRecon(p.results);
   if (p.prompt) {
     $("prompt").value = p.prompt;
     $("reply").value = "";
     say("error2", ""); say("error4", "");
+    // the answer comes at once from the built-in rules; Claude is an optional second opinion
+    try { showReport(finish(p, JSON.stringify(analyseLocally(p)), BY_RULES), BY_RULES); }
+    catch (err) { console.error(err); say("error", "The built-in analysis could not finish, so use the Claude step at the bottom of the page."); $("s-ask").hidden = false; }
   } else showReport(p.result);
 }
 
+
+
+// ------------------------------------------------------------- the reconciliation
+const SHOWN = 40;
+function showRecon(results) {
+  const rows = results && results.length ? results : null;
+  $("s-recon").hidden = !rows; if (!rows) return;
+  const s = recon.summary(rows), L = recon.lines(rows).filter((l) => l.status !== "matched");
+  $("recon-intro").textContent = `${s.compared} invoices compared, ${s.matched} matched. ${s.backedPct.toFixed(1)}% of the credit in the books is backed by GSTR-2B.`;
+  const kpi = (v, label, tone = "") => `<div class="kpi"${tone ? ` data-tone="${tone}"` : ""}><b>${esc(v)}</b><span>${esc(label)}</span></div>`;
+  $("recon-kpis").innerHTML = kpi(inrText(s.itcBooks), "ITC in the books") + kpi(inrText(s.itcBacked), "backed by GSTR-2B", "good")
+    + kpi(inrText(s.itcAtRisk), "at risk", s.itcAtRisk > 0 ? "bad" : "good") + kpi(inrText(s.itc2bOnly), "only in GSTR-2B", s.itc2bOnly > 0 ? "warn" : "")
+    + kpi(String(s.matched), "invoices matched", "good") + kpi(String(s.compared - s.matched), "need attention", s.compared - s.matched ? "warn" : "good");
+  const day = (iso) => (/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "") || []).slice(1).reverse().join("-");
+  $("recon-table").innerHTML = L.length
+    ? `<thead><tr><th>Status</th><th>Supplier</th><th>Invoice</th><th>Date</th><th>Tax in books</th><th>Tax in GSTR-2B</th><th>At risk</th></tr></thead><tbody>${L.slice(0, SHOWN).map((l) => `<tr><td>${esc(l.status)}</td><td>${esc(l.supplier)}</td><td>${esc(l.invoice)}</td><td>${day(l.date)}</td><td>${l.taxBooks == null ? "-" : inrText(l.taxBooks)}</td><td>${l.tax2b == null ? "-" : inrText(l.tax2b)}</td><td>${inrText(l.atRisk)}</td></tr>`).join("")}</tbody>`
+    : `<tbody><tr><td>Every invoice in the books matches GSTR-2B.</td></tr></tbody>`;
+  $("recon-more").textContent = L.length > SHOWN ? `Showing the ${SHOWN} biggest of ${L.length}. The CSV has every invoice.` : "";
+}
+$("recon-csv")?.addEventListener("click", () => {
+  if (!state.prepared?.results) return;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([recon.csv(state.prepared.results)], { type: "text/csv" }));
+  a.download = `${($("name").value || "case").trim().replace(/[^\w.-]+/g, "_")}_reconciliation.csv`;
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
 
 // ------------------------------------------------------------- supplier emails
 // For each supplier whose invoices GSTR-2B does not back: a Polite, Firm or Last warning draft the person can edit.
@@ -191,14 +227,14 @@ $("case").addEventListener("submit", async (e) => {
 
 $("finish").addEventListener("click", () => {
   say("error2", ""); say("error4", "");
-  try { showReport(finish(state.prepared, $("reply").value)); }
+  try { showReport(finish(state.prepared, $("reply").value), "Claude"); }
   catch (err) {
     say("error2", err instanceof AgentError ? err.message : `Something unexpected went wrong: ${err.message || err}`);
     if (!(err instanceof AgentError)) console.error(err);
   }
 });
 
-// "Get Claude's answer now": the evidence goes to our server function, which adds the fixed instructions,
+// "Get Claude's second opinion": the evidence goes to our server function, which adds the fixed instructions,
 // asks Claude and sends the answer text back. It then goes through the same checks as a pasted answer.
 const apiBase = () => window.LEDGERLENS_API ?? (location.hostname.endsWith("vercel.app") ? "" : "https://isp-ahmd-uni-param-flame.vercel.app");
 async function sessionToken() {
@@ -217,7 +253,7 @@ $("auto")?.addEventListener("click", async () => {
     const data = await r.json().catch(() => null);
     if (!r.ok) { const e = new Error(data?.message || `The server answered ${r.status}.`); e.code = data?.error; throw e; }
     $("reply").value = data.text;
-    showReport(finish(state.prepared, data.text));
+    showReport(finish(state.prepared, data.text), "Claude");
   } catch (err) {
     const box = $("error4");
     if (err.code === "signin") {
@@ -264,7 +300,7 @@ $("download-pdf")?.addEventListener("click", async () => {
 $("startover").addEventListener("click", () => {
   $("case").reset(); state.files = {}; state.scanFiles = []; state.prepared = state.result = null;
   document.querySelectorAll("#case output").forEach((o) => (o.textContent = ""));
-  for (const id of ["s-flags", "s-ask", "s-report", "s-mail"]) $(id).hidden = true;
+  for (const id of ["s-flags", "s-ask", "s-report", "s-recon", "s-mail"]) $(id).hidden = true;
   mail.queue = []; mail.sel = null; $("o-mails").textContent = ""; mailSay("");
   say("error", ""); status("");
 });
@@ -281,8 +317,8 @@ async function fetchText(url) {
 (async () => {
   let manifest = [];
   try { manifest = JSON.parse(await fetchText(BASE + "manifest.json")); } catch { return; }
-  // Cases that finish on their own come first; the others need Claude's answer in step 3.
-  for (const [label, list] of [["no Claude needed, the answer is instant", manifest.filter((c) => c.instant)], ["Claude's answer needed in step 3", manifest.filter((c) => !c.instant)]]) {
+  // Cases with nothing odd come first. The others have red flags, which the built-in rules explain on the spot.
+  for (const [label, list] of [["nothing odd, rated Low at once", manifest.filter((c) => c.instant)], ["red flags, answered at once by the built-in rules", manifest.filter((c) => !c.instant)]]) {
     if (!list.length) continue;
     const group = document.createElement("optgroup"); group.label = label;
     for (const c of list) group.append(new Option(c.label, c.id));

@@ -1,0 +1,4 @@
+id,source,finding
+E1,accountant's note,"The accountant says one supplier invoice was entered a day before the supplier filed, and one GSTIN was keyed wrongly."
+E2,GST portal filing history,"All suppliers filed GSTR-1 for March 2026 by the due date except Mehta Packaging Works, which filed 4 days late."
+E3,bank statements,Supplier payments match purchase volumes and go to the same registered accounts every month.

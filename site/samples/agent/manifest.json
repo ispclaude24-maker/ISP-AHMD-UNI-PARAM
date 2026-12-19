@@ -7,14 +7,58 @@
   "instant": true
  },
  {
+  "id": "steady_manufacturer",
+  "label": "steady_manufacturer: every invoice matches (Low)",
+  "figures": "figures.csv",
+  "evidence": "evidence.csv",
+  "register": "purchase_register.csv",
+  "gstr2b": "gstr2b.json",
+  "instant": true
+ },
+ {
+  "id": "small_gap_follow_ups",
+  "label": "small_gap_follow_ups: a few small gaps and supplier emails to send (Low)",
+  "figures": "figures.csv",
+  "evidence": "evidence.csv",
+  "register": "purchase_register.csv",
+  "gstr2b": "gstr2b.json",
+  "instant": true
+ },
+ {
+  "id": "credit_notes_and_amendments",
+  "label": "credit_notes_and_amendments: credit notes and an amended invoice (Low)",
+  "figures": "figures.csv",
+  "evidence": "evidence.csv",
+  "register": "purchase_register.csv",
+  "gstr2b": "gstr2b.json",
+  "instant": true
+ },
+ {
+  "id": "interstate_trader",
+  "label": "interstate_trader: IGST purchases and one wrong GSTIN (Low)",
+  "figures": "figures.csv",
+  "evidence": "evidence.csv",
+  "register": "purchase_register.csv",
+  "gstr2b": "gstr2b.json",
+  "instant": true
+ },
+ {
+  "id": "seasonal_retailer",
+  "label": "seasonal_retailer: a festival spike that is not a red flag (Low)",
+  "figures": "figures.csv",
+  "evidence": "evidence.csv",
+  "register": "purchase_register.csv",
+  "gstr2b": "gstr2b.json",
+  "instant": true
+ },
+ {
   "id": "fake_invoices",
   "label": "fake_invoices: cancelled suppliers, nothing paid (High)",
   "figures": "figures.csv",
   "evidence": "evidence.csv",
   "register": "purchase_register.csv",
   "gstr2b": "gstr2b.json",
-  "reply": "sample_reply.json",
-  "instant": false
+  "reply": "sample_reply.json"
  },
  {
   "id": "fake_invoices_scanned",
@@ -31,35 +75,30 @@
    "SG-14.png",
    "SG-15.png"
   ],
-  "reply": "sample_reply.json",
-  "instant": false
+  "reply": "sample_reply.json"
  },
  {
   "id": "timing_gap",
-  "label": "timing_gap: suppliers filed late, gap closes (Low)",
+  "label": "timing_gap: suppliers filed late, gap closes (Watch, serious causes still to rule out)",
   "figures": "figures.csv",
-  "evidence": "evidence.csv",
-  "instant": false
+  "evidence": "evidence.csv"
  },
  {
   "id": "supplier_not_filing",
   "label": "supplier_not_filing: real suppliers stopped filing (Watch)",
   "figures": "figures.csv",
-  "evidence": "evidence.csv",
-  "instant": false
+  "evidence": "evidence.csv"
  },
  {
   "id": "circular_trading",
   "label": "circular_trading: related parties in a loop (High)",
   "figures": "figures.csv",
-  "evidence": "evidence.csv",
-  "instant": false
+  "evidence": "evidence.csv"
  },
  {
   "id": "ineligible_credit",
   "label": "ineligible_credit: cars and club fees claimed (High)",
   "figures": "figures.csv",
-  "evidence": "evidence.csv",
-  "instant": false
+  "evidence": "evidence.csv"
  }
 ]

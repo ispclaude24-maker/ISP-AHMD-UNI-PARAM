@@ -1,0 +1,4 @@
+id,source,finding
+E1,owner's statement,The owner says most purchases come from Mumbai and Chennai and are paid within 30 days.
+E2,GST portal filing history,All four suppliers filed GSTR-1 on time every month from October 2025 to March 2026.
+E3,e-way bill portal,"E-way bills exist for every interstate invoice above Rs 50000, with matching vehicle numbers and dates."

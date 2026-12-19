@@ -1,0 +1,20 @@
+// Run: node tools/test_reconcile_view.mjs
+import { readFileSync } from "node:fs";
+import { prepare } from "../site/js/agent.js";
+import { summary, lines, csv, markdown } from "../site/js/reconcile-view.js";
+import { parseCsv } from "../site/js/agent.js";
+const D = "data/sample/borrowers/fake_invoices/", read = (p) => readFileSync(p, "utf8");
+const p = prepare({ name: "t", figures: read(D + "figures.csv"), evidence: read(D + "evidence.csv"), register: read(D + "purchase_register.csv"), gstr2b: read(D + "gstr2b.json") });
+let failed = 0; const check = (n, ok, x = "") => { console.log(`${ok ? "ok  " : "FAIL"} ${n}${ok ? "" : "  " + x}`); if (!ok) failed++; };
+const s = summary(p.results);
+check("counts add up", s.compared === s.matched + s.mismatch + s.missing2b + s.wrongGstin + s.missingBooks, JSON.stringify(s));
+check("ITC backed + at risk = ITC in the books", Math.abs(s.itcBacked + s.itcAtRisk - s.itcBooks) < 0.01);
+check("at risk equals the engine's total", Math.abs(s.itcAtRisk - p.results.reduce((a, r) => a + r.itcAtRisk, 0)) < 0.01);
+const rows = parseCsv(csv(p.results));
+check("CSV has a header and one row per invoice", rows.length === p.results.length + 1 && rows[0][0] === "status" && rows.every((r) => r.length === 10), `${rows.length} rows`);
+check("worst invoices come first, matched last", lines(p.results)[0].status !== "matched" && lines(p.results).at(-1).status === "matched");
+const md = markdown(p.results);
+check("markdown has the summary, supplier and invoice tables", /Invoices compared/.test(md) && /\*\*By supplier\*\*/.test(md) && /Invoices that need attention/.test(md) && !/undefined|NaN/.test(md));
+const clean = prepare({ name: "c", figures: read("data/sample/borrowers/clean/figures.csv"), evidence: read("data/sample/borrowers/clean/evidence.csv") });
+check("no results: summary is zero and nothing crashes", summary(clean.results).compared === 0 && markdown(clean.results).includes("Every invoice"));
+console.log(failed ? `\n${failed} failed` : "\nall checks passed"); process.exit(failed ? 1 : 0);
