@@ -34,6 +34,10 @@ else:
     ev = st.file_uploader("evidence.csv (id, source, finding)", type="csv")
     reg = st.file_uploader("Optional: purchase register (CSV or Excel)", type=["csv", "xlsx", "xls"])
     g2b = st.file_uploader("Optional: GSTR-2B JSON", type="json")
+    scans = st.file_uploader("Optional: scanned supplier invoices (photos or PDF, read by OCR)",
+                             type=["png", "jpg", "jpeg", "pdf"], accept_multiple_files=True,
+                             help="Needs the GSTR-2B JSON too. OCR can misread digits, so the report lists "
+                                  "every scan to check against the paper.")
     name = st.text_input("Borrower name", "uploaded_case")
     if figs and ev:
         folder = Path(tempfile.mkdtemp()) / (name.strip() or "uploaded_case")
@@ -44,6 +48,10 @@ else:
             (folder / f"purchase_register{Path(reg.name).suffix.lower()}").write_bytes(reg.getvalue())
         if g2b:
             (folder / "gstr2b.json").write_bytes(g2b.getvalue())
+        if scans:
+            (folder / "scans").mkdir()
+            for n, f in enumerate(scans, 1):
+                (folder / "scans" / f"{n:03d}_{Path(f.name).name}").write_bytes(f.getvalue())
 
 
 

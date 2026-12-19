@@ -1,5 +1,6 @@
 """The one Claude call, and the checks the code applies to its answer."""
 
+import html
 import json
 from dataclasses import dataclass
 
@@ -10,6 +11,10 @@ from .rating import KNOWN_BY_ID, KNOWN_PATTERNS, SEVERITIES, UNTESTED, VERDICTS,
 DEFAULT_MODEL = "claude-sonnet-5-5"
 STATEMENT, INDEPENDENT = "statement", "independent"
 BORROWER = "borrower"
+# An item can be independent only if its recorded source is one of these. The model may be more
+# cautious (call it a statement) but never less: a borrower cannot get a letter treated as portal data.
+INDEPENDENT_SOURCES = ("gst portal", "gstr", "e-way", "eway", "bank statement", "matching engine",
+                       "registration search", "mca", "roc ")
 
 SYSTEM_PROMPT = """\
 You help a bank credit analyst investigate an Indian MSME borrower whose GST input tax credit (ITC) \
@@ -85,8 +90,9 @@ def build_user_message(months: list[Month], flags: list[str], evidence: list[Evi
         f"credit covers {v.coverage_pct:.0f}% of output tax, purchases {v.month.purchases:,.0f}"
         for v in view(months))
     patterns = "\n".join(f"- {p.id} ({p.severity}): {p.name}. {p.description}" for p in KNOWN_PATTERNS)
-    items = "\n".join(f'<evidence id="{e.id}" source="{e.source}">{e.finding}</evidence>'
-                      for e in evidence)
+    # Escaped, so text a borrower wrote cannot close the tag and forge another item.
+    items = "\n".join(f'<evidence id="{html.escape(e.id)}" source="{html.escape(e.source)}">'
+                      f'{html.escape(e.finding, quote=False)}</evidence>' for e in evidence)
     return f"""\
 <figures>
 {rows}
@@ -193,6 +199,10 @@ def check_and_enforce(raw: dict, evidence: list[EvidenceItem]) -> Analysis:
     for e in evidence:  # match results come from the engine, never from the borrower
         if e.id.startswith("M") and origins[e.id][0] != INDEPENDENT:
             origins[e.id] = (INDEPENDENT, "Produced by the matching engine from GST records.")
+    for e in evidence:
+        if origins[e.id][0] == INDEPENDENT and not any(s in e.source.lower() for s in INDEPENDENT_SOURCES):
+            origins[e.id] = (STATEMENT, f"Source '{e.source}' is not an outside record; treated as a statement "
+                                        f"(the model had called it independent: {origins[e.id][1]})")
     statement_ids = {i for i, (origin, _) in origins.items() if origin == STATEMENT}
 
     hypotheses = []

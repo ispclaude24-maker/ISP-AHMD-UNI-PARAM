@@ -32,6 +32,7 @@ class State(TypedDict, total=False):
     case: Case
     flags: list[str]
     evidence: list[EvidenceItem]
+    scan_notes: list[str]  # scanned invoices a person must check
     message: str
     prompt: str  # the full question for claude.ai
     raw: dict
@@ -50,9 +51,10 @@ def build_graph(client=None, model: str = DEFAULT_MODEL):
 
     def match(state: State) -> State:
         case = state["case"]
-        if case.register is None:
+        if case.gstr2b is None:
             return {}
-        return {"evidence": state["evidence"] + match_evidence(case.register, case.gstr2b)}
+        items, flags, notes = match_evidence(case.register, case.gstr2b, case.scans)
+        return {"evidence": state["evidence"] + items, "flags": state["flags"] + flags, "scan_notes": notes}
 
     def ask(state: State) -> State:
         message = build_user_message(state["case"].months, state["flags"], state["evidence"])
@@ -78,7 +80,7 @@ def build_graph(client=None, model: str = DEFAULT_MODEL):
     def report(state: State) -> State:
         case = state["case"]
         return {"report": render(case.name, case.months, state["flags"], state["evidence"],
-                                 state["rating"], state.get("analysis"))}
+                                 state["rating"], state.get("analysis"), state.get("scan_notes"))}
 
     def after_ask(state: State) -> str:
         if state.get("answer_text", "").strip():

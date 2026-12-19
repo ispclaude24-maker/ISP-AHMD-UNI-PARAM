@@ -416,10 +416,72 @@ function demoTrap(){
   return toFiles(DEMOS.trap.company, books, twob);
 }
 
+/* Demo 3: a repeat late filer. About 90 invoices; one supplier has been late five months running,
+   several amounts are short, and some credit is in 2B that the books never recorded. */
+function demoLate(){
+  const { sup, B, T, both, D, amount, pick, split, books, twob } = builder(20261103);
+  const regs = [
+    sup("Kutch Alloys","24","AAGFK4101B","accounts@kutchalloys.example"),
+    sup("Morbi Ceramics Supply","24","AAHFM5202C","accounts@morbiceramics.example"),
+    sup("Bhuj Fabricators","24","AAJFB6303D","accounts@bhujfab.example"),
+    sup("Anjar Tools","24","AAKFA7404E","accounts@anjartools.example",["late","late","late","late","late"]),
+    sup("Gandhidham Logistics","24","AALFG8505F","accounts@gdhlogistics.example"),
+    sup("Mundra Marine Parts","24","AAMFM9606G","accounts@mundramarine.example",["ok","late","ok","ok","ok"]),
+    sup("Pune Precision Gauges","27","AANCP1707H","billing@puneprecision.example"),
+    sup("Chennai Bearings","33","AAPCC2808J","billing@chennaibearings.example"),
+  ];
+  let short = 0;
+  for (let n = 0; n < 86; n++){
+    const s = regs[n % regs.length], pre = s.name.split(" ").map(w => w[0]).join("");
+    const inv = pre + "/" + (1300 + n), d = D(1 + (n * 3) % 28), taxable = amount(), rate = pick([5,12,18,18,18,28]);
+    if (s.name === "Anjar Tools" && n % 2 === 1){ B(s, inv, d, taxable, rate); continue; }                // late again, as every month
+    if (s.name === "Mundra Marine Parts" && n % 12 === 5){ B(s, inv, d, taxable, rate); continue; }
+    if (n % 17 === 4 && short < 5){ short++; B(s, inv, d, taxable, rate); T(s, inv, d, Math.round(taxable * 0.92), rate); continue; } // 8% short
+    both(s, inv, d, taxable, rate);
+  }
+  // credit the supplier filed for us that our books never recorded
+  T(regs[0], "KA/9901", D(10), 38000, 18); T(regs[2], "BF/9902", D(19), 26500, 12); T(regs[6], "PPG/9903", D(23), 44000, 18);
+  return toFiles(DEMOS.late.company, books, twob);
+}
+
+/* Demo 4: an interstate buyer. Mostly IGST, two credit notes, a duplicate, a GSTIN typo,
+   a supplier with no email, and credit in 2B the books never recorded. */
+function demoInterstate(){
+  const { sup, B, T, both, D, amount, pick, split, books, twob } = builder(20261104);
+  const regs = [
+    sup("Pune Auto Forgings","27","AAQCP3101K","billing@puneforgings.example"),
+    sup("Chennai Gaskets","33","AARCC4202L","billing@chennaigaskets.example"),
+    sup("Bengaluru Fasteners","29","AASCB5303M","billing@blrfasteners.example"),
+    sup("Ludhiana Castings","03","AATCL6404N","billing@ludhianacastings.example"),
+    sup("Rajkot Bearings","24","AAUFR7505P","accounts@rajkotbearings.example"),
+    sup("Jamnagar Brass Parts","24","AAVFJ8606Q","accounts@jamnagarbrass.example"),
+    sup("Aurangabad Dies","27","AAWCA9707R","",["late","ok","late","late","ok"]),
+  ];
+  for (let n = 0; n < 58; n++){
+    const s = regs[n % regs.length], pre = s.name.split(" ").map(w => w[0]).join("");
+    both(s, pre + "/" + (2400 + n), D(1 + (n * 4) % 28), amount(), pick([12,18,18,28]));
+  }
+  // two credit notes, on both sides
+  [[regs[0], "PAF-CN-07", 14000, 18], [regs[3], "LC-CN-02", 9000, 12]].forEach(([s, no, tx, r]) => {
+    const cn = split(s.st, -tx, r);
+    books.push({ g:s.g, name:s.name, inv:no, d:D(21), taxable:-tx, ...cn });
+    twob.push({ g:s.g, name:s.name, inv:no, d:D(21), taxable:-tx, ...cn, note:true });
+  });
+  // a supplier that has not reported yet (books only), a duplicate, a GSTIN typo, credit only 2B knows about
+  B(regs[6], "AD/2468", D(8), 72000, 18); B(regs[6], "AD/2471", D(15), 51000, 18);
+  both(regs[4], "RB/3012", D(12), 33000, 18); B(regs[4], "RB/3012", D(12), 33000, 18);
+  const typo = regs[5].g.slice(0, 14) + (regs[5].g[14] === "9" ? "8" : "9");
+  books.push({ g:typo, name:regs[5].name, inv:"JBP/771", d:D(18), taxable:46000, ...split("24", 46000, 18) }); T(regs[5], "JBP/771", D(18), 46000, 18);
+  T(regs[1], "CG/8801", D(25), 29000, 18); T(regs[2], "BF/8802", D(26), 61000, 18);
+  return toFiles(DEMOS.inter.company, books, twob);
+}
+
 const DEMOS = {
   shah:  { label:"Shah Industries: a full month, every case (about 370 invoices)", company:{ name:"Shah Industries Pvt Ltd", gstin:mkGstin("24", "AAACS4821K") }, build:() => sample() },
   clean: { label:"Demo 1, Navrang Textiles: a calm month (42 invoices)", company:{ name:"Navrang Textiles LLP", gstin:mkGstin("24", "AAFFN4410C") }, build:() => demoClean() },
   trap:  { label:"Demo 2, Sabarmati Foods: same-name suppliers and GSTIN traps", company:{ name:"Sabarmati Foods Pvt Ltd", gstin:mkGstin("24", "AABCS7731D") }, build:() => demoTrap() },
+  late:  { label:"Demo 3, Kutch Engineering: a repeat late filer and short amounts (about 90 invoices)", company:{ name:"Kutch Engineering Works Pvt Ltd", gstin:mkGstin("24", "AAGCK2290E") }, build:() => demoLate() },
+  inter: { label:"Demo 4, Rajkot Auto Components: interstate buying, credit notes, a duplicate (about 65 invoices)", company:{ name:"Rajkot Auto Components Pvt Ltd", gstin:mkGstin("24", "AAHCR3315F") }, build:() => demoInterstate() },
 };
 const SAMPLES = {};
 const sampleFor = key => SAMPLES[key] || (SAMPLES[key] = DEMOS[key].build());

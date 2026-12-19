@@ -64,7 +64,7 @@ def finish(folder: Path, answer_text: str) -> Result:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Investigate a borrower's GST input tax credit.")
     parser.add_argument("case", type=Path, help="folder with figures.csv, evidence.csv and optionally "
-                        "purchase_register.csv + gstr2b.json")
+                        "purchase_register.csv + gstr2b.json, and/or a scans/ folder of invoice photos or PDFs)")
     parser.add_argument("--answer", type=Path, help="file holding Claude's reply from claude.ai")
     parser.add_argument("--api", action="store_true", help="call the Claude API directly (paid)")
     parser.add_argument("--model", default=DEFAULT_MODEL,

@@ -19,7 +19,7 @@ def _pct(x: float) -> str:
 
 
 def render(case: str, months: list[Month], flags: list[str], evidence: list[EvidenceItem],
-           rating: Rating, analysis: Analysis | None) -> str:
+           rating: Rating, analysis: Analysis | None, scan_notes: list[str] | None = None) -> str:
     out = [f"# LedgerLens report: {case}", ""]
 
     out += ["## 1. What looks odd", "",
@@ -71,4 +71,9 @@ def render(case: str, months: list[Month], flags: list[str], evidence: list[Evid
             out += [f"**{who}**", ""] + [f"{i}. {q}" for i, q in enumerate(qs, 1)] + [""]
     else:
         out += ["None.", ""]
+
+    if scan_notes:
+        out += ["## 6. Scanned invoices to check", "",
+                "OCR can misread digits. Compare each of these with the paper before relying on the matching.", ""]
+        out += [f"- {n}" for n in scan_notes] + [""]
     return "\n".join(out)

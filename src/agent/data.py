@@ -10,6 +10,7 @@ FIGURE_COLUMNS = ("month", "itc_claimed_3b", "itc_available_2b", "output_tax", "
 EVIDENCE_COLUMNS = ("id", "source", "finding")
 REGISTER_NAMES = ("purchase_register.csv", "purchase_register.xlsx", "purchase_register.xls")
 GSTR2B_NAME = "gstr2b.json"
+SCANS_DIR = "scans"
 
 
 @dataclass(frozen=True)
@@ -35,6 +36,7 @@ class Case:
     evidence: list[EvidenceItem]
     register: Path | None
     gstr2b: Path | None
+    scans: Path | None = None  # folder of scanned supplier invoices (images or PDFs)
 
 
 def _read_csv(path: Path, columns: tuple[str, ...]) -> list[dict]:
@@ -88,7 +90,10 @@ def load_case(folder: Path) -> Case:
     folder = Path(folder)
     register = next((folder / n for n in REGISTER_NAMES if (folder / n).exists()), None)
     gstr2b = folder / GSTR2B_NAME if (folder / GSTR2B_NAME).exists() else None
-    if (register is None) != (gstr2b is None):
-        raise ValueError(f"{folder.name}: give both the purchase register and {GSTR2B_NAME}, or neither")
+    scans = folder / SCANS_DIR if (folder / SCANS_DIR).is_dir() and any((folder / SCANS_DIR).iterdir()) else None
+    if (register is not None or scans is not None) and gstr2b is None:
+        raise ValueError(f"{folder.name}: give both the purchase register (or scanned invoices) and {GSTR2B_NAME}, or neither")
+    if register is None and scans is None and gstr2b is not None:
+        raise ValueError(f"{folder.name}: give both the purchase register (or scanned invoices) and {GSTR2B_NAME}, or neither")
     return Case(folder.name, load_figures(folder / "figures.csv"),
-                load_evidence(folder / "evidence.csv"), register, gstr2b)
+                load_evidence(folder / "evidence.csv"), register, gstr2b, scans)

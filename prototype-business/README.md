@@ -4,7 +4,7 @@ A clickable front end of the five raw wireframe screens (`docs/wireframes/raw/`)
 
 Open `index.html` in a browser, click **Use sample files**, then **Run reconciliation**. Direct links: `#upload`, `#reconcile`, `#invoice/<id>`, `#suppliers`, `#report`.
 
-### Three sample companies
+### Five sample companies
 
 Pick one under **Sample company** on the upload screen, or open the page with `?demo=`:
 
@@ -13,6 +13,8 @@ Pick one under **Sample company** on the upload screen, or open the page with `?
 | Shah Industries (default) | `?demo=shah` | A full month, about 370 invoices, every case below |
 | Demo 1, Navrang Textiles | `?demo=clean` | A calm month: 42 invoices, 39 matched, 2 late from one supplier, 1 amount 5% short, 1 credit note |
 | Demo 2, Sabarmati Foods | `?demo=trap` | The GSTIN traps: two firms called Krishna Traders (never matched), two called Shree Steel Traders (each matched to its own GSTIN), an invoice filed under the supplier's other-state GSTIN, a typo in a GSTIN's check digit, one GSTIN written under two names, one invoice booked twice |
+| Demo 3, Kutch Engineering | `?demo=late` | About 90 invoices: Anjar Tools late five months running, five amounts 8% short, three credits in 2B the books never recorded |
+| Demo 4, Rajkot Auto Components | `?demo=inter` | About 65 invoices, mostly IGST: two credit notes, a duplicate, a GSTIN typo, a supplier with no email and two late invoices, credit only 2B knows about |
 
 
 ## The one rule: a supplier is its GSTIN

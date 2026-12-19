@@ -39,7 +39,7 @@
   <figure class="ledger3d" data-months="[{&quot;label&quot;: &quot;oct 25&quot;, &quot;claimed&quot;: 405000, &quot;backed&quot;: 398000}, {&quot;label&quot;: &quot;nov 25&quot;, &quot;claimed&quot;: 418000, &quot;backed&quot;: 410000}, {&quot;label&quot;: &quot;dec 25&quot;, &quot;claimed&quot;: 520000, &quot;backed&quot;: 425000}, {&quot;label&quot;: &quot;jan 26&quot;, &quot;claimed&quot;: 640000, &quot;backed&quot;: 432000}, {&quot;label&quot;: &quot;feb 26&quot;, &quot;claimed&quot;: 730000, &quot;backed&quot;: 438000}, {&quot;label&quot;: &quot;mar 26&quot;, &quot;claimed&quot;: 855000, &quot;backed&quot;: 441000}]">
   <div class="ledger3d__stage well blueprint">
     <div class="ledger3d__labels" aria-hidden="true"></div>
-    <div class="ledger3d__key" aria-hidden="true"><span><i class="k-claim"></i>credit claimed in GSTR-3B</span><span><i class="k-back"></i>part GSTR-2B backs</span></div>
+    <div class="ledger3d__key" role="group" aria-label="Show or hide layers"><button type="button" data-layer="claim" aria-pressed="true"><i class="k-claim"></i>credit claimed in GSTR-3B</button><button type="button" data-layer="back" aria-pressed="true"><i class="k-back"></i>part GSTR-2B backs</button><button type="button" data-layer="gap" aria-pressed="true"><i class="k-gap"></i>unbacked (label %)</button></div>
     <button class="btn btn--secondary ledger3d__pause" type="button">pause</button>
     <table class="rows">
       <caption class="visually-hidden">Credit claimed and credit backed by GSTR-2B, per month</caption>
@@ -47,7 +47,7 @@
       <tbody><tr><th scope="row">oct 25</th><td class="num">Rs 4,05,000</td><td class="num">Rs 3,98,000</td><td class="num">2%</td></tr><tr><th scope="row">nov 25</th><td class="num">Rs 4,18,000</td><td class="num">Rs 4,10,000</td><td class="num">2%</td></tr><tr><th scope="row">dec 25</th><td class="num">Rs 5,20,000</td><td class="num">Rs 4,25,000</td><td class="num">22%</td></tr><tr><th scope="row">jan 26</th><td class="num">Rs 6,40,000</td><td class="num">Rs 4,32,000</td><td class="num">48%</td></tr><tr><th scope="row">feb 26</th><td class="num">Rs 7,30,000</td><td class="num">Rs 4,38,000</td><td class="num">67%</td></tr><tr><th scope="row">mar 26</th><td class="num">Rs 8,55,000</td><td class="num">Rs 4,41,000</td><td class="num">94%</td></tr></tbody>
     </table>
   </div>
-  <figcaption class="caption">Ghost: credit claimed. Brass: what GSTR-2B backs. Drag to turn.</figcaption>
+  <figcaption class="caption">Outline: credit claimed. Brass: what GSTR-2B backs. Red block: unbacked credit, as a % of the brass. Drag to turn; tap the key to hide a layer.</figcaption>
 </figure>
 </div></section>
 

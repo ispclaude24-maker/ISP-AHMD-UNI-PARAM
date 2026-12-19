@@ -5,10 +5,13 @@ from pathlib import Path
 
 from matching import MATCHED, MISSING_IN_BOOKS, MatchResult, reconcile
 from parsers import load_gstr2b, load_purchase_register
+from parsers.gstr2b import borrower_gstin
+from parsers.ocr import describe, scan_folder
 
 from .data import EvidenceItem
 
 SOURCE = "Matching engine (purchase register vs GSTR-2B)"
+MATCH_GAP_PCT = 10.0  # credit in the books that GSTR-2B does not back, as % of credit in the books
 SUPPLIER_SHARE_PCT = 25.0  # a supplier behind more than this share of unbacked credit gets its own item
 
 
@@ -53,5 +56,32 @@ def evidence_from_results(results: list[MatchResult]) -> list[EvidenceItem]:
     return [EvidenceItem(f"M{i}", SOURCE, text) for i, text in enumerate(items, 1)]
 
 
-def match_evidence(register: Path, gstr2b: Path) -> list[EvidenceItem]:
-    return evidence_from_results(reconcile(load_purchase_register(register), load_gstr2b(gstr2b)))
+def match_flags(results: list[MatchResult]) -> list[str]:
+    """Red flags from the books themselves, so a case whose monthly figures look clean but whose
+    invoices are not in GSTR-2B still gets investigated."""
+    in_books = sum((r.book.tax for r in results if r.book), Decimal(0))
+    at_risk = sum((r.itc_at_risk for r in results), Decimal(0))
+    if in_books <= 0:
+        return []
+    pct = float(at_risk / in_books * 100)
+    if pct <= MATCH_GAP_PCT:
+        return []
+    return [f"The matching engine found {_rs(at_risk)} of the {_rs(in_books)} credit in the books ({pct:.0f}%) "
+            f"not backed by GSTR-2B (limit {MATCH_GAP_PCT:.0f}%)."]
+
+
+def match_evidence(register: Path | None, gstr2b: Path, scans: Path | None = None
+                   ) -> tuple[list[EvidenceItem], list[str], list[str]]:
+    """Match the books against GSTR-2B. The books are the purchase register plus any scanned invoices
+    (read by OCR). Returns the evidence items, red flags from the match, and notes on scans to check."""
+    books = load_purchase_register(register) if register else []
+    notes: list[str] = []
+    if scans:
+        results = scan_folder(scans, buyer_gstin=borrower_gstin(gstr2b))
+        books += [r.invoice for r in results if r.invoice]
+        notes = describe(results)
+        if results:
+            notes.insert(0, f"{len(results)} scanned invoice(s) read by OCR; "
+                            f"{sum(r.invoice is not None for r in results)} used in matching.")
+    results = reconcile(books, load_gstr2b(gstr2b))
+    return evidence_from_results(results), match_flags(results), notes

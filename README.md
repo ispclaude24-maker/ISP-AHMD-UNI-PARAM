@@ -124,3 +124,12 @@ The report is written to `reports\<case>.md`. With a paid Claude API key (`ANTHR
 ## Disclaimer
 
 LedgerLens is an academic prototype. It is not tax advice or credit advice, and should not be used to file GST returns or to make real lending decisions.
+
+## Scanned invoices (OCR)
+
+Put photos or PDFs of supplier invoices in a `scans/` folder inside the case folder (with `gstr2b.json`),
+or upload them in the Streamlit app. They are read on your machine by RapidOCR, added to the purchase
+register for matching, and every doubtful scan is listed in section 6 of the report.
+Install once: `pip install -e ".[ocr]"`. Try one file: `python -m parsers.ocr invoice.pdf`
+(or `ledgerlens-scan invoice.pdf` after reinstalling). Handwritten notes are not read reliably;
+they are left out and listed for a person to type in.

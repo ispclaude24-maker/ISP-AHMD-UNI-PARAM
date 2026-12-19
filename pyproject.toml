@@ -11,9 +11,11 @@ dependencies = ["anthropic", "langgraph", "streamlit", "rapidfuzz", "pandas", "o
 
 [project.optional-dependencies]
 dev = ["pytest"]
+ocr = ["rapidocr", "onnxruntime", "pypdfium2", "pillow"]
 
 [project.scripts]
 ledgerlens = "agent.cli:main"
+ledgerlens-scan = "parsers.ocr:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -36,6 +36,7 @@ function build(fig) {
   const ink = tokenColor(fig, "--color-ink");
   const ink2 = tokenColor(fig, "--color-ink-2");
   const brass = tokenColor(fig, "--color-accent");
+  const warn = tokenColor(fig, "--color-error");
   const rule = tokenColor(fig, "--color-rule");
   const rule2 = tokenColor(fig, "--color-rule-2");
   const paper = tokenColor(fig, "--color-paper");
@@ -92,12 +93,20 @@ function build(fig) {
     ghost.add(new THREE.Mesh(ghostGeo, new THREE.MeshBasicMaterial({ color: ink, transparent: true, opacity: 0.05, depthWrite: false })));
     ghost.position.set(x, 0, 0);
 
-    scene.add(backed, ghost);
-    columns.push({ backed, ghost, x, m });
+    // The unbacked credit as its own block on top of the brass: its height over the
+    // brass height is exactly the % in the label (claimed - backed) / backed.
+    const hg = hc - hb;
+    const gapGeo = new THREE.BoxGeometry(W, Math.max(hg, 0.0001), W);
+    gapGeo.translate(0, hg / 2, 0);
+    const gap = new THREE.Mesh(gapGeo, new THREE.MeshStandardMaterial({ color: warn, roughness: 0.5, metalness: 0.1, transparent: true, opacity: 0.55 }));
+    gap.position.set(x, hb, 0);
+
+    scene.add(backed, gap, ghost);
+    columns.push({ backed, gap, ghost, x, m, hb });
 
     const label = document.createElement("span");
     const gapPct = Math.round(((m.claimed - m.backed) / m.backed) * 100);
-    label.textContent = `${m.label} ${gapPct}%`;
+    label.textContent = `${m.label} +${gapPct}%`;
     if (gapPct > 10) label.className = "hot";
     labels.append(label);
     columns[i].labelEl = label;
@@ -114,8 +123,23 @@ function build(fig) {
 
   // Grow the columns once when the figure first appears.
   let grown = reduced ? 1 : 0, growStart = 0;
-  const setGrowth = (t) => columns.forEach((c) => { c.backed.scale.y = Math.max(t, 0.001); c.ghost.scale.y = Math.max(t, 0.001); });
+  const setGrowth = (t) => columns.forEach((c) => {
+    const k = Math.max(t, 0.001);
+    c.backed.scale.y = k; c.ghost.scale.y = k; c.gap.scale.y = k; c.gap.position.y = c.hb * k;
+  });
   setGrowth(grown);
+
+  // Legend items are toggles: hide or show claimed (outline + unbacked block) and backed.
+  fig.querySelectorAll(".ledger3d__key button").forEach((b) => b.addEventListener("click", () => {
+    const on = b.getAttribute("aria-pressed") !== "true";
+    b.setAttribute("aria-pressed", String(on));
+    const k = b.dataset.layer;
+    columns.forEach((c) => {
+      if (k === "claim") c.ghost.visible = on;
+      if (k === "gap") c.gap.visible = on;
+      if (k === "back") c.backed.visible = on;
+    });
+  }));
 
   const state = { seen: false, hover: false, focus: false, held: reduced };
   const sync = () => {

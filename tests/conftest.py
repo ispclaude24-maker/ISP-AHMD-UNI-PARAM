@@ -54,3 +54,17 @@ def fake_invoices_answer() -> dict:
             {"ask": "borrower", "question": "How were Shree Ganesh Traders and Om Sai Enterprises paid?"},
         ],
     }
+
+
+def make_invoice_image(path, lines):
+    """Draw a typed GST invoice as a plain image, for OCR tests."""
+    from PIL import Image, ImageDraw, ImageFont
+    try:
+        font = ImageFont.truetype("arial.ttf", 30)
+    except OSError:
+        font = ImageFont.load_default(size=30)
+    img = Image.new("RGB", (1300, 60 + 55 * len(lines)), "white")
+    d = ImageDraw.Draw(img)
+    for i, text in enumerate(lines):
+        d.text((40, 30 + 55 * i), text, fill="black", font=font)
+    img.save(path)
