@@ -13,6 +13,7 @@
 <script type="module" src="club.js"></script>
 </head>
 <body>
+<div class="progress" id="progress" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><div class="wrap">
   <a class="mark" href="index.html"><span class="mark__box"><img src="../img/logo.svg" alt="" width="26" height="26"></span>ledgerlens</a>
@@ -50,8 +51,8 @@
     <h2 id="six-h" class="display">six explanations, each tested</h2>
     <p class="lead">Late filing, a typing slip, a supplier that stopped filing, blocked credit, fake invoices, circular trading. The agent never settles for the first story it is told.</p>
   </div>
-  <ul class="six" data-reveal>
-    <li><button type="button" aria-expanded="true"><span class="name">timing gap</span><span class="sev" data-sev="benign">benign</span></button><p class="desc">Suppliers filed late, so the credit will appear in a later month's GSTR-2B.</p></li>
+  <ul class="six" data-stagger>
+    <li><button type="button" aria-expanded="true"><span class="name">timing gap</span><span class="sev" data-sev="benign">benign</span></button><p class="desc">Suppliers filed late, so the credit will appear in a later month’s GSTR-2B.</p></li>
     <li><button type="button" aria-expanded="false"><span class="name">clerical error</span><span class="sev" data-sev="watch">watch</span></button><p class="desc">A typing or classification mistake in GSTR-3B, or a wrong supplier GSTIN in the books.</p></li>
     <li><button type="button" aria-expanded="false"><span class="name">supplier not filing</span><span class="sev" data-sev="watch">watch</span></button><p class="desc">Real suppliers who are not filing or paying their GST, so the credit may have to be reversed.</p></li>
     <li><button type="button" aria-expanded="false"><span class="name">blocked credit</span><span class="sev" data-sev="serious">serious</span></button><p class="desc">Credit taken on items the law blocks, or not reversed after 180 days without paying the supplier.</p></li>
@@ -65,7 +66,7 @@
     <h2 id="ev-h" class="display">what they say is not evidence</h2>
     <p class="lead">Only records outside the borrower’s control can support or rule out an explanation. A reassuring email can only suggest a question.</p>
   </div>
-  <div class="pair" data-reveal>
+  <div class="pair" data-stagger>
     <div class="pair__card pair__card--stmt"><h3>a statement</h3><p>“The two new suppliers just filed late. Their invoices will appear next month.”</p><p class="src">The borrower’s email. Never counts as evidence.</p></div>
     <div class="pair__card pair__card--ind"><h3>independent evidence</h3><p>No e-way bills for any invoice from either supplier, though each is for goods worth over Rs 50,000.</p><p class="src">The e-way bill portal. Counts.</p></div>
   </div>
@@ -76,7 +77,7 @@
     <h2 id="ocr-h" class="display">read the invoices, then doubt them</h2>
     <p class="lead">Photos of invoices are read in your browser. The agent checks every GSTIN and every total, and lists each doubtful field for a person to compare with the paper.</p>
   </div>
-  <div class="pair" data-reveal>
+  <div class="pair" data-stagger>
     <div class="pair__card"><h3>taxable value plus tax</h3><p>must equal the total. A misread digit breaks the sum and is caught.</p></div>
     <div class="pair__card"><h3>supplier GSTIN</h3><p>its check digit is verified, and garbled characters are repaired before matching.</p></div>
   </div>
@@ -98,6 +99,7 @@
 <footer class="foot"><div class="wrap">
   <p>A student prototype on synthetic data. Not financial, tax or credit advice.</p>
   <ul><li><a href="../how.html">how it works</a></li><li><a href="../trust.html">trust</a></li><li><a href="https://github.com/paramp1-afk/ISP-AHMD-UNI-PARAM">source on GitHub</a></li></ul>
+  <span class="foot__word" aria-hidden="true">ledgerlens</span>
 </div></footer>
 </body>
 </html>
