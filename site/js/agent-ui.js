@@ -149,7 +149,7 @@ $("download-pdf")?.addEventListener("click", async () => {
   } finally { btn.disabled = false; btn.removeAttribute("aria-busy"); btn.textContent = label; }
 });
 
-$("reset").addEventListener("click", () => {
+$("startover").addEventListener("click", () => {
   $("case").reset(); state.files = {}; state.scanFiles = []; state.prepared = state.result = null;
   document.querySelectorAll("#case output").forEach((o) => (o.textContent = ""));
   for (const id of ["s-flags", "s-ask", "s-report"]) $(id).hidden = true;
