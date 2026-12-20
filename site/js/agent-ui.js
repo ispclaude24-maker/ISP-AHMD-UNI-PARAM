@@ -95,17 +95,19 @@ async function persistReport() {
   state.persisting = true;
   const resultToSave = state.result;
   const reportToSave = resultToSave.report;
+  let saved = false;
   try {
     await saveAnalysis(state.backend.client, state.backend.borrowerId, state.prepared, resultToSave,
       state.resultBy === "Claude" ? "claude-sonnet-5-5" : "local-rules");
     state.savedReport = reportToSave;
+    saved = true;
     status("Report and invoice matches saved to your LedgerLens database.");
     say("error3", "");
   } catch (err) {
     say("error3", `The report is ready, but it could not be saved to Supabase: ${err.message || err}`);
   } finally {
     state.persisting = false;
-    if (state.result?.report !== state.savedReport) void persistReport();
+    if (saved && state.result?.report !== state.savedReport) void persistReport();
   }
 }
 
