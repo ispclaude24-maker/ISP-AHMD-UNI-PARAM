@@ -103,7 +103,11 @@ export async function askSupabaseAgent(client, borrowerId, question) {
   const { data, error } = await client.functions.invoke("ledgerlens-agent", {
     body: { borrower_id: borrowerId, question },
   });
-  if (error) throw new Error(error.message || "Could not reach the LedgerLens Supabase agent.");
+  if (error) {
+    let detail = null;
+    try { detail = await error.context?.clone?.().json(); } catch {}
+    throw new Error(detail?.setup || detail?.error || error.message || "Could not reach the LedgerLens Supabase agent.");
+  }
   if (data?.error) throw new Error(data.setup || data.error);
   if (!data?.answer) throw new Error("The LedgerLens backend returned no answer.");
   return data.answer;
