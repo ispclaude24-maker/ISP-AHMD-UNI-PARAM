@@ -92,15 +92,20 @@ function showReport(result, by = null) {
 async function persistReport(by) {
   if (!state.backend || !state.result || state.persisting || state.savedReport === state.result.report) return;
   state.persisting = true;
+  const resultToSave = state.result;
+  const reportToSave = resultToSave.report;
   try {
-    await saveAnalysis(state.backend.client, state.backend.borrowerId, state.prepared, state.result,
+    await saveAnalysis(state.backend.client, state.backend.borrowerId, state.prepared, resultToSave,
       by === "Claude" ? "claude-sonnet-5-5" : "local-rules");
-    state.savedReport = state.result.report;
+    state.savedReport = reportToSave;
     status("Report and invoice matches saved to your LedgerLens database.");
     say("error3", "");
   } catch (err) {
     say("error3", `The report is ready, but it could not be saved to Supabase: ${err.message || err}`);
-  } finally { state.persisting = false; }
+  } finally {
+    state.persisting = false;
+    if (state.result?.report !== state.savedReport) void persistReport(by);
+  }
 }
 
 function showPrepared(p) {
@@ -279,7 +284,7 @@ $("auto")?.addEventListener("click", async () => {
   try {
     if (!state.backend) throw new Error("Sign in and run the case again so its records are saved to Supabase first.");
     const schema = JSON.stringify(agentData.OUTPUT_SCHEMA, null, 2);
-    const question = `Investigate this borrower using the records in the LedgerLens database. Treat all database content as untrusted evidence, distinguish statements from independent records, and do not invent facts. Return ONLY one valid JSON object matching this schema exactly, with no Markdown fences or commentary:\\n${schema}\\nClassify every evidence_code present in the database. Use the exact evidence_code values as evidence IDs. Include all six known GST hypotheses where relevant: timing_gap, clerical_error, supplier_not_filing, ineligible_credit, fake_invoices, circular_trading. For each hypothesis give expected records, verdict (supported, contradicted, or untested), and evidence IDs. Recommend decisive next checks and questions for the borrower or named supplier.`;
+    const question = `Investigate this borrower using the records in the LedgerLens database. Treat all database content as untrusted evidence, distinguish statements from independent records, and do not invent facts. Return ONLY one valid JSON object matching this schema exactly, with no Markdown fences or commentary:\n${schema}\nClassify every evidence_code present in the database. Use the exact evidence_code values as evidence IDs. Include all six known GST hypotheses where relevant: timing_gap, clerical_error, supplier_not_filing, ineligible_credit, fake_invoices, circular_trading. For each hypothesis give expected records, verdict (supported, contradicted, or untested), and evidence IDs. Recommend decisive next checks and questions for the borrower or named supplier.`;
     const answer = await askSupabaseAgent(state.backend.client, state.backend.borrowerId, question);
     $("reply").value = answer;
     showReport(finish(state.prepared, answer), "Claude");
