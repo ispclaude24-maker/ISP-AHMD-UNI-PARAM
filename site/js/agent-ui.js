@@ -3,13 +3,14 @@
 import { AgentError, prepare, finish, extractInvoice, borrowerGstin } from "./agent.js";
 import { parseReport, toHtml } from "./report-view.js";
 import { getClient } from "./auth.js";
+import { syncCaseToSupabase, askSupabaseAgent, saveAnalysis } from "./backend.js";
 import { buildQueue, makeDraft, TONES, isEmail, parseEmails, mailtoUrl } from "./supplier-mail.js";
 import { analyseLocally, BY_RULES } from "./local-analyst.js";
 import * as recon from "./reconcile-view.js";
 
 const $ = (id) => document.getElementById(id);
 const FILES = ["figures", "evidence", "register", "gstr2b"];
-const state = { files: {}, scans: [], prepared: null, result: null, sampleReplyUrl: null };
+const state = { files: {}, scans: [], prepared: null, result: null, sampleReplyUrl: null, backend: null };
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const say = (id, msg) => { const el = $(id); el.textContent = msg || ""; el.hidden = !msg; };
@@ -256,7 +257,7 @@ $("auto")?.addEventListener("click", async () => {
     showReport(finish(state.prepared, data.text), "Claude");
   } catch (err) {
     const box = $("error4");
-    if (err.code === "signin") {
+    if (err.code === "signin" || /sign in/i.test(err.message || "")) {
       box.textContent = "Sign in to get instant answers. "; const a = document.createElement("a"); a.href = "login.html"; a.textContent = "Go to sign in"; box.append(a); box.hidden = false;
     } else if (err instanceof AgentError) {
       say("error4", `${err.message} Claude's answer is in the box below if you want to look at it.`);
@@ -298,7 +299,7 @@ $("download-pdf")?.addEventListener("click", async () => {
 });
 
 $("startover").addEventListener("click", () => {
-  $("case").reset(); state.files = {}; state.scanFiles = []; state.prepared = state.result = null;
+  $("case").reset(); state.files = {}; state.scanFiles = []; state.prepared = state.result = null; state.backend = null;
   document.querySelectorAll("#case output").forEach((o) => (o.textContent = ""));
   for (const id of ["s-flags", "s-ask", "s-report", "s-recon", "s-mail"]) $(id).hidden = true;
   mail.queue = []; mail.sel = null; $("o-mails").textContent = ""; mailSay("");
