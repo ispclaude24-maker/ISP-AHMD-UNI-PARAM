@@ -170,12 +170,12 @@ export function redFlags(months) {
 // ------------------------------------------------- the purchase register and GSTR-2B
 
 const ALIASES = {
-  supplier_name: ["supplier_name", "party name", "supplier name", "supplier", "party", "name of supplier", "ledger name"],
-  gstin: ["gstin", "party gstin", "supplier gstin", "gstin/uin", "gstin of supplier", "gst no", "gstin no"],
-  invoice_no: ["invoice_no", "bill no.", "bill no", "invoice number", "invoice no", "inv no", "inv no.", "voucher no", "voucher no."],
-  invoice_date: ["invoice_date", "bill dt", "bill dt.", "bill date", "invoice dt", "invoice date", "date", "inv date"],
-  taxable_value: ["taxable_value", "taxable value", "taxable amt", "taxable amount", "taxable"],
-  tax_amount: ["tax_amount", "tax amount", "total tax", "tax"],
+  supplier_name: ["supplier_name", "party name", "supplier name", "supplier", "party", "name of supplier", "ledger name", "vendor", "vendor name", "account name", "particulars"],
+  gstin: ["gstin", "party gstin", "supplier gstin", "gstin/uin", "gstin of supplier", "gst no", "gstin no", "vendor gstin", "gst number", "gstn"],
+  invoice_no: ["invoice_no", "bill no.", "bill no", "invoice number", "invoice no", "inv no", "inv no.", "voucher no", "voucher no.", "vch no", "vch no.", "vch. no.", "vch/bill no", "bill number", "document no", "doc no", "doc no.", "invoice #", "inv. no.", "inv. no", "supplier invoice no", "supplier inv no", "ref no", "ref no."],
+  invoice_date: ["invoice_date", "bill dt", "bill dt.", "bill date", "invoice dt", "invoice date", "date", "inv date", "vch date", "vch dt", "document date", "doc date", "date of invoice"],
+  taxable_value: ["taxable_value", "taxable value", "taxable amt", "taxable amount", "taxable", "taxable val", "assessable value", "basic value"],
+  tax_amount: ["tax_amount", "tax amount", "total tax", "tax", "gst amount", "total gst", "gst"],
 };
 const pick = (header, names) => names.find((n) => header.includes(n));
 
@@ -185,7 +185,7 @@ export function loadRegister(text, name = "purchase register") {
   const parts = ["igst", "cgst", "sgst", "cess"].filter((c) => t.header.includes(c));
   const missing = ["supplier_name", "gstin", "invoice_no", "invoice_date", "taxable_value"].filter((k) => !col[k]);
   if (!col.tax_amount && !parts.length) missing.push("tax_amount");
-  if (missing.length) throw new AgentError(`${name}: missing columns ${missing.join(", ")}`);
+  if (missing.length) throw new AgentError(`${name}: missing columns ${missing.join(", ")}. Columns found: ${[...t.header].sort().join(", ")}`);
   return t.rows.map((row, n) => {
     try {
       const tax = col.tax_amount ? parseMoney(row[col.tax_amount]) : parts.reduce((s, c) => s + (row[c] ? parseMoney(row[c]) : 0), 0);

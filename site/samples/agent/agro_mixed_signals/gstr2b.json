@@ -1,0 +1,159 @@
+{
+ "data": {
+  "gstin": "24SSSPS7788A1ZQ",
+  "rtnprd": "032026",
+  "docdata": {
+   "b2b": [
+    {
+     "ctin": "24GGGPG3333G1Z3",
+     "trdnm": "Gopal Seeds",
+     "inv": [
+      {
+       "inum": "GS-501",
+       "dt": "02-03-2026",
+       "val": 365800,
+       "txval": 310000,
+       "igst": 0,
+       "cgst": 27900,
+       "sgst": 27900,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GS-514",
+       "dt": "09-03-2026",
+       "val": 330400,
+       "txval": 280000,
+       "igst": 0,
+       "cgst": 25200,
+       "sgst": 25200,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GS-527",
+       "dt": "17-03-2026",
+       "val": 401200,
+       "txval": 340000,
+       "igst": 0,
+       "cgst": 30600,
+       "sgst": 30600,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GS-533",
+       "dt": "26-03-2026",
+       "val": 259600,
+       "txval": 220000,
+       "igst": 0,
+       "cgst": 19800,
+       "sgst": 19800,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24SSSPS4444S1Z4",
+     "trdnm": "Shiv Fertilizers",
+     "inv": [
+      {
+       "inum": "SF/88",
+       "dt": "03-03-2026",
+       "val": 531000,
+       "txval": 450000,
+       "igst": 0,
+       "cgst": 40500,
+       "sgst": 40500,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SF/93",
+       "dt": "14-03-2026",
+       "val": 460200,
+       "txval": 390000,
+       "igst": 0,
+       "cgst": 35100,
+       "sgst": 35100,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SF/97",
+       "dt": "25-03-2026",
+       "val": 306800,
+       "txval": 260000,
+       "igst": 0,
+       "cgst": 20250,
+       "sgst": 20250,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24JJJPJ5555J1Z5",
+     "trdnm": "Jay Packaging",
+     "inv": [
+      {
+       "inum": "JP-72",
+       "dt": "11-03-2026",
+       "val": 165200,
+       "txval": 140000,
+       "igst": 0,
+       "cgst": 12600,
+       "sgst": 12600,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24RRRPR6666R1Z7",
+     "trdnm": "Ramesh Transport",
+     "inv": [
+      {
+       "inum": "RT/045",
+       "dt": "15-03-2026",
+       "val": 99000,
+       "txval": 90000,
+       "igst": 0,
+       "cgst": 4500,
+       "sgst": 4500,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "27GGGPG3333G1Z8",
+     "trdnm": "Gopal Seeds",
+     "inv": [
+      {
+       "inum": "GM-12",
+       "dt": "20-03-2026",
+       "val": 141600,
+       "txval": 120000,
+       "igst": 0,
+       "cgst": 10800,
+       "sgst": 10800,
+       "itcavl": "Y"
+      }
+     ]
+    }
+   ],
+   "cdnr": [
+    {
+     "ctin": "24GGGPG3333G1Z3",
+     "trdnm": "Gopal Seeds",
+     "nt": [
+      {
+       "ntnum": "GS-CN-04",
+       "ntdt": "21-03-2026",
+       "ntty": "C",
+       "val": 129800,
+       "txval": 110000,
+       "igst": 0,
+       "cgst": 9900,
+       "sgst": 9900,
+       "itcavl": "Y"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

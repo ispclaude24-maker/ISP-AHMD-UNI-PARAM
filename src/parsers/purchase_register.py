@@ -8,13 +8,16 @@ COLUMNS = ("supplier_name", "gstin", "invoice_no", "invoice_date", "taxable_valu
 
 # Other names the same column goes by in Tally, Busy, Zoho and hand-made sheets (matched in lower case).
 ALIASES = {
-    "supplier_name": ("supplier_name", "party name", "supplier name", "supplier", "party", "name of supplier", "ledger name"),
-    "gstin": ("gstin", "party gstin", "supplier gstin", "gstin/uin", "gstin of supplier", "gst no", "gstin no"),
+    "supplier_name": ("supplier_name", "party name", "supplier name", "supplier", "party", "name of supplier", "ledger name", "vendor", "vendor name", "account name", "particulars"),
+    "gstin": ("gstin", "party gstin", "supplier gstin", "gstin/uin", "gstin of supplier", "gst no", "gstin no", "vendor gstin", "gst number", "gstn"),
     "invoice_no": ("invoice_no", "bill no.", "bill no", "invoice number", "invoice no", "inv no", "inv no.",
-                   "voucher no", "voucher no."),
-    "invoice_date": ("invoice_date", "bill dt", "bill dt.", "bill date", "invoice dt", "invoice date", "date", "inv date"),
-    "taxable_value": ("taxable_value", "taxable value", "taxable amt", "taxable amount", "taxable"),
-    "tax_amount": ("tax_amount", "tax amount", "total tax", "tax"),
+                   "voucher no", "voucher no.", "vch no", "vch no.", "vch. no.", "vch/bill no", "bill number",
+                   "document no", "doc no", "doc no.", "invoice #", "inv. no.", "inv. no", "supplier invoice no",
+                   "supplier inv no", "ref no", "ref no."),
+    "invoice_date": ("invoice_date", "bill dt", "bill dt.", "bill date", "invoice dt", "invoice date", "date", "inv date", "vch date", "vch dt", "document date", "doc date",
+                     "date of invoice"),
+    "taxable_value": ("taxable_value", "taxable value", "taxable amt", "taxable amount", "taxable", "taxable val", "assessable value", "basic value"),
+    "tax_amount": ("tax_amount", "tax amount", "total tax", "tax", "gst amount", "total gst", "gst"),
 }
 TAX_PARTS = ("igst", "cgst", "sgst", "cess")  # used when there is no single tax column
 
@@ -39,7 +42,8 @@ def load_purchase_register(path) -> list[Invoice]:
     parts = [p for p in TAX_PARTS if p in header]
     missing = [k for k in COLUMNS if col[k] is None and not (k == "tax_amount" and parts)]
     if missing:
-        raise ValueError(f"{path.name}: missing columns {', '.join(missing)}")
+        raise ValueError(f"{path.name}: missing columns {', '.join(missing)}. "
+                         f"Columns found: {', '.join(sorted(header))}")
     invoices = []
     for n, raw in enumerate(rows, start=2):  # row 1 is the header
         row = {k.strip().lower(): str(v).strip() for k, v in raw.items()}

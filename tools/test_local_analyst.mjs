@@ -14,7 +14,7 @@ const load = (c, over = {}) => {
 const answer = (p) => p.result ?? finish(p, JSON.stringify(analyseLocally(p)), BY_RULES);
 
 // what the rules should conclude on each sample (the ratings follow the fixed rating rules)
-const EXPECT = { clean: "Low", fake_invoices: "High", fake_invoices_scanned: "High", timing_gap: "Watch", supplier_not_filing: "Watch", circular_trading: "High", ineligible_credit: "High" };
+const EXPECT = { clean: "Low", fake_invoices: "High", fake_invoices_scanned: "High", timing_gap: "Watch", supplier_not_filing: "Watch", circular_trading: "High", ineligible_credit: "High", agro_mixed_signals: "High" };
 for (const c of man) {
   let r;
   try { r = answer(prepare(load(c))); } catch (e) { check(`${c.id} runs`, false, e.message); continue; }
@@ -52,5 +52,11 @@ for (const ev of odd) { try { const r = answer(prepare(load(base, { evidence: ev
 check("odd evidence: no crashes", crashed === 0, `${crashed} crashed`);
 const noBooks = answer(prepare(load(man.find((c) => c.id === "circular_trading"))));
 check("a case without a register still gets a full answer", noBooks.analysis && noBooks.analysis.nextChecks.length > 0);
+
+const agro = answer(prepare(load(man.find((c) => c.id === "agro_mixed_signals"))));
+const ah = Object.fromEntries(agro.analysis.hypotheses.map((h) => [h.id, h]));
+check("agro_mixed_signals: 'zero e-way bill activity' counts as evidence of no e-way bills", ah.fake_invoices.evidenceIds.includes("E3"), JSON.stringify(ah.fake_invoices));
+check("agro_mixed_signals: 'share one registered address' is noticed as one sign, not enough alone", ah.circular_trading.verdict === "untested" && ah.circular_trading.evidenceIds.includes("E7"), JSON.stringify(ah.circular_trading));
+check("agro_mixed_signals: the owner's 'filed late' is only a statement", agro.analysis.origins.get("E1")[0] === "statement" && ah.timing_gap.verdict === "contradicted");
 
 console.log(failed ? `\n${failed} failed` : "\nall checks passed"); process.exit(failed ? 1 : 0);

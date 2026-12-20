@@ -47,3 +47,12 @@ def test_gstr2b_skips_invoices_without_credit(tmp_path):
     p.write_text(json.dumps({"data": {"docdata": {"b2b": [{"ctin": "24AAAPA1111A1Z5", "inv": [
         {"inum": "1", "dt": "01-03-2026", "txval": 100, "igst": 18, "itcavl": "N"}]}]}}}))
     assert load_gstr2b(p) == []
+
+
+def test_register_accepts_busy_style_column_names(tmp_path):
+    """A Busy export names the invoice number 'Vch No.' and the date 'Date'; the parser must not reject it."""
+    f = tmp_path / "busy.csv"
+    f.write_text("Party Name,GSTIN/UIN,Vch No.,Date,Taxable Value,IGST,CGST,SGST\n"
+                 'Kiran Agro Inputs,24KKKPK1111K1Z1,KA/101,04-03-26,"6,00,000",0,"54,000","54,000"\n', encoding="utf-8")
+    [inv] = load_purchase_register(f)
+    assert inv.number == "KA/101" and inv.tax == Decimal("108000") and inv.taxable_value == Decimal("600000")

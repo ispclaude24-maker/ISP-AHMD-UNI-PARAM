@@ -100,5 +100,13 @@
   "label": "ineligible_credit: cars and club fees claimed (High)",
   "figures": "figures.csv",
   "evidence": "evidence.csv"
+ },
+ {
+  "id": "agro_mixed_signals",
+  "label": "agro_mixed_signals: two cancelled suppliers among typos, a credit note and a Busy-style register (High)",
+  "figures": "figures.csv",
+  "evidence": "evidence.csv",
+  "register": "purchase_register.csv",
+  "gstr2b": "gstr2b.json"
  }
 ]
