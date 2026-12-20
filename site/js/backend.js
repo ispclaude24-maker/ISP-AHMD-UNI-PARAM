@@ -42,7 +42,7 @@ export async function syncCaseToSupabase(prepared, rawFiles) {
   const evidenceRows = prepared.evidence.map((e, i) => ({
     borrower_id: borrowerId, evidence_code: String(e.id || `E-${i + 1}`).slice(0, 80),
     source: String(e.source || "Uploaded evidence"), finding: String(e.finding || ""),
-    origin: "statement", evidence_type: "uploaded",
+    origin: "statement", origin_reason: "User-uploaded evidence; provenance has not yet been independently verified.", source_file: rawFiles.evidence?.name || "evidence.csv",
   }));
   if (evidenceRows.length) {
     const { error } = await client.from("evidence").upsert(evidenceRows, { onConflict: "borrower_id,evidence_code" });
