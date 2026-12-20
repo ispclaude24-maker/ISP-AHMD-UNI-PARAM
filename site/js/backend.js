@@ -80,7 +80,7 @@ export async function syncCaseToSupabase(prepared, rawFiles) {
   if (portal.length) {
     const rows = portal.map(v => ({
       borrower_id: borrowerId, supplier_name: v.name, supplier_gstin: v.gstin,
-      invoice_no: v.number, invoice_date: v.date, taxable_value: v.tax, tax_amount: v.tax,
+      invoice_no: v.number, invoice_date: v.date, taxable_value: v.taxable, tax_amount: v.tax,
       source_key: sourceKey(v), source_file: rawFiles.gstr2b?.name || "GSTR-2B JSON",
     }));
     const { error } = await client.from("gstr2b_invoices").upsert(rows, { onConflict: "borrower_id,source_key" });
@@ -108,16 +108,24 @@ export async function saveAnalysis(client, borrowerId, prepared, result) {
     report: { markdown: result.report }, completed_at: new Date().toISOString(),
   }).select("id").single();
   fail(error, "Investigation report could not be saved");
-  const matches = (prepared.results || []).map(m => ({
-    analysis_run_id: run.id, borrower_id: borrowerId,
-    book_invoice_id: null, gstr2b_invoice_id: null,
-    classification: m.classification, itc_at_risk: Number(m.itcAtRisk || 0), reason: m.reason,
-  }));
-  // Match rows are persisted in the report; invoice foreign keys are deliberately omitted
-  // until the imported invoice IDs are resolved, avoiding incorrect cross-linking.
-  if (matches.length) {
-    const { error: matchError } = await client.from("invoice_matches").insert(matches);
-    fail(matchError, "Invoice reconciliation could not be saved");
+  const results = prepared.results || [];
+  if (results.length) {
+    const { data: books, error: bookError } = await client.from("invoices").select("id,source_key").eq("borrower_id", borrowerId);
+    fail(bookError, "Saved purchase invoices could not be read");
+    const { data: portal, error: portalError } = await client.from("gstr2b_invoices").select("id,source_key").eq("borrower_id", borrowerId);
+    fail(portalError, "Saved GSTR-2B invoices could not be read");
+    const bookIds = new Map((books || []).map(v => [v.source_key, v.id]));
+    const portalIds = new Map((portal || []).map(v => [v.source_key, v.id]));
+    const matches = results.map(m => ({
+      analysis_run_id: run.id, borrower_id: borrowerId,
+      book_invoice_id: m.book ? (bookIds.get(sourceKey(m.book)) || null) : null,
+      gstr2b_invoice_id: m.portal ? (portalIds.get(sourceKey(m.portal)) || null) : null,
+      classification: m.classification, itc_at_risk: Number(m.itcAtRisk || 0), reason: m.reason,
+    })).filter(m => m.book_invoice_id || m.gstr2b_invoice_id);
+    if (matches.length) {
+      const { error: matchError } = await client.from("invoice_matches").insert(matches);
+      fail(matchError, "Invoice reconciliation could not be saved");
+    }
   }
   return run.id;
 }
