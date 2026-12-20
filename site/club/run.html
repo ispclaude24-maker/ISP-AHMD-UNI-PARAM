@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Run LedgerLens on your files</title>
-<meta name="description" content="Run the LedgerLens agent in your browser on any borrower’s GST files. Nothing is uploaded to a server.">
+<meta name="description" content="Run LedgerLens on borrower GST files, save case records securely to Supabase, and analyse them with the LedgerLens agent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&amp;family=Geist:wght@400;500&amp;display=swap" rel="stylesheet">
@@ -32,7 +32,7 @@
     <p>The real agent, in your browser. Add any borrower’s GST files and get the report.</p>
   </div>
 
-  <div class="note" role="note"><b>your files stay here</b><p>The matching, the checks and the invoice reading all run in this page. Nothing is uploaded. Text leaves your computer only if you press “get Claude’s second opinion”, or paste the question into claude.ai yourself.</p></div>
+  <div class="note" role="note"><b>your original files stay on this device</b><p>LedgerLens reads the files in this page. When you are signed in and press “run the agent”, the extracted case records — monthly figures, evidence text, supplier details and invoice fields — are saved to your private Supabase account. The original CSV, JSON and invoice photos are not uploaded or stored. If you request Claude’s second opinion, the saved case records are read by the authenticated LedgerLens backend and sent to Anthropic for that answer. You can still run the local analysis without signing in, but it will not be saved.</p></div>
 
   <form id="case" class="panel" novalidate>
     <h2>1. the case</h2>
@@ -97,7 +97,7 @@
     <div class="actions"><button class="btn btn--solid" id="auto" type="button">get Claude’s second opinion</button></div>
     <p id="auto-status" class="muted" role="status"></p>
     <p id="error4" class="agent__error" role="alert" hidden></p>
-    <p class="muted">Pressing the button sends the figures and the evidence text, not your files or photos, through the LedgerLens server to Claude. It needs a signed-in account. Leave it alone for real borrower data you may not share. The free steps below send nothing until you paste.</p>
+    <p class="muted">Pressing the button asks the authenticated Supabase backend to read this saved borrower’s records and send the relevant structured data to Claude. It needs a signed-in account and a configured Anthropic API key. Do not use real borrower data unless you are authorised to share it with the service. The free steps below send nothing until you paste.</p>
     <h3 class="rpt-label">or do it by hand, free</h3>
     <ol class="steps">
       <li>Copy the question. <button class="btn" id="copy" type="button">copy the question</button> <a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">open claude.ai</a></li>
