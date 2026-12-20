@@ -11,7 +11,7 @@ import * as recon from "./reconcile-view.js";
 
 const $ = (id) => document.getElementById(id);
 const FILES = ["figures", "evidence", "register", "gstr2b"];
-const state = { files: {}, scanFiles: [], prepared: null, result: null, sampleReplyUrl: null, backend: null, savedReport: null, persisting: false };
+const state = { files: {}, scanFiles: [], prepared: null, result: null, sampleReplyUrl: null, backend: null, savedReport: null, persisting: false, resultBy: null };
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const say = (id, msg) => { const el = $(id); el.textContent = msg || ""; el.hidden = !msg; };
@@ -85,18 +85,19 @@ function showReport(result, by = null) {
     : by ? `Answered on the spot by ${by}, no AI involved. Press “get Claude's second opinion” below for a deeper read.` : "";
   $("report").innerHTML = toHtml(parseReport(full));
   $("s-report").hidden = false;
-  void persistReport(by);
+  state.resultBy = by;
+  void persistReport();
   $("s-report").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-async function persistReport(by) {
+async function persistReport() {
   if (!state.backend || !state.result || state.persisting || state.savedReport === state.result.report) return;
   state.persisting = true;
   const resultToSave = state.result;
   const reportToSave = resultToSave.report;
   try {
     await saveAnalysis(state.backend.client, state.backend.borrowerId, state.prepared, resultToSave,
-      by === "Claude" ? "claude-sonnet-5-5" : "local-rules");
+      state.resultBy === "Claude" ? "claude-sonnet-5-5" : "local-rules");
     state.savedReport = reportToSave;
     status("Report and invoice matches saved to your LedgerLens database.");
     say("error3", "");
@@ -104,7 +105,7 @@ async function persistReport(by) {
     say("error3", `The report is ready, but it could not be saved to Supabase: ${err.message || err}`);
   } finally {
     state.persisting = false;
-    if (state.result?.report !== state.savedReport) void persistReport(by);
+    if (state.result?.report !== state.savedReport) void persistReport();
   }
 }
 
@@ -240,13 +241,14 @@ $("case").addEventListener("submit", async (e) => {
     });
     state.backend = null;
     state.savedReport = null;
+    state.resultBy = null;
     const client = await getClient();
     if (!client) {
       status("Supabase could not be reached. The analysis will run locally; check your connection and try again to save it.");
     } else {
-      const { data: auth, error: authError } = await client.auth.getUser();
+      const { data: auth, error: authError } = await client.auth.getSession();
       if (authError) throw authError;
-      if (!auth?.user) {
+      if (!auth?.session?.user) {
         status("Sign in to save this case to Supabase and use the database-connected Claude agent.");
       } else {
         try {
