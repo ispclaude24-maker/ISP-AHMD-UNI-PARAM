@@ -5,5 +5,12 @@
     "api/investigate.js": {
       "maxDuration": 60
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/club/index.html",
+      "permanent": false
+    }
+  ]
 }
