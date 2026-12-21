@@ -300,6 +300,69 @@ html:not(.js) .six .desc { display: block; }
 .gap__fill--back { box-shadow: 0 0 28px var(--glow), 0 5px 10px -2px oklch(0% 0 0 / 0.7); }
 @media (prefers-reduced-motion: reduce) { .gap { transform: none; } .tiltwrap > .pair__card { transform: none; } }
 
+/* more motion */
+.js [data-reveal] .w { display: inline-block; overflow: clip; vertical-align: top; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+.js [data-reveal] .w > span { display: inline-block; transform: translateY(108%) rotateX(-50deg); transform-origin: 50% 100%; transition: transform 900ms var(--ease); transition-delay: calc(var(--wi, 0) * 90ms + 120ms); }
+.js [data-reveal].is-in .w > span { transform: none; }
+
+.pips { display: inline-flex; gap: 4px; margin-left: var(--s-3); vertical-align: middle; }
+.pips i { width: 14px; height: 4px; border-radius: 1px; background: var(--line-2); transform-origin: left center; transform: scaleX(0.5); transition: background-color 300ms var(--ease), transform 500ms var(--ease); }
+.six button:hover .pips i, .six button[aria-expanded="true"] .pips i { transform: scaleX(1); }
+.sev[data-sev="benign"] .pips i:nth-child(-n+1), .sev[data-sev="watch"] .pips i:nth-child(-n+2), .sev[data-sev="serious"] .pips i { background: currentColor; }
+.six button:hover .pips i:nth-child(2), .six button[aria-expanded="true"] .pips i:nth-child(2) { transition-delay: 70ms; }
+.six button:hover .pips i:nth-child(3), .six button[aria-expanded="true"] .pips i:nth-child(3) { transition-delay: 140ms; }
+
+.invoice { position: relative; overflow: clip; display: grid; gap: 2px; padding: var(--s-5); border: 1px solid var(--line-2); border-radius: 2px; background: linear-gradient(160deg, var(--smoke), var(--night)); box-shadow: 0 40px 80px -40px oklch(0% 0 0 / 0.8), inset 0 1px 0 oklch(100% 0 0 / 0.05); transform: perspective(1200px) rotateY(-9deg) rotateX(3deg); transition: transform 900ms var(--ease); }
+.js .invoice[data-reveal].is-in { transform: perspective(1200px) rotateY(-9deg) rotateX(3deg); }
+.invoice:hover, .js .invoice[data-reveal].is-in:hover { transform: perspective(1200px) rotateY(0deg) rotateX(0deg); }
+.invoice__sup { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: var(--s-3); margin-bottom: var(--s-2); border-bottom: 1px solid var(--line); font: 700 1.25rem/1.2 var(--font-display); }
+.invoice__sup small { color: var(--muted); font: 400 var(--t-sm) var(--font-body); }
+.invoice__row { position: relative; display: grid; grid-template-columns: 6.5em minmax(0, 1fr) 24px; row-gap: 0; align-items: center; gap: var(--s-3); padding: var(--s-3) var(--s-2); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.invoice__row span { color: var(--muted); font-size: var(--t-sm); }
+.invoice__row b { font-weight: 500; color: var(--ink); white-space: nowrap; }
+.invoice__row .tick { grid-column: 3; grid-row: 1; }
+.invoice__row em { grid-column: 2; grid-row: 2; font-style: normal; color: var(--live); font-size: var(--t-sm); opacity: 0; }
+.invoice__row--total { border-top: 1px solid var(--line); margin-top: var(--s-2); }
+.invoice__row--total b { font: 800 1.35rem/1 var(--font-display); }
+.tick { width: 20px; height: 20px; color: var(--live); }
+.tick svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.tick circle { stroke-dasharray: 57; stroke-dashoffset: 57; opacity: 0.5; }
+.tick path { stroke-dasharray: 14; stroke-dashoffset: 14; }
+.invoice__scan { position: absolute; left: 0; right: 0; top: 0; height: 64px; pointer-events: none; opacity: 0; background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--brass) 28%, transparent) 85%, var(--brass-hi) 100%); }
+.js .invoice.is-in .invoice__scan { animation: scan 2600ms 300ms var(--ease) both; }
+.js .invoice.is-in .invoice__row { animation: rowlit 900ms calc(var(--k) * 560ms + 700ms) var(--ease) both; }
+.js .invoice.is-in .invoice__row--ok em { animation: emin 600ms calc(var(--k) * 560ms + 1200ms) var(--ease) both; }
+.js .invoice.is-in .tick circle { animation: draw 700ms calc(var(--k) * 560ms + 1000ms) var(--ease) forwards; }
+.js .invoice.is-in .tick path { animation: draw 500ms calc(var(--k) * 560ms + 1300ms) var(--ease) forwards; }
+html:not(.js) .invoice__row em { opacity: 1; } html:not(.js) .tick circle, html:not(.js) .tick path { stroke-dashoffset: 0; }
+@keyframes scan { 0% { opacity: 0; transform: translateY(-64px); } 12% { opacity: 1; } 88% { opacity: 1; } 100% { opacity: 0; transform: translateY(380px); } }
+@keyframes rowlit { 0% { background: color-mix(in oklab, var(--brass) 20%, transparent); } 100% { background: transparent; } }
+@keyframes emin { to { opacity: 1; } }
+@keyframes draw { to { stroke-dashoffset: 0; opacity: 1; } }
+
+.rail { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); max-width: 36ch; margin-top: var(--s-5); border: 1px solid var(--line-2); border-radius: 2px; color: var(--muted); font-size: var(--t-sm); }
+.rail span { padding: var(--s-2) var(--s-3); text-align: center; }
+.rail span + span { border-left: 1px solid var(--line); }
+.rail .rail__hit { transition: background-color 500ms var(--ease) 1600ms, color 500ms var(--ease) 1600ms; }
+.rail__dot { position: absolute; top: -5px; left: 1.5%; width: 10px; height: 10px; border-radius: 50%; background: var(--brass-hi); box-shadow: 0 0 18px var(--brass); transition: left 1700ms var(--ease) 300ms; }
+.js .result:not(.is-in) .rail__dot { left: 1.5%; }
+.result.is-in .rail__dot { left: 90%; }
+.result.is-in .rail .rail__hit { background: color-mix(in oklab, var(--alert) 22%, transparent); color: var(--alert); }
+html:not(.js) .rail__dot { left: 90%; } html:not(.js) .rail .rail__hit { color: var(--alert); }
+.js .result:not(.is-in) .result__level { opacity: 0; transform: translateY(0.12em) scale(0.96); }
+.result__level { transition: opacity 1000ms var(--ease) 200ms, transform 1400ms var(--ease) 200ms; }
+.result.is-in .result__level { animation: glow 5s 2s ease-in-out infinite; }
+@keyframes glow { 50% { text-shadow: 0 0 120px var(--glow), 0 0 36px var(--glow); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .invoice, .invoice:hover, .js .invoice[data-reveal].is-in, .js .invoice[data-reveal].is-in:hover { transform: none; }
+  .js .invoice.is-in .invoice__scan { animation: none; opacity: 0; }
+  .js .invoice.is-in .invoice__row, .js .invoice.is-in .invoice__row--ok em, .js .invoice.is-in .tick circle, .js .invoice.is-in .tick path { animation: none; }
+  .invoice__row em { opacity: 1; } .tick circle, .tick path { stroke-dashoffset: 0; opacity: 1; }
+  .rail__dot, .result__level, .rail .rail__hit { transition: none; } .result.is-in .result__level { animation: none; }
+  .result.is-in .rail__dot, html .rail__dot { left: 90%; }
+}
+
 /* embedded views */
 .frame { margin-bottom: var(--s-6); border: 1px solid var(--line-2); border-radius: 2px; overflow: clip; background: var(--ink); }
 .frame iframe { display: block; width: 100%; height: min(86svh, 940px); min-height: 560px; border: 0; background: var(--ink); }
