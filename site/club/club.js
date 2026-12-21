@@ -156,9 +156,9 @@ if (canvas) {
     const maxH = Math.max(86, floor - top - 30), n = claimed.length;
     const span = Math.min(w * 0.8, 1040), gap = span / n, bw = Math.min(gap * 0.44, 74);
     const intro = reduced ? 1 : 1 - Math.pow(1 - Math.min(1, grow * 1.15), 3);
-    const sway = reduced ? 0 : Math.sin(now / 3800) * 0.05;
+    const turn = reduced ? 0 : (now / 1000) * (Math.PI * 2 / 28); // a slow, endless turn: one full revolution every 28 seconds
     const spin = reduced ? 0 : Math.min(scrollY, 900) / 900 * 0.9; // the drawing turns as the page scrolls away
-    const yaw = 0.52 + mx * 0.5 + (1 - intro) * 0.75 + sway + spin;
+    const yaw = 0.52 + mx * 0.5 + (1 - intro) * 0.75 + turn + spin;
     const pitch = 0.36 - Math.min(scrollY, 600) / 600 * 0.14;
     const ca = Math.cos(yaw), sa = Math.sin(yaw), cx = w / 2;
     const P = (x, y, z) => { const X = x * ca + z * sa, Z = -x * sa + z * ca, k = 1 + Z * 0.00035; return [cx + X * k, floor + Z * pitch * k - y * k]; };
@@ -166,6 +166,7 @@ if (canvas) {
       const x0 = px - ww / 2, x1 = px + ww / 2, z0 = -ww / 2, z1 = ww / 2, f = [];
       const quad = (id, nx, nz, pts) => { if (id === "top" || -nx * sa + nz * ca > 0) f.push({ id, pts: pts.map((p) => P(...p)) }); };
       quad("front", 0, 1, [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]]);
+      quad("back", 0, -1, [[x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0]]); // seen once the drawing has turned past 90 degrees
       quad("left", -1, 0, [[x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]]);
       quad("right", 1, 0, [[x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1]]);
       quad("top", 0, 0, [[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]]);
@@ -193,7 +194,7 @@ if (canvas) {
       for (const fc of body) {
         const ys = fc.pts.map((p) => p[1]), yt = Math.min(...ys), yb = Math.max(...ys);
         ctx.save();
-        if (fc.id === "front") { const g = ctx.createLinearGradient(0, yt, 0, yb); g.addColorStop(0, brassHi); g.addColorStop(0.3, brass); g.addColorStop(1, brassDeep); ctx.fillStyle = g; ctx.shadowColor = brass; ctx.shadowBlur = last ? 34 : 18; }
+        if (fc.id === "front" || fc.id === "back") { const g = ctx.createLinearGradient(0, yt, 0, yb); g.addColorStop(0, brassHi); g.addColorStop(0.3, brass); g.addColorStop(1, brassDeep); ctx.fillStyle = g; ctx.shadowColor = brass; ctx.shadowBlur = last ? 34 : 18; }
         else if (fc.id === "top") ctx.fillStyle = brassHi;
         else if (fc.id === "left") { const g = ctx.createLinearGradient(0, yt, 0, yb); g.addColorStop(0, brass); g.addColorStop(1, brassDeep); ctx.fillStyle = g; }
         else ctx.fillStyle = brassDeep;
@@ -202,7 +203,7 @@ if (canvas) {
       // the unbacked part: red hatching on the face the viewer sees, tinted sides
       if (hc > hb + 1) for (const fc of prism(px, hb, hc, bw)) {
         ctx.save(); path(fc.pts);
-        if (fc.id === "front") { ctx.globalAlpha = 0.14 + (last ? 0.08 : 0); ctx.fillStyle = alert; ctx.fill(); ctx.globalAlpha = 0.5 + (last ? 0.25 : 0); ctx.fillStyle = hatch; ctx.fill(); }
+        if (fc.id === "front" || fc.id === "back") { ctx.globalAlpha = 0.14 + (last ? 0.08 : 0); ctx.fillStyle = alert; ctx.fill(); ctx.globalAlpha = 0.5 + (last ? 0.25 : 0); ctx.fillStyle = hatch; ctx.fill(); }
         else { ctx.globalAlpha = fc.id === "top" ? 0.32 : 0.2; ctx.fillStyle = alert; ctx.fill(); }
         ctx.restore();
       }
