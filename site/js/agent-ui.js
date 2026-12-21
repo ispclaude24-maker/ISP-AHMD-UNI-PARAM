@@ -320,9 +320,9 @@ $("auto")?.addEventListener("click", async () => {
 
 $("copy").addEventListener("click", async () => {
   const box = $("prompt");
-  try { await navigator.clipboard.writeText(box.value); $("copy").textContent = "copied"; }
-  catch { box.focus(); box.select(); $("copy").textContent = "press ctrl+c to copy"; }
-  setTimeout(() => ($("copy").textContent = "copy the question"), 2500);
+  try { await navigator.clipboard.writeText(box.value); $("copy").textContent = "Copied"; }
+  catch { box.focus(); box.select(); $("copy").textContent = "Press Ctrl+C to copy"; }
+  setTimeout(() => ($("copy").textContent = "Copy the question"), 2500);
 });
 
 $("download").addEventListener("click", () => {
@@ -334,7 +334,7 @@ $("download").addEventListener("click", () => {
 
 $("download-pdf")?.addEventListener("click", async () => {
   const btn = $("download-pdf"), label = btn.textContent;
-  say("error3", ""); btn.disabled = true; btn.setAttribute("aria-busy", "true"); btn.textContent = "building the PDF";
+  say("error3", ""); btn.disabled = true; btn.setAttribute("aria-busy", "true"); btn.textContent = "Building the PDF";
   try {
     const { downloadPdf } = await import("./report-pdf.js");
     const title = (state.result.report.match(/^# (.+)$/m) || [, "LedgerLens report"])[1];

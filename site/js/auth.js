@@ -23,7 +23,7 @@ export async function showWho() {
     if (!session) {
       const a = document.createElement("a");
       a.href = "login.html";
-      a.textContent = "sign in";
+      a.textContent = "Sign in";
       slot.append(a);
       return;
     }
@@ -31,7 +31,7 @@ export async function showWho() {
     email.textContent = session.user.email + " ";
     const out = document.createElement("a");
     out.href = "#";
-    out.textContent = "sign out";
+    out.textContent = "Sign out";
     out.addEventListener("click", async (e) => { e.preventDefault(); await client.auth.signOut(); });
     slot.append(email, out);
   };
