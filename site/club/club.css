@@ -21,6 +21,11 @@
   --print-ink: oklch(14% 0.006 85);
   --print-rule: oklch(62% 0.01 85);
   --live: oklch(78% 0.13 155);
+  /* hero chart only: cool ice-blue towers with a magenta gap, so the drawing reads cleanly on black */
+  --tower: oklch(76% 0.11 215);
+  --tower-deep: oklch(48% 0.09 235);
+  --tower-hi: oklch(91% 0.06 205);
+  --tower-alert: oklch(68% 0.19 345);
 
   --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
   --font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
@@ -32,11 +37,20 @@
   --container: 1280px; --gutter: clamp(20px, 5vw, 64px);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
+/* inner pages (lender, business, sign in, run): the accents take the home page's chart colours, ice blue and magenta, instead of brass.
+   The home page keeps its warm brass around the blue chart. */
+:root:has(main.page) {
+  --brass: var(--tower);
+  --brass-deep: var(--tower-deep);
+  --brass-hi: var(--tower-hi);
+  --alert: var(--tower-alert);
+  --glow: color-mix(in oklab, var(--tower) 22%, transparent);
+}
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { overflow-x: clip; scroll-behavior: smooth; background: var(--void); }
-body { overflow-x: clip; margin: 0; background: var(--void); color: var(--ink); font: 400 var(--t-md)/1.6 var(--font-body); -webkit-font-smoothing: antialiased; }
+body { overflow-x: clip; margin: 0; background: transparent; color: var(--ink); font: 400 var(--t-md)/1.6 var(--font-body); -webkit-font-smoothing: antialiased; }
 img, svg, canvas { display: block; max-width: 100%; }
 h1, h2, h3, p, ul, ol { margin: 0; }
 h1, h2, h3 { text-wrap: balance; }
@@ -99,7 +113,9 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
 .hero__stage { position: absolute; inset: 0; z-index: -2; }
 .hero__stage canvas { width: 100%; height: 100%; }
 .hero__veil { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 46% 42% at var(--mx) var(--my), color-mix(in oklab, var(--brass) 13%, transparent), transparent 70%), radial-gradient(ellipse 95% 85% at 50% 50%, transparent 60%, var(--void) 100%), linear-gradient(to bottom, var(--void) 0%, transparent 22%, transparent 90%, var(--void) 100%); }
-.hero h1 { font-size: var(--t-hero); max-width: 11ch; }
+.hero h1 { font-size: var(--t-hero); max-width: 11ch; background: linear-gradient(180deg, var(--ink) 30%, color-mix(in oklab, var(--ink) 78%, var(--brass)) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* the word that matters takes the chart's blue: blue means backed */
+.hero__accent { background: linear-gradient(100deg, var(--tower-hi) 0%, var(--tower) 55%, oklch(70% 0.13 240) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 22px color-mix(in oklab, var(--tower) 45%, transparent)); }
 .hero > p:not(.hero__note) { margin: var(--s-5) auto 0; max-width: 44ch; color: var(--ink-2); font-size: var(--t-lead); }
 .hero .actions { margin-top: var(--s-6); display: flex; flex-wrap: wrap; gap: var(--s-3); justify-content: center; }
 .hero .hero__note { position: absolute; left: var(--gutter); right: var(--gutter); bottom: var(--s-5); margin: 0 auto; max-width: 64ch; text-align: center; color: var(--muted); font-size: var(--t-sm); }
@@ -312,8 +328,8 @@ html:not(.js) .six .desc { display: block; }
 .six button:hover .pips i:nth-child(2), .six button[aria-expanded="true"] .pips i:nth-child(2) { transition-delay: 70ms; }
 .six button:hover .pips i:nth-child(3), .six button[aria-expanded="true"] .pips i:nth-child(3) { transition-delay: 140ms; }
 
-.invoice { position: relative; overflow: clip; display: grid; gap: 2px; padding: var(--s-5); border: 1px solid var(--line-2); border-radius: 2px; background: linear-gradient(160deg, var(--smoke), var(--night)); box-shadow: 0 40px 80px -40px oklch(0% 0 0 / 0.8), inset 0 1px 0 oklch(100% 0 0 / 0.05); transform: perspective(1200px) rotateY(-9deg) rotateX(3deg); transition: transform 900ms var(--ease); }
-.js .invoice[data-reveal].is-in { transform: perspective(1200px) rotateY(-9deg) rotateX(3deg); }
+.invoice { position: relative; overflow: clip; display: grid; gap: 2px; padding: var(--s-5); border: 1px solid var(--line-2); border-radius: 2px; background: linear-gradient(160deg, var(--smoke), var(--night)); box-shadow: 0 40px 80px -40px oklch(0% 0 0 / 0.8), inset 0 1px 0 oklch(100% 0 0 / 0.05); --tilt-y: calc(-9deg - var(--p, 0) * 22deg); --tilt-x: calc(3deg + var(--p, 0) * 10deg); transform: perspective(1200px) rotateY(var(--tilt-y)) rotateX(var(--tilt-x)); transition: transform 500ms var(--ease); }
+.js .invoice[data-reveal].is-in { transform: perspective(1200px) rotateY(var(--tilt-y)) rotateX(var(--tilt-x)); }
 .invoice:hover, .js .invoice[data-reveal].is-in:hover { transform: perspective(1200px) rotateY(0deg) rotateX(0deg); }
 .invoice__sup { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: var(--s-3); margin-bottom: var(--s-2); border-bottom: 1px solid var(--line); font: 700 1.25rem/1.2 var(--font-display); }
 .invoice__sup small { color: var(--muted); font: 400 var(--t-sm) var(--font-body); }
@@ -328,15 +344,19 @@ html:not(.js) .six .desc { display: block; }
 .tick svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .tick circle { stroke-dasharray: 57; stroke-dashoffset: 57; opacity: 0.5; }
 .tick path { stroke-dasharray: 14; stroke-dashoffset: 14; }
-.invoice__scan { position: absolute; left: 0; right: 0; top: 0; height: 64px; pointer-events: none; opacity: 0; background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--brass) 28%, transparent) 85%, var(--brass-hi) 100%); }
-.js .invoice.is-in .invoice__scan { animation: scan 2600ms 300ms var(--ease) both; }
-.js .invoice.is-in .invoice__row { animation: rowlit 900ms calc(var(--k) * 560ms + 700ms) var(--ease) both; }
+/* the scan: a bright reading line with a glowing trail and a label, timed so it passes each row as that row is checked, then sweeping again every few seconds */
+.invoice__scan { position: absolute; left: 0; right: 0; top: 0; z-index: 2; height: 96px; transform: translateY(-100%); pointer-events: none; opacity: 0; background: linear-gradient(to bottom, transparent 0%, color-mix(in oklab, var(--brass) 8%, transparent) 45%, color-mix(in oklab, var(--brass) 34%, transparent) 100%); }
+.invoice__scan::before { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: linear-gradient(90deg, transparent, var(--brass-hi) 12%, oklch(99% 0.01 85) 50%, var(--brass-hi) 88%, transparent); box-shadow: 0 0 10px 2px var(--brass), 0 0 34px 8px color-mix(in oklab, var(--brass) 50%, transparent); }
+.invoice__scan::after { content: "Scanning"; position: absolute; right: var(--s-3); bottom: 8px; padding: 2px 8px; border-radius: 2px; background: var(--brass-hi); color: var(--void); font: 500 11px/1.5 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; box-shadow: 0 0 18px color-mix(in oklab, var(--brass) 60%, transparent); }
+.js .invoice.is-in .invoice__scan { animation: scan 2400ms 300ms linear both, rescan 6500ms 4200ms linear infinite; }
+.js .invoice.is-in .invoice__row { animation: rowlit 900ms calc(var(--k) * 560ms + 700ms) var(--ease) forwards; }
 .js .invoice.is-in .invoice__row--ok em { animation: emin 600ms calc(var(--k) * 560ms + 1200ms) var(--ease) both; }
 .js .invoice.is-in .tick circle { animation: draw 700ms calc(var(--k) * 560ms + 1000ms) var(--ease) forwards; }
 .js .invoice.is-in .tick path { animation: draw 500ms calc(var(--k) * 560ms + 1300ms) var(--ease) forwards; }
 html:not(.js) .invoice__row em { opacity: 1; } html:not(.js) .tick circle, html:not(.js) .tick path { stroke-dashoffset: 0; }
-@keyframes scan { 0% { opacity: 0; transform: translateY(-64px); } 12% { opacity: 1; } 88% { opacity: 1; } 100% { opacity: 0; transform: translateY(380px); } }
-@keyframes rowlit { 0% { background: color-mix(in oklab, var(--brass) 20%, transparent); } 100% { background: transparent; } }
+@keyframes scan { 0% { top: 0; opacity: 0; } 6% { opacity: 1; } 94% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+@keyframes rescan { 0% { top: 0; opacity: 0; } 3% { opacity: 1; } 37% { opacity: 1; } 40% { top: 100%; opacity: 0; } 100% { top: 100%; opacity: 0; } }
+@keyframes rowlit { 0% { background: color-mix(in oklab, var(--brass) 30%, transparent); box-shadow: inset 3px 0 0 var(--brass-hi); } 100% { background: transparent; box-shadow: inset 3px 0 0 transparent; } }
 @keyframes emin { to { opacity: 1; } }
 @keyframes draw { to { stroke-dashoffset: 0; opacity: 1; } }
 
@@ -387,3 +407,57 @@ html:not(.js) .rail__dot { left: 90%; } html:not(.js) .rail .rail__hit { color: 
 .auth__switch button:disabled { opacity: 0.55; cursor: not-allowed; }
 .auth input[type="email"], .auth input[type="password"] { min-height: 48px; padding: 0 var(--s-4); border: 1px solid var(--line-2); border-radius: 2px; background: var(--void); }
 .auth input:hover { border-color: var(--ink-2); }
+
+/* scroll-linked motion. --p (from club.js) is a section's distance from the middle of the screen: -1 above, 0 centred, 1 below.
+   Individual translate / scale / rotate properties are used so they stack on top of the reveal and hover transforms. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero h1 { translate: 0 calc(var(--hp, 0) * -140px); scale: calc(1 - var(--hp, 0) * 0.1); }
+  .js .hero > p:not(.hero__note), .js .hero .actions { translate: 0 calc(var(--hp, 0) * -70px); }
+  .js .scene__grid > :first-child { translate: 0 calc(var(--p, 0) * 70px); }
+  .js .scene__grid > :last-child { translate: 0 calc(var(--p, 0) * -70px); }
+  .js .six > li { translate: calc(var(--p, 0) * (var(--i, 0) + 1) * 18px) 0; }
+  .js .pair > :nth-child(1) { rotate: calc(var(--p, 0) * -4deg); translate: calc(var(--p, 0) * -24px) 0; }
+  .js .pair > :nth-child(2) { rotate: calc(var(--p, 0) * 4deg); translate: calc(var(--p, 0) * 24px) 0; }
+  .js .result__level { translate: calc(var(--p, 0) * 12vw) 0; scale: calc(1 - max(var(--p, 0), calc(var(--p, 0) * -1)) * 0.25); }
+  .js .result .rail, .js .result__reason { translate: calc(var(--p, 0) * -6vw) 0; }
+  .js .close .wrap { translate: 0 calc(var(--p, 0) * 70px); }
+  .scene, .close { background-position: 0 calc(var(--p, 0) * 120px); }
+}
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .js .scene__grid > :first-child, .js .scene__grid > :last-child { translate: 0 calc(var(--p, 0) * 30px); }
+}
+
+/* the moving backdrop (built by club.js): fixed behind everything, driven by --sp (scrolled px) and --sy (0 to 1 down the page) */
+.backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; --sp: 0; --sy: 0; }
+.backdrop i { position: absolute; display: block; will-change: transform, translate, scale, rotate; }
+/* glows: two warm, one cool, crossing the screen at different speeds */
+.bd__orb { width: 70vmax; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; will-change: translate, scale; }
+.bd__orb--a { left: 12%; top: 18%; background: radial-gradient(circle, color-mix(in oklab, var(--brass) 30%, transparent), transparent 62%);
+  translate: calc(-50% + var(--sy) * 70vw) calc(-50% + var(--sy) * 55vh); scale: calc(0.8 + var(--sy) * 0.7); }
+.bd__orb--b { left: 92%; top: 75%; background: radial-gradient(circle, color-mix(in oklab, var(--tower) 26%, transparent), transparent 60%);
+  translate: calc(-50% - var(--sy) * 80vw) calc(-50% - var(--sy) * 70vh); scale: calc(1.1 - var(--sy) * 0.4); }
+.bd__orb--c { left: 50%; top: 120%; width: 50vmax; background: radial-gradient(circle, color-mix(in oklab, var(--tower-alert) 16%, transparent), transparent 60%);
+  translate: -50% calc(-50% - var(--sy) * 110vh); }
+/* the floor: a perspective grid whose lines run toward you as you scroll */
+.bd__grid { left: -60%; right: -60%; bottom: 0; height: 110%; overflow: hidden; transform-origin: 50% 100%; transform: perspective(700px) rotateX(64deg);
+  -webkit-mask: linear-gradient(to top, #000 20%, transparent 90%); mask: linear-gradient(to top, #000 20%, transparent 90%); opacity: 0.75; }
+/* the lines move by transform (cheap), not by background-position (a full repaint every frame) */
+.bd__grid::before { content: ""; position: absolute; inset: -60px 0 0 0; background-image: linear-gradient(90deg, transparent calc(50% - 160px), color-mix(in oklab, var(--alert) 70%, transparent) calc(50% - 160px), color-mix(in oklab, var(--alert) 70%, transparent) calc(50% - 157px), transparent calc(50% - 157px)), linear-gradient(color-mix(in oklab, var(--brass) 80%, transparent) 1.5px, transparent 1.5px), linear-gradient(90deg, color-mix(in oklab, var(--brass) 40%, transparent) 1px, transparent 1px); background-size: 100% 100%, 90px 60px, 180px 60px; background-position: 0 0, 50% 0, 50% 0; translate: 0 calc(var(--gy, 0) * 1px); will-change: translate; }
+@media (max-width: 900px) { .bd__grid { opacity: 0.6; } }
+@media print { .backdrop { display: none; } }
+
+/* ledger columns: rows of invoices, GSTINs and rupee amounts rolling past at different depths (club.js moves them) */
+.bd__col { position: absolute; top: 0; bottom: 0; left: var(--x); overflow: hidden; opacity: var(--o); color: var(--ink-2);
+  -webkit-mask: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+.bd__roll { margin: 0; font: 500 var(--size)/2.1 ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace; font-variant-numeric: tabular-nums; white-space: pre; will-change: transform; }
+.bd__col--far .bd__roll { color: var(--brass-hi); }
+.bd__roll b { font-weight: 500; }
+.bd__roll .ok { color: var(--live); } .bd__roll .warn { color: var(--brass); } .bd__roll .bad { color: var(--alert); }
+/* the seal: "GSTR-2B matched · ITC verified" turning around a rupee sign, opening up as you go down the page */
+.bd__seal { position: absolute; left: 50%; top: 50%; width: min(78vmin, 640px); height: auto; translate: -50% -50%; overflow: visible;
+  rotate: calc(var(--sp) * 0.08deg); scale: calc(0.85 + var(--sy) * 0.4); opacity: 0.17; will-change: rotate, scale; }
+.bd__seal-line { fill: none; stroke: var(--brass); stroke-width: 1.2; }
+.bd__seal-dash { fill: none; stroke: var(--brass-hi); stroke-width: 6; stroke-dasharray: 1.5 8; }
+.bd__seal-text { fill: var(--brass-hi); font: 600 17px var(--font-body); letter-spacing: 0.18em; }
+.bd__seal-rupee { fill: color-mix(in oklab, var(--brass) 45%, transparent); font: 700 120px system-ui, sans-serif; }
+@media (max-width: 900px) { .bd__col:nth-of-type(2n) { display: none; } .bd__col { --o: 0.07 !important; } .bd__seal { width: 92vmin; opacity: 0.12; } }
