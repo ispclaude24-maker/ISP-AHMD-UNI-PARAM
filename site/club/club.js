@@ -63,47 +63,81 @@ if (canvas) {
     hatch = ctx.createPattern(t, "repeat");
     draw(performance.now());
   };
+  // Six prisms in a turning, lit space: pointer and scroll move the camera, never the data.
   function draw(now) {
     ctx.clearRect(0, 0, w, h);
     const brass = token("--brass"), brassHi = token("--brass-hi"), brassDeep = token("--brass-deep"), ink = token("--ink"), line2 = token("--line-2"), ink2 = token("--ink-2"), alert = token("--alert");
     // the drawing lives below the buttons, never behind them
-    const floor = h - 118, top = cta.getBoundingClientRect().bottom - canvas.getBoundingClientRect().top + 40;
+    const floor = h - 158, top = cta.getBoundingClientRect().bottom - canvas.getBoundingClientRect().top + 40;
     const maxH = Math.max(86, floor - top - 30), n = claimed.length;
-    const span = Math.min(w * 0.88, 1180), gap = span / n, bw = Math.min(gap * 0.5, 84);
-    const x0 = (w - span) / 2 + gap / 2 + mx * 16;
-    // floor
-    const fl = ctx.createLinearGradient(w * 0.04, 0, w * 0.96, 0); fl.addColorStop(0, "transparent"); fl.addColorStop(0.5, line2); fl.addColorStop(1, "transparent");
-    ctx.strokeStyle = fl; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(w * 0.04, floor + 0.5); ctx.lineTo(w * 0.96, floor + 0.5); ctx.stroke();
+    const span = Math.min(w * 0.8, 1040), gap = span / n, bw = Math.min(gap * 0.44, 74);
+    const intro = reduced ? 1 : 1 - Math.pow(1 - Math.min(1, grow * 1.15), 3);
+    const sway = reduced ? 0 : Math.sin(now / 3800) * 0.05;
+    const yaw = 0.52 + mx * 0.5 + (1 - intro) * 0.75 + sway;
+    const pitch = 0.36 - Math.min(scrollY, 600) / 600 * 0.14;
+    const ca = Math.cos(yaw), sa = Math.sin(yaw), cx = w / 2;
+    const P = (x, y, z) => { const X = x * ca + z * sa, Z = -x * sa + z * ca, k = 1 + Z * 0.00035; return [cx + X * k, floor + Z * pitch * k - y * k]; };
+    const prism = (px, y0, y1, ww) => {
+      const x0 = px - ww / 2, x1 = px + ww / 2, z0 = -ww / 2, z1 = ww / 2, f = [];
+      const quad = (id, nx, nz, pts) => { if (id === "top" || -nx * sa + nz * ca > 0) f.push({ id, pts: pts.map((p) => P(...p)) }); };
+      quad("front", 0, 1, [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]]);
+      quad("left", -1, 0, [[x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]]);
+      quad("right", 1, 0, [[x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1]]);
+      quad("top", 0, 0, [[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]]);
+      return f;
+    };
+    const path = (pts) => { ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath(); };
+    // floor: a quiet grid in the same perspective
+    ctx.save(); ctx.strokeStyle = line2; ctx.lineWidth = 1;
+    for (let j = -3; j <= 3; j++) { const a = P(-span / 2 - 50, 0, j * 70), b = P(span / 2 + 50, 0, j * 70); ctx.globalAlpha = 0.34 - Math.abs(j) * 0.07; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+    for (let i = 0; i <= n; i++) { const x = (i - n / 2) * gap, a = P(x, 0, -210), b = P(x, 0, 210); ctx.globalAlpha = 0.2; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+    ctx.restore();
     ctx.font = `400 13px ${token("--font-body")}`; ctx.textAlign = "center"; ctx.textBaseline = "top";
-    for (let i = 0; i < n; i++) {
+    const order = [...Array(n).keys()].sort((p, q) => (-(p - (n - 1) / 2) * gap * sa) - (-(q - (n - 1) / 2) * gap * sa));
+    for (const i of order) {
       const ease = Math.max(0, Math.min(1, grow * 1.5 - i * 0.1)), e = 1 - Math.pow(1 - ease, 4);
       const breathe = reduced ? 0 : Math.sin(now / 1900 + i * 0.9) * 0.01;
       const hc = (claimed[i] / max) * maxH * e * (1 + breathe), hb = (backed[i] / max) * maxH * e * (1 + breathe);
-      const x = x0 + i * gap - bw / 2, last = i === n - 1;
-      // reflection of the backed block
-      ctx.save(); ctx.globalAlpha = 0.2;
-      const rg = ctx.createLinearGradient(0, floor, 0, floor + Math.min(hb * 0.5, 60)); rg.addColorStop(0, brass); rg.addColorStop(1, "transparent");
-      ctx.fillStyle = rg; ctx.fillRect(x, floor + 2, bw, Math.min(hb * 0.5, 60)); ctx.restore();
-      // the unbacked part: red hatching between brass and outline
-      if (hc > hb + 1) { ctx.save(); ctx.globalAlpha = 0.5 + (last ? 0.25 : 0); ctx.fillStyle = hatch; ctx.fillRect(x, floor - hc, bw, hc - hb); ctx.restore(); }
-      // backed: lit brass block with a glow
-      const g = ctx.createLinearGradient(0, floor - hb, 0, floor); g.addColorStop(0, brassHi); g.addColorStop(0.3, brass); g.addColorStop(1, brassDeep);
-      ctx.save(); ctx.shadowColor = brass; ctx.shadowBlur = last ? 38 : 22; ctx.fillStyle = g; ctx.fillRect(x, floor - hb, bw, hb); ctx.restore();
-      ctx.fillStyle = brassHi; ctx.globalAlpha = 0.9; ctx.fillRect(x, floor - hb, bw, 1.5); ctx.globalAlpha = 1;
-      // claimed: thin outline over it
-      ctx.strokeStyle = ink; ctx.globalAlpha = last ? 0.9 : 0.5; ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, floor - hc + 0.5, bw - 1, hc); ctx.globalAlpha = 1;
-      // month
-      ctx.fillStyle = ink2; ctx.globalAlpha = ease; ctx.fillText(months[i], x + bw / 2, floor + 16); ctx.globalAlpha = 1;
+      const px = (i - (n - 1) / 2) * gap, last = i === n - 1;
+      // pool of light under each block
+      const [gx, gy] = P(px, 0, 0); ctx.save(); ctx.translate(gx, gy); ctx.scale(1, 0.32);
+      const pool = ctx.createRadialGradient(0, 0, 0, 0, 0, bw * 1.5); pool.addColorStop(0, brass); pool.addColorStop(1, "transparent");
+      ctx.globalAlpha = (last ? 0.3 : 0.18) * ease; ctx.fillStyle = pool; ctx.beginPath(); ctx.arc(0, 0, bw * 1.5, 0, 7); ctx.fill(); ctx.restore();
+      // backed: lit brass block, front brightest, sides falling into shade
+      const body = prism(px, 0, hb, bw);
+      for (const fc of body) {
+        const ys = fc.pts.map((p) => p[1]), yt = Math.min(...ys), yb = Math.max(...ys);
+        ctx.save();
+        if (fc.id === "front") { const g = ctx.createLinearGradient(0, yt, 0, yb); g.addColorStop(0, brassHi); g.addColorStop(0.3, brass); g.addColorStop(1, brassDeep); ctx.fillStyle = g; ctx.shadowColor = brass; ctx.shadowBlur = last ? 34 : 18; }
+        else if (fc.id === "top") ctx.fillStyle = brassHi;
+        else if (fc.id === "left") { const g = ctx.createLinearGradient(0, yt, 0, yb); g.addColorStop(0, brass); g.addColorStop(1, brassDeep); ctx.fillStyle = g; }
+        else ctx.fillStyle = brassDeep;
+        path(fc.pts); ctx.fill(); ctx.restore();
+      }
+      // the unbacked part: red hatching on the face the viewer sees, tinted sides
+      if (hc > hb + 1) for (const fc of prism(px, hb, hc, bw)) {
+        ctx.save(); path(fc.pts);
+        if (fc.id === "front") { ctx.globalAlpha = 0.14 + (last ? 0.08 : 0); ctx.fillStyle = alert; ctx.fill(); ctx.globalAlpha = 0.5 + (last ? 0.25 : 0); ctx.fillStyle = hatch; ctx.fill(); }
+        else { ctx.globalAlpha = fc.id === "top" ? 0.32 : 0.2; ctx.fillStyle = alert; ctx.fill(); }
+        ctx.restore();
+      }
+      // claimed: thin outline over the whole prism
+      ctx.save(); ctx.strokeStyle = ink; ctx.globalAlpha = last ? 0.9 : 0.5; ctx.lineWidth = 1; ctx.lineJoin = "round";
+      for (const fc of prism(px, 0, hc, bw)) { path(fc.pts); ctx.stroke(); }
+      ctx.restore();
+      // month, on the floor in front of its block
+      const [mxp, myp] = P(px, 0, bw / 2 + 14); ctx.fillStyle = ink2; ctx.globalAlpha = ease; ctx.fillText(months[i], mxp, myp); ctx.globalAlpha = 1;
       // the callout on the last month
       if (last && ease > 0.95) {
+        const [tx, ty] = P(px, hc, 0);
         ctx.save(); ctx.textAlign = "center"; ctx.textBaseline = "bottom"; ctx.fillStyle = alert; ctx.shadowColor = alert; ctx.shadowBlur = 22;
-        ctx.font = `800 ${Math.round(Math.min(34, w * 0.045))}px ${token("--font-display")}`; ctx.fillText("+94%", x + bw / 2, floor - hc - 10); ctx.restore();
+        ctx.font = `800 ${Math.round(Math.min(34, w * 0.045))}px ${token("--font-display")}`; ctx.fillText("+94%", tx, ty - 14); ctx.restore();
       }
     }
   }
   const frame = (now) => {
     raf = visible ? requestAnimationFrame(frame) : 0;
-    if (grow < 1) grow = Math.min(1, grow + 0.009);
+    if (grow < 1) grow = Math.min(1, grow + 0.0065);
     draw(now);
   };
   new ResizeObserver(resize).observe(canvas); resize();
@@ -117,4 +151,25 @@ if (canvas) {
     }, { passive: true });
     raf = requestAnimationFrame(frame);
   }
+}
+
+// depth on the cards: the card tilts toward the pointer inside a still frame, so its edge never slides out from under the pointer
+if (!reduced && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  document.querySelectorAll(".pair__card").forEach((card) => {
+    const wrap = document.createElement("div"); wrap.className = "tiltwrap";
+    card.replaceWith(wrap); wrap.append(card);
+    wrap.addEventListener("pointermove", (e) => {
+      const r = wrap.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.style.setProperty("--ry", `${((x - 0.5) * 7).toFixed(2)}deg`);
+      card.style.setProperty("--rx", `${((0.5 - y) * 6).toFixed(2)}deg`);
+      card.style.setProperty("--sx", `${(x * 100).toFixed(1)}%`); card.style.setProperty("--sy", `${(y * 100).toFixed(1)}%`);
+    });
+    wrap.addEventListener("pointerleave", () => { card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg"); });
+  });
+  // the gap figure leans back as it leaves the screen
+  const gapEl = document.querySelector(".gap");
+  if (gapEl) addEventListener("scroll", () => {
+    const r = gapEl.getBoundingClientRect(), k = Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight));
+    gapEl.style.setProperty("--lean", `${(k * 7).toFixed(2)}deg`);
+  }, { passive: true });
 }
