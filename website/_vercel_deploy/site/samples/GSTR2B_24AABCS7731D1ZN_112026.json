@@ -1,0 +1,347 @@
+{
+ "data": {
+  "gstin": "24AABCS7731D1ZN",
+  "rtnprd": "112026",
+  "gendt": "14-12-2026",
+  "docdata": {
+   "b2b": [
+    {
+     "ctin": "24AANFS1301A1ZX",
+     "trdnm": "Saurashtra Spices",
+     "inv": [
+      {
+       "inum": "SS/730",
+       "dt": "01-11-2026",
+       "val": 13552,
+       "txval": 12100,
+       "igst": 0,
+       "cgst": 726,
+       "sgst": 726,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SS/734",
+       "dt": "21-11-2026",
+       "val": 22624,
+       "txval": 20200,
+       "igst": 0,
+       "cgst": 1212,
+       "sgst": 1212,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SS/738",
+       "dt": "13-11-2026",
+       "val": 30345,
+       "txval": 28900,
+       "igst": 0,
+       "cgst": 722.5,
+       "sgst": 722.5,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SS/742",
+       "dt": "05-11-2026",
+       "val": 34220,
+       "txval": 29000,
+       "igst": 0,
+       "cgst": 2610,
+       "sgst": 2610,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "SS/746",
+       "dt": "25-11-2026",
+       "val": 62160,
+       "txval": 55500,
+       "igst": 0,
+       "cgst": 3330,
+       "sgst": 3330,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24AAPFN2402B1ZU",
+     "trdnm": "Nandini Grains",
+     "inv": [
+      {
+       "inum": "NG/731",
+       "dt": "06-11-2026",
+       "val": 21056,
+       "txval": 18800,
+       "igst": 0,
+       "cgst": 1128,
+       "sgst": 1128,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "NG/735",
+       "dt": "26-11-2026",
+       "val": 15792,
+       "txval": 14100,
+       "igst": 0,
+       "cgst": 846,
+       "sgst": 846,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "NG/739",
+       "dt": "18-11-2026",
+       "val": 13806,
+       "txval": 11700,
+       "igst": 0,
+       "cgst": 1053,
+       "sgst": 1053,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "NG/743",
+       "dt": "10-11-2026",
+       "val": 15120,
+       "txval": 13500,
+       "igst": 0,
+       "cgst": 810,
+       "sgst": 810,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "NG/747",
+       "dt": "02-11-2026",
+       "val": 43050,
+       "txval": 41000,
+       "igst": 0,
+       "cgst": 1025,
+       "sgst": 1025,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "NG/0750",
+       "dt": "24-11-2026",
+       "val": 29400,
+       "txval": 28000,
+       "igst": 0,
+       "cgst": 700,
+       "sgst": 700,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24AAQFG3503C1ZU",
+     "trdnm": "Girnar Packaging",
+     "inv": [
+      {
+       "inum": "GP/732",
+       "dt": "11-11-2026",
+       "val": 22512,
+       "txval": 20100,
+       "igst": 0,
+       "cgst": 1206,
+       "sgst": 1206,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GP/736",
+       "dt": "03-11-2026",
+       "val": 18165,
+       "txval": 17300,
+       "igst": 0,
+       "cgst": 432.5,
+       "sgst": 432.5,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GP/740",
+       "dt": "23-11-2026",
+       "val": 66864,
+       "txval": 59700,
+       "igst": 0,
+       "cgst": 3582,
+       "sgst": 3582,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "GP/744",
+       "dt": "15-11-2026",
+       "val": 32032,
+       "txval": 28600,
+       "igst": 0,
+       "cgst": 1716,
+       "sgst": 1716,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24AARFV4604D1Z8",
+     "trdnm": "Vatsal Cold Storage",
+     "inv": [
+      {
+       "inum": "VCS/733",
+       "dt": "16-11-2026",
+       "val": 24752,
+       "txval": 22100,
+       "igst": 0,
+       "cgst": 1326,
+       "sgst": 1326,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "VCS/737",
+       "dt": "08-11-2026",
+       "val": 22400,
+       "txval": 20000,
+       "igst": 0,
+       "cgst": 1200,
+       "sgst": 1200,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "VCS/741",
+       "dt": "28-11-2026",
+       "val": 47775,
+       "txval": 45500,
+       "igst": 0,
+       "cgst": 1137.5,
+       "sgst": 1137.5,
+       "cess": 0,
+       "itcavl": "Y"
+      },
+      {
+       "inum": "VCS/745",
+       "dt": "20-11-2026",
+       "val": 12154,
+       "txval": 10300,
+       "igst": 0,
+       "cgst": 927,
+       "sgst": 927,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24KRTPK2222B1ZX",
+     "trdnm": "Krishna Traders",
+     "inv": [
+      {
+       "inum": "KT-101",
+       "dt": "06-11-2026",
+       "val": 70800,
+       "txval": 60000,
+       "igst": 0,
+       "cgst": 5400,
+       "sgst": 5400,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24SSTPA3333C1ZP",
+     "trdnm": "Shree Steel Traders",
+     "inv": [
+      {
+       "inum": "SST/2201",
+       "dt": "09-11-2026",
+       "val": 99120,
+       "txval": 84000,
+       "igst": 0,
+       "cgst": 7560,
+       "sgst": 7560,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "27SSTPM4444D1ZZ",
+     "trdnm": "Shree Steel Traders",
+     "inv": [
+      {
+       "inum": "SSTM/118",
+       "dt": "11-11-2026",
+       "val": 55460,
+       "txval": 47000,
+       "igst": 8460,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "27MHLPO5555E1ZQ",
+     "trdnm": "Mehul Oils",
+     "inv": [
+      {
+       "inum": "MO/3390",
+       "dt": "14-11-2026",
+       "val": 157500,
+       "txval": 150000,
+       "igst": 7500,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24SFMPS6666F1ZH",
+     "trdnm": "Sai Flour Mills",
+     "inv": [
+      {
+       "inum": "SFM/0921",
+       "dt": "17-11-2026",
+       "val": 37800,
+       "txval": 36000,
+       "igst": 0,
+       "cgst": 900,
+       "sgst": 900,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    },
+    {
+     "ctin": "24PTLPA7777G1Z2",
+     "trdnm": "PATEL AGRO INDUSTRIES LLP",
+     "inv": [
+      {
+       "inum": "PA-56",
+       "dt": "21-11-2026",
+       "val": 58240,
+       "txval": 52000,
+       "igst": 0,
+       "cgst": 3120,
+       "sgst": 3120,
+       "cess": 0,
+       "itcavl": "Y"
+      }
+     ]
+    }
+   ],
+   "cdnr": []
+  }
+ }
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in to LedgerLens</title>
+<meta name="description" content="Sign in with Supabase.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=Geist:wght@400;500&amp;family=Geist+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js');</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="js/auth.js"></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="banner"><div class="container">
+  <span>ISP expo 2026, team LedgerLens, booth <span class="fill">booth number</span></span>
+  <span>Devanshu Dadia, Dhwanan Rathod, Raghav Agarawal, Param Patel</span>
+</div></div>
+<header class="bar"><div class="container">
+  <a class="wordmark" href="index.html"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="round"><circle cx="27" cy="27" r="16" class="logo__ring" stroke-width="4"/><path d="M19 21.5h16M19 33h13" class="logo__lines" stroke-width="3.2"/><path d="M19 27.25h12" class="logo__mark" stroke-width="3.6"/><path d="M39 39l11.5 11.5" class="logo__ring" stroke-width="5.5"/></g></svg><span>ledgerlens</span></a>
+  <nav aria-label="Pages"><ul class="nav"><li><a href="index.html">home</a></li><li><a href="how.html">how it works</a></li><li><a href="try.html">try it</a></li><li><a href="trust.html">trust</a></li><li><a href="team.html">team</a></li></ul></nav>
+  <span class="who" data-who><a href="login.html">sign in</a></span>
+</div></header>
+<main id="main">
+<section class="intro"><div class="container auth">
+  <h1>sign in</h1>
+  <p class="lead" style="margin-top: var(--space-md)">For the team and judges; the rest is open to all.</p>
+  <form id="auth" novalidate>
+    <div class="field" id="email-field"><label for="email">email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+    <div class="field" id="password-field"><label for="password" id="password-label">password</label><input id="password" name="password" type="password" autocomplete="current-password" minlength="6" required></div>
+    <button class="btn btn--primary" type="submit" id="submit">sign in</button>
+    <p class="auth__help" id="help" aria-live="polite"></p>
+  </form>
+  <p class="auth__switch"><span id="switch-text">No account yet?</span> <button type="button" id="switch">create one</button></p>
+  <p class="auth__switch" id="forgot-row"><button type="button" id="forgot">forgot your password?</button></p>
+</div></section>
+<script type="module" src="js/login.js"></script>
+</main>
+<footer class="mast"><div class="container">
+  <p class="mast__word" aria-hidden="true"><svg class="logo logo--big" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="round"><circle cx="27" cy="27" r="16" class="logo__ring" stroke-width="4"/><path d="M19 21.5h16M19 33h13" class="logo__lines" stroke-width="3.2"/><path d="M19 27.25h12" class="logo__mark" stroke-width="3.6"/><path d="M39 39l11.5 11.5" class="logo__ring" stroke-width="5.5"/></g></svg>ledgerlens</p>
+  <div class="mast__row">
+    <p>A student prototype on synthetic data. Not financial, tax or credit advice.</p>
+    <ul>
+      <li><a href="https://github.com/paramp1-afk/ISP-AHMD-UNI-PARAM">source on GitHub</a></li>
+      <li><a href="trust.html">how we tested it</a></li>
+      <li><a href="team.html">who built it</a></li>
+    </ul>
+  </div>
+</div></footer>
+</body>
+</html>

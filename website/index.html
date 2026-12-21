@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CreditLens: see sooner.</title>
+<meta name="description" content="CreditLens warns lenders about risky small-business loans months earlier.">
+<meta name="theme-color" content="#0b1220">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  /* Hallmark · checked: 2026-12-18 · genre: atmospheric (inferred)
+   * floor: 2 FAIL (38i italic accent, 44d four-screen scroll film; both kept as art direction) · fixed: 9 gates (6a, 19, 20, 27, 34, 44d edge, 48, 54, 67) · structural: 0 printed
+   * built: the project · redesign: polish · v2.0.0 */
+  /* Hallmark · waive 38iii · one accented word, "credit committee" in the committee heading · art direction from the client, the same italic accent as sooner. in the hero */
+  /* Art direction, not a waiver: gate 38i (italic word in a roman heading) fires on the committee heading by the client's choice and is left as is. */
+
+  :root {
+    --bg: #0b1220;
+    --amber: #e8a33d;
+    --amber-ink: #1a1204;
+    --green: #2bb673;
+    --green-halo: rgba(43,182,115,.22);
+    --cream: #f5efe0;
+    --ink: #14100a;
+    --brass: #8f5806;
+    --cream-muted: #7a6a4d;
+    --cream-body: #4a4132;
+    --cream-rule: rgba(20,16,10,.2);
+    --white: #ffffff;
+    --text: #f2f5fa;
+    --muted: rgba(242,245,250,.68);
+    --glass: rgba(255,255,255,.08);
+    --glass-edge: rgba(255,255,255,.18);
+    --hairline: rgba(255,255,255,.12);
+    --outline-ghost: rgba(255,255,255,.55);
+    --shadow-deep: rgba(0,0,0,.35);
+    --scrim-95: rgba(11,18,32,.95);
+    --scrim-90: rgba(11,18,32,.9);
+    --scrim-85: rgba(11,18,32,.85);
+    --scrim-82: rgba(11,18,32,.82);
+    --scrim-65: rgba(11,18,32,.65);
+    --scrim-60: rgba(11,18,32,.6);
+    --scrim-38: rgba(11,18,32,.38);
+    --scrim-12: rgba(11,18,32,.12);
+    --scrim-0: rgba(11,18,32,0);
+    --font-sans: "Inter Tight", system-ui, "Segoe UI", sans-serif;
+    --font-serif: "Instrument Serif", Georgia, serif;
+    --gutter: max(clamp(20px, 4vw, 56px), calc((100% - 1440px) / 2));
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: auto; overflow-x: clip; }
+  body {
+    overflow-x: clip;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- Scroll film: four screens tall ---------- */
+  .film { position: relative; height: 400svh; }
+  .pin {
+    position: sticky; top: 0;
+    height: 100svh;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    background: var(--bg);
+  }
+  #frame { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  /* darker on the left so the text reads */
+  .pin::before {
+    content: "";
+    position: absolute; inset: 0; z-index: 1;
+    background:
+      linear-gradient(90deg, var(--scrim-95) 0%, var(--scrim-82) 28%, var(--scrim-38) 62%, var(--scrim-12) 100%),
+      linear-gradient(0deg, var(--scrim-65) 0%, var(--scrim-0) 30%);
+  }
+  .pin > *:not(#frame) { position: relative; z-index: 2; }
+
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 24px var(--gutter);
+    font-size: .82rem;
+  }
+  .logo { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.05rem; letter-spacing: -.01em; color: var(--text); text-decoration: none; }
+  .logo b { color: var(--amber); font-weight: 800; }
+  nav ul { display: flex; gap: 32px; list-style: none; }
+  nav ul a { color: var(--muted); text-decoration: none; transition: color .15s; }
+  nav ul a:hover { color: var(--text); }
+  nav ul a:active { color: var(--amber); }
+  nav .nav-cta { color: var(--text); border-bottom: 1px solid var(--amber); padding-bottom: 4px; text-decoration: none; }
+  nav .nav-cta:active { color: var(--amber); }
+
+  .stage {
+    flex: 1; position: relative;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 40px;
+    padding: 0 var(--gutter);
+  }
+  .intro { will-change: opacity, transform; min-width: 0; }
+  h1 { line-height: .8; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+  .see { display: block; font-weight: 800; font-size: clamp(7rem, 24vw, 21rem); letter-spacing: -.055em; margin-left: -.04em; }
+  .sooner {
+    display: block; font-family: var(--font-serif); font-style: italic; font-weight: 400;
+    color: var(--amber); font-size: clamp(3.4rem, 10.5vw, 9rem); letter-spacing: -.02em;
+    margin-top: -.12em; padding-left: .06em;
+  }
+  .lede { max-width: 30rem; margin-top: 28px; font-size: 1.1rem; line-height: 1.5; color: var(--muted); }
+  .actions { margin-top: 32px; }
+  .btn {
+    display: inline-block; background: var(--amber); color: var(--amber-ink);
+    font: inherit; font-weight: 800; font-size: 1rem; text-decoration: none;
+    padding: 16px 32px; border-radius: 999px; transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px var(--shadow-deep); }
+  .btn:active { transform: translateY(0); box-shadow: none; }
+  a:focus-visible { outline: 2px solid var(--white); outline-offset: 4px; }
+
+  /* the three lines, shown in turn */
+  .lines { position: absolute; left: var(--gutter); top: 50%; transform: translateY(-50%); width: min(46rem, 62%); pointer-events: none; }
+  .line {
+    position: absolute; left: 0; top: 50%;
+    font-family: var(--font-serif); font-style: italic; font-weight: 400;
+    font-size: clamp(2.4rem, 5.6vw, 5.2rem); line-height: 1.04; letter-spacing: -.02em;
+    text-wrap: balance; overflow-wrap: break-word;
+    opacity: 0; will-change: opacity, transform;
+  }
+  .line em { color: var(--amber); font-style: italic; }
+  .line.good em { color: var(--green); }
+
+  .card {
+    width: min(320px, 100%); padding: 24px; border-radius: 16px;
+    background: var(--glass); border: 1px solid var(--glass-edge);
+    -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
+    box-shadow: 0 20px 60px var(--shadow-deep); font-size: .85rem; will-change: opacity, transform;
+  }
+  .card h2 { font-size: 1.25rem; font-weight: 800; letter-spacing: -.01em; margin-bottom: 16px; }
+  .row { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--hairline); }
+  .row dt { color: var(--muted); }
+  .row dd { text-align: right; font-weight: 500; }
+  .signs { color: var(--amber); }
+  .status { display: inline-flex; align-items: center; gap: 8px; color: var(--green); font-weight: 800; }
+  .card-note { color: var(--muted); font-size: .8rem; padding-top: 12px; border-top: 1px solid var(--hairline); }
+
+  .foot { display: flex; align-items: flex-end; justify-content: space-between; padding: 0 var(--gutter) 32px; }
+  .scroll { display: inline-flex; align-items: center; gap: 12px; color: var(--muted); text-decoration: none; font-size: .82rem; }
+  .scroll:active { color: var(--amber); }
+  .scroll i { display: block; width: 1px; height: 40px; background: linear-gradient(var(--amber), var(--scrim-0)); animation: drop 2s ease-in-out infinite; transform-origin: top; }
+  .scroll:hover i, .scroll:focus-visible i { animation-play-state: paused; }
+  @keyframes drop { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+  .num { font-weight: 800; font-size: clamp(5rem, 12vw, 10rem); line-height: .8; letter-spacing: -.06em; font-variant-numeric: tabular-nums; color: transparent; -webkit-text-stroke: 1px var(--outline-ghost); }
+
+  .bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--amber); transform-origin: left; transform: scaleX(0); z-index: 3; }
+
+  /* ---------- Cream section ---------- */
+  .committee { background: var(--cream); color: var(--ink); padding: 120px clamp(20px, 4vw, 56px); }
+  .committee .inner { max-width: 1100px; margin: 0 auto; }
+  .committee h2 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1; letter-spacing: -.02em; margin-bottom: 64px; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+  .committee h2 em { color: var(--brass); }
+  .item { display: grid; grid-template-columns: clamp(72px, 12vw, 140px) minmax(0, 1fr) minmax(0, 1.2fr); gap: 24px; align-items: baseline; padding: 32px 0; border-top: 1px solid var(--cream-rule); }
+  .item:last-child { border-bottom: 1px solid var(--cream-rule); }
+  .item .n { font-weight: 800; font-size: clamp(2.2rem, 5vw, 4rem); letter-spacing: -.05em; color: var(--brass); line-height: 1; font-variant-numeric: tabular-nums; }
+  .item h3 { font-size: 1.35rem; font-weight: 800; letter-spacing: -.01em; }
+  .item p { color: var(--cream-body); line-height: 1.55; font-size: 1.02rem; }
+  footer { background: var(--cream); color: var(--cream-muted); text-align: center; font-size: .8rem; padding: 0 20px 32px; }
+
+  @media (max-width: 860px) {
+    nav ul { display: none; }
+    .stage { grid-template-columns: minmax(0, 1fr); align-content: center; }
+    .card { justify-self: start; }
+    .lines { width: calc(100% - 40px); }
+    .pin::before { background: linear-gradient(180deg, var(--scrim-85), var(--scrim-60) 60%, var(--scrim-90)); }
+    .foot { align-items: center; }
+    .item { grid-template-columns: 56px minmax(0, 1fr); }
+    .item p { grid-column: 2; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scroll i { animation: none; transform: none; }
+    .btn, nav ul a { transition: none; }
+    .btn:hover { transform: none; }
+  }
+</style>
+<noscript>
+<style>
+  /* without scripting: show everything, no film */
+  .film { height: auto; }
+  .pin { position: relative; height: auto; min-height: 100svh; overflow: visible; }
+  .lines { position: relative; top: auto; transform: none; width: auto; }
+  .line { position: relative; top: auto; opacity: 1; margin-bottom: 16px; }
+  .stage { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-bottom: 32px; }
+</style>
+</noscript>
+</head>
+<body>
+
+<section class="film" id="film">
+  <div class="pin">
+    <canvas id="frame" aria-hidden="true"></canvas>
+
+    <nav>
+      <a class="logo" href="#" aria-label="CreditLens">
+        <svg width="26" height="26" viewBox="0 0 34 34" aria-hidden="true">
+          <circle cx="15" cy="15" r="10" fill="none" stroke="#e8a33d" stroke-width="3"/>
+          <path d="M9.5 16.5l3.5 3.5 6-7" fill="none" stroke="#2bb673" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="22.5" y1="22.5" x2="31" y2="31" stroke="#e8a33d" stroke-width="3.2" stroke-linecap="round"/>
+        </svg>
+        Credit<b>Lens</b>
+      </a>
+      <ul>
+        <li><a href="#committee">Product</a></li>
+        <li><a href="#committee">Signals</a></li>
+        <li><a href="#committee">Lenders</a></li>
+        <li><a href="#committee">Company</a></li>
+      </ul>
+      <a class="nav-cta" href="mailto:hello@creditlens.example?subject=Book%20a%20demo">Book a demo</a>
+    </nav>
+
+    <div class="stage">
+      <div class="intro" id="intro">
+        <h1><span class="see">SEE</span><span class="sooner">sooner.</span></h1>
+        <p class="lede">CreditLens warns lenders about risky small-business loans months before they go bad.</p>
+        <div class="actions"><a class="btn" href="mailto:hello@creditlens.example?subject=Book%20a%20demo">Book a demo</a></div>
+      </div>
+
+      <aside class="card" id="card" aria-label="Example case">
+        <h2>Harbor &amp; Pine Bakery</h2>
+        <dl>
+          <div class="row"><dt>Borrower</dt><dd>$180k term loan</dd></div>
+          <div class="row"><dt>Months tracked</dt><dd>14</dd></div>
+          <div class="row"><dt>Warning signs</dt><dd class="signs">3: late suppliers,<br>falling cash, payroll slips</dd></div>
+          <div class="row"><dt>Status</dt><dd><span class="status">Flagged 5 months early</span></dd></div>
+        </dl>
+        <p class="card-note">An example case, made up.</p>
+      </aside>
+
+      <div class="lines" aria-live="polite">
+        <p class="line">Sales fell for <em>three months.</em></p>
+        <p class="line">Borrowing rose at <em>the same time.</em></p>
+        <p class="line good">CreditLens flagged it <em>in week one.</em></p>
+      </div>
+    </div>
+
+    <div class="foot">
+      <a class="scroll" href="#committee"><i></i>Scroll to look closer</a>
+      <div class="num" aria-hidden="true">01</div>
+    </div>
+    <div class="bar" id="bar"></div>
+  </div>
+</section>
+
+<section class="committee" id="committee">
+  <div class="inner">
+    <h2>Built for a <em>credit committee</em></h2>
+    <div class="item"><span class="n">01</span><h3>Plain-language flags</h3><p>Every warning says what changed, when it changed and how far it moved, so the room can read it in seconds.</p></div>
+    <div class="item"><span class="n">02</span><h3>Evidence you can minute</h3><p>Each flag keeps its source data and timeline, ready to attach to the committee&rsquo;s record.</p></div>
+    <div class="item"><span class="n">03</span><h3>A next step, not a dashboard</h3><p>Watch, restructure or call the borrower: a suggested action sits beside every signal.</p></div>
+  </div>
+</section>
+<footer>© 2026 CreditLens. A fictional company. The case shown is made up.</footer>
+
+<script>
+(function () {
+  var COUNT = 96;                       // frames/desktop/f0001.webp … f0096.webp
+  var film = document.getElementById('film');
+  var canvas = document.getElementById('frame');
+  var ctx = canvas.getContext('2d');
+  var intro = document.getElementById('intro');
+  var card = document.getElementById('card');
+  var bar = document.getElementById('bar');
+  var lines = Array.prototype.slice.call(document.querySelectorAll('.line'));
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var drift = still ? 0 : 1;            // vertical drift of the text, off for reduced motion
+
+  // load every frame
+  var frames = new Array(COUNT);
+  for (var i = 0; i < COUNT; i++) {
+    (function (i) {
+      var img = new Image();
+      img.onload = function () { frames[i] = img; draw(); };
+      img.src = 'frames/desktop/f' + String(i + 1).padStart(4, '0') + '.webp';
+    })(i);
+  }
+
+  var dpr = 1, w = 0, h = 0, progress = 0, lastDrawn = -1;
+
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = canvas.clientWidth; h = canvas.clientHeight;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    lastDrawn = -1;
+    draw();
+  }
+
+  function draw() {
+    var idx = Math.min(COUNT - 1, Math.max(0, Math.round(progress * (COUNT - 1))));
+    // use the nearest loaded frame at or before idx (then after) while loading
+    var img = frames[idx], k;
+    if (!img) { for (k = idx; k >= 0 && !frames[k]; k--); img = frames[k]; }
+    if (!img) { for (k = idx; k < COUNT && !frames[k]; k++); img = frames[k]; }
+    if (!img || (idx === lastDrawn && img === frames[idx])) return;
+    lastDrawn = idx;
+    var cw = canvas.width, ch = canvas.height;
+    var s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);   // cover
+    var dw = img.naturalWidth * s, dh = img.naturalHeight * s;
+    ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+  }
+
+  function clamp(v) { return Math.min(1, Math.max(0, v)); }
+  // 0→1→0 trapezoid: fade in over `f`, hold, fade out over `f`
+  function window3(p, a, b, f) { return clamp((p - a) / f) * clamp((b - p) / f); }
+
+  function update() {
+    var rect = film.getBoundingClientRect();
+    var total = film.offsetHeight - window.innerHeight;
+    progress = clamp(-rect.top / total);
+
+    draw();
+    bar.style.transform = 'scaleX(' + progress + ')';
+
+    // opening headline + card fade away
+    var o = 1 - clamp((progress - 0.04) / 0.10);
+    intro.style.opacity = o; intro.style.transform = 'translateY(' + (-30 * drift * (1 - o)) + 'px)';
+    card.style.opacity = o;  card.style.transform  = 'translateY(' + (-30 * drift * (1 - o)) + 'px)';
+    intro.style.visibility = card.style.visibility = o <= 0 ? 'hidden' : 'visible';
+
+    // three lines, one after another
+    var spans = [[0.17, 0.43], [0.43, 0.69], [0.69, 0.97]];
+    lines.forEach(function (el, n) {
+      var a = window3(progress, spans[n][0], spans[n][1], 0.05);
+      if (n === 2 && progress > spans[2][0] + 0.05) a = Math.max(a, clamp((progress - spans[2][0]) / 0.05)); // last line stays
+      el.style.opacity = a;
+      el.style.transform = 'translateY(calc(-50% + ' + (24 * drift * (1 - a)) + 'px))';
+    });
+  }
+
+  var ticking = false;
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; update(); }); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { size(); update(); });
+  size(); update();
+})();
+</script>
+<script>
+  // saves the page for offline use (needs http://localhost or https)
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js'); });
+  }
+</script>
+</body>
+</html>

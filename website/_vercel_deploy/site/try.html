@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try LedgerLens</title>
+<meta name="description" content="A live sandbox and a real example run of LedgerLens, on synthetic data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=Geist:wght@400;500&amp;family=Geist+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js');</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="js/auth.js"></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="banner"><div class="container">
+  <span>ISP expo 2026, team LedgerLens, booth <span class="fill">booth number</span></span>
+  <span>Devanshu Dadia, Dhwanan Rathod, Raghav Agarawal, Param Patel</span>
+</div></div>
+<header class="bar"><div class="container">
+  <a class="wordmark" href="index.html"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="round"><circle cx="27" cy="27" r="16" class="logo__ring" stroke-width="4"/><path d="M19 21.5h16M19 33h13" class="logo__lines" stroke-width="3.2"/><path d="M19 27.25h12" class="logo__mark" stroke-width="3.6"/><path d="M39 39l11.5 11.5" class="logo__ring" stroke-width="5.5"/></g></svg><span>ledgerlens</span></a>
+  <nav aria-label="Pages"><ul class="nav"><li><a href="index.html">home</a></li><li><a href="how.html">how it works</a></li><li><a href="try.html" aria-current="page">try it</a></li><li><a href="trust.html">trust</a></li><li><a href="team.html">team</a></li></ul></nav>
+  <span class="who" data-who><a href="login.html">sign in</a></span>
+</div></header>
+<main id="main">
+<section class="intro"><div class="container">
+  <div class="head">
+    <h1>try it</h1>
+    <p class="lead">Click through the screens, then follow one real run.</p>
+  </div>
+</div></section>
+
+<section><div class="container">
+  <div class="head">
+    <h2>the live sandbox</h2>
+    <p class="lead">Pick a case and step through it. Nothing leaves your browser.</p>
+  </div>
+  <ul class="routes" style="margin-bottom: var(--space-xl)">
+    <li><a href="../prototype-business/index.html?demo=clean"><b>business demo 1</b><span>Navrang Textiles: a calm month, 42 invoices, two late from one supplier.</span></a></li>
+    <li><a href="../prototype-business/index.html?demo=trap"><b>business demo 2</b><span>Sabarmati Foods: two firms with one name, a wrong GSTIN, a typo.</span></a></li>
+    <li><a href="../prototype-business/index.html?demo=late"><b>business demo 3</b><span>Kutch Engineering: about 90 invoices, a supplier late five months running, five amounts short.</span></a></li>
+    <li><a href="../prototype-business/index.html?demo=inter"><b>business demo 4</b><span>Rajkot Auto Components: interstate buying, two credit notes, a duplicate, a GSTIN typo.</span></a></li>
+  </ul>
+  <div class="notice" role="note" style="margin-bottom: var(--space-lg)"><b>synthetic data</b><p>Every borrower and number here is made up. Never type real account details, GST numbers or bank data into this site.</p></div>
+  <div class="well sandbox">
+    <div class="sandbox__bar"><span class="muted">lender prototype, three synthetic borrowers</span>
+      <span class="actions"><a class="btn btn--primary" href="../prototype/index.html">open full screen</a><a class="btn btn--secondary" href="../prototype-business/index.html">business version</a></span></div>
+    <iframe src="../prototype/index.html" title="LedgerLens lender prototype" loading="lazy"></iframe>
+  </div>
+</div></section>
+
+<section><div class="container">
+  <div class="head">
+    <h2>test it with real files</h2>
+    <p class="lead">Download a business’s two files, then upload them to the business version.</p>
+  </div>
+  <table class="rows">
+    <caption class="visually-hidden">Sample purchase registers and GSTR-2B files for three made-up businesses, November 2026</caption>
+    <thead><tr><th scope="col">business</th><th scope="col">what is inside</th><th scope="col">purchase register</th><th scope="col">from the GST portal</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Navrang Textiles LLP<br><span class="muted">24AAFFN4410C1ZY</span></th><td>42 invoices. A calm month: two late, one short.</td><td><a class="link" href="samples/purchase_register_navrang_nov2026.csv" download>register (CSV)</a></td><td><a class="link" href="samples/GSTR2B_24AAFFN4410C1ZY_112026.json" download>GSTR-2B (JSON)</a></td></tr>
+      <tr><th scope="row">Sabarmati Foods Pvt Ltd<br><span class="muted">24AABCS7731D1ZN</span></th><td>26 invoices. Same-name suppliers and GSTIN traps.</td><td><a class="link" href="samples/purchase_register_sabarmati_nov2026.csv" download>register (CSV)</a></td><td><a class="link" href="samples/GSTR2B_24AABCS7731D1ZN_112026.json" download>GSTR-2B (JSON)</a></td></tr>
+      <tr><th scope="row">Shah Industries Pvt Ltd<br><span class="muted">24AAACS4821K1ZG</span></th><td>369 invoices. A full month with every case.</td><td><a class="link" href="samples/purchase_register_shah_nov2026.csv" download>register (CSV)</a></td><td><a class="link" href="samples/GSTR2B_24AAACS4821K1ZG_112026.json" download>GSTR-2B (JSON)</a></td></tr>
+    </tbody>
+  </table>
+  <ol class="steps">
+    <li>Open the <a class="link" href="../prototype-business/index.html">business version</a>.</li>
+    <li>Drop the CSV on <b>purchase register</b> and the JSON on <b>GSTR-2B</b>. The company switches to match the file.</li>
+    <li>Click <b>run reconciliation</b>.</li>
+  </ol>
+  <p class="caption">Made-up businesses and GSTINs, return period November 2026. The register uses common Tally column names; the JSON follows the GST portal’s GSTR-2B layout.</p>
+</div></section>
+
+<section><div class="container">
+  <div class="head">
+    <h2>a real run: what went in</h2>
+    <p class="lead">The agent run on the synthetic borrower fake_invoices, 18 December 2026.</p>
+  </div>
+  <ol class="run">
+    <li><div><span class="kind">input</span><h3>what went in</h3></div>
+      <div class="split">
+        <table class="rows"><thead><tr><th scope="col">month</th><th scope="col" class="num">claimed</th><th scope="col" class="num">backed by 2B</th></tr></thead><tbody><tr><th scope="row">oct 25</th><td class="num">Rs 4,05,000</td><td class="num">Rs 3,98,000</td></tr><tr><th scope="row">nov 25</th><td class="num">Rs 4,18,000</td><td class="num">Rs 4,10,000</td></tr><tr><th scope="row">dec 25</th><td class="num">Rs 5,20,000</td><td class="num">Rs 4,25,000</td></tr><tr><th scope="row">jan 26</th><td class="num">Rs 6,40,000</td><td class="num">Rs 4,32,000</td></tr><tr><th scope="row">feb 26</th><td class="num">Rs 7,30,000</td><td class="num">Rs 4,38,000</td></tr><tr><th scope="row">mar 26</th><td class="num">Rs 8,55,000</td><td class="num">Rs 4,41,000</td></tr></tbody></table>
+        <ul><li>7 purchase invoices and the GSTR-2B file.</li><li>5 evidence items, from an email to bank statements.</li></ul>
+      </div></li>
+    <li><div><span class="kind">rules</span><h3>measure and match</h3></div>
+      <ul><li>3 red flags, worst in March: 94% of credit unbacked.</li>
+      <li>4 of 7 invoices missing from GSTR-2B, all from two suppliers.</li></ul></li>
+  </ol>
+</div></section>
+
+<section><div class="container">
+  <div class="head">
+    <h2>a real run: what came out</h2>
+    <p class="lead">Claude’s step used the free paste mode. Everything else is code.</p>
+  </div>
+  <ol class="run">
+    <li class="ai"><div><span class="kind">ai, claude</span><h3>investigate</h3></div>
+      <ul><li>Two items marked as statements, seven as independent records.</li>
+      <li>Fake invoices: supported. Three innocent explanations: contradicted.</li></ul></li>
+    <li><div><span class="kind">rules</span><h3>check</h3></div>
+      <ul><li>No verdict rested on a statement alone.</li></ul></li>
+    <li><div><span class="kind">output</span><h3>the report</h3></div>
+      <div>
+        <div class="rating"><b>high</b><p>Serious explanation supported by independent evidence: fake invoices.</p></div>
+        <ul style="margin-top: var(--space-lg)"><li>Ask the borrower: how did you pay these two suppliers?</li></ul>
+        <p class="caption">Files: <a class="link" href="https://github.com/paramp1-afk/ISP-AHMD-UNI-PARAM/blob/main/data/sample/runs/fake_invoices.prompt.txt">the question</a>, <a class="link" href="https://github.com/paramp1-afk/ISP-AHMD-UNI-PARAM/blob/main/data/sample/runs/fake_invoices.reply.json">Claude’s reply</a>, <a class="link" href="https://github.com/paramp1-afk/ISP-AHMD-UNI-PARAM/blob/main/data/sample/runs/fake_invoices.report.md">the full report</a>.</p>
+      </div></li>
+  </ol>
+</div></section>
+</main>
+<footer class="mast"><div class="container">
+  <p class="mast__word" aria-hidden="true"><svg class="logo logo--big" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="round"><circle cx="27" cy="27" r="16" class="logo__ring" stroke-width="4"/><path d="M19 21.5h16M19 33h13" class="logo__lines" stroke-width="3.2"/><path d="M19 27.25h12" class="logo__mark" stroke-width="3.6"/><path d="M39 39l11.5 11.5" class="logo__ring" stroke-width="5.5"/></g></svg>ledgerlens</p>
+  <div class="mast__row">
+    <p>A student prototype on synthetic data. Not financial, tax or credit advice.</p>
+    <ul>
+      <li><a href="https://github.com/paramp1-afk/ISP-AHMD-UNI-PARAM">source on GitHub</a></li>
+      <li><a href="trust.html">how we tested it</a></li>
+      <li><a href="team.html">who built it</a></li>
+    </ul>
+  </div>
+</div></footer>
+</body>
+</html>
