@@ -80,6 +80,7 @@ function showReport(result, by = null) {
   const full = state.prepared?.results?.length ? `${result.report}\n\n${recon.markdown(state.prepared.results)}` : result.report;
   state.result = { ...result, report: full };
   $("level").textContent = result.rating.level;
+  $("level").closest(".rating")?.setAttribute("data-level", String(result.rating.level).toLowerCase()); // low / watch / high: green / yellow / red
   $("reason").textContent = result.rating.reason;
   $("by-note").textContent = by === "Claude" ? "Explanations written by Claude and checked by LedgerLens."
     : by ? `Answered on the spot by ${by}, no AI involved. Press “get Claude's second opinion” below for a deeper read.` : "";
@@ -114,7 +115,7 @@ async function persistReport() {
 function showPrepared(p) {
   $("flags").innerHTML = p.flags.length
     ? p.flags.map((f) => `<div class="agent__flag">${esc(f)}</div>`).join("")
-    : `<p class="muted">Nothing looks odd in the GST figures. LedgerLens rates this borrower Low straight away.</p>`;
+    : `<p class="agent__clear">Nothing looks odd in the GST figures. LedgerLens rates this borrower Low straight away.</p>`;
   if (p.scanNotes.length) $("flags").innerHTML += `<h3>invoice photos</h3><ul>${p.scanNotes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`;
   $("s-flags").hidden = false;
   $("s-ask").hidden = !p.prompt;
@@ -134,6 +135,8 @@ function showPrepared(p) {
 
 // ------------------------------------------------------------- the reconciliation
 const SHOWN = 40;
+// a status colour for each reconciliation line: green clean, yellow worth a look, red credit at risk
+const STATUS_TONE = { "matched": "good", "amount mismatch": "warn", "missing in books": "warn", "missing in 2B": "bad", "wrong GSTIN": "bad" };
 function showRecon(results) {
   const rows = results && results.length ? results : null;
   $("s-recon").hidden = !rows; if (!rows) return;
@@ -145,7 +148,7 @@ function showRecon(results) {
     + kpi(String(s.matched), "invoices matched", "good") + kpi(String(s.compared - s.matched), "need attention", s.compared - s.matched ? "warn" : "good");
   const day = (iso) => (/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "") || []).slice(1).reverse().join("-");
   $("recon-table").innerHTML = L.length
-    ? `<thead><tr><th>Status</th><th>Supplier</th><th>Invoice</th><th>Date</th><th>Tax in books</th><th>Tax in GSTR-2B</th><th>At risk</th></tr></thead><tbody>${L.slice(0, SHOWN).map((l) => `<tr><td>${esc(l.status)}</td><td>${esc(l.supplier)}</td><td>${esc(l.invoice)}</td><td>${day(l.date)}</td><td>${l.taxBooks == null ? "-" : inrText(l.taxBooks)}</td><td>${l.tax2b == null ? "-" : inrText(l.tax2b)}</td><td>${inrText(l.atRisk)}</td></tr>`).join("")}</tbody>`
+    ? `<thead><tr><th>Status</th><th>Supplier</th><th>Invoice</th><th>Date</th><th>Tax in books</th><th>Tax in GSTR-2B</th><th>At risk</th></tr></thead><tbody>${L.slice(0, SHOWN).map((l) => `<tr><td data-tone="${STATUS_TONE[l.status] || ""}">${esc(l.status)}</td><td>${esc(l.supplier)}</td><td>${esc(l.invoice)}</td><td>${day(l.date)}</td><td>${l.taxBooks == null ? "-" : inrText(l.taxBooks)}</td><td>${l.tax2b == null ? "-" : inrText(l.tax2b)}</td><td>${inrText(l.atRisk)}</td></tr>`).join("")}</tbody>`
     : `<tbody><tr><td>Every invoice in the books matches GSTR-2B.</td></tr></tbody>`;
   $("recon-more").textContent = L.length > SHOWN ? `Showing the ${SHOWN} biggest of ${L.length}. The CSV has every invoice.` : "";
 }
