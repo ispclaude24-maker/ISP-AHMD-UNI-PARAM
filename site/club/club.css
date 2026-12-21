@@ -156,7 +156,7 @@ html:not(.js) .six .desc { display: block; }
 .pair__card p { margin-top: var(--s-3); color: var(--ink-2); }
 .pair__card .src { margin-top: var(--s-3); color: var(--muted); font-size: var(--t-sm); }
 .pair__card { transition: transform 400ms var(--ease), border-color 300ms var(--ease), box-shadow 400ms var(--ease); }
-.pair__card:hover { transform: translateY(-4px); border-color: var(--line-2); }
+.pair__card:hover { border-color: var(--line-2); }
 .pair__card--ind { border-color: var(--brass-deep); box-shadow: 0 0 60px var(--glow), inset 0 0 0 1px color-mix(in oklab, var(--brass) 20%, transparent); }
 .pair__card--ind:hover { border-color: var(--brass); }
 .pair__card--ind h3 { color: var(--brass); }
@@ -287,6 +287,18 @@ html:not(.js) .six .desc { display: block; }
   .gap__fill { transition: none; }
   .btn, .bar, .six button { transition: none; }
 }
+
+/* depth */
+.tiltwrap { perspective: 1100px; }
+.tiltwrap > .pair__card { position: relative; overflow: clip; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; will-change: transform; }
+.tiltwrap > .pair__card:hover { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); box-shadow: 0 28px 60px -24px oklch(0% 0 0 / 0.7); }
+.tiltwrap > .pair__card--ind:hover { box-shadow: 0 28px 60px -24px oklch(0% 0 0 / 0.7), 0 0 70px var(--glow), inset 0 0 0 1px color-mix(in oklab, var(--brass) 20%, transparent); }
+.tiltwrap > .pair__card::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 400ms var(--ease); background: radial-gradient(420px circle at var(--sx, 50%) var(--sy, 50%), color-mix(in oklab, var(--brass-hi) 14%, transparent), transparent 60%); }
+.tiltwrap:hover > .pair__card::after { opacity: 1; }
+.gap { transform: perspective(1400px) rotateX(var(--lean, 0deg)); transform-origin: 50% 100%; }
+.gap__track { box-shadow: inset 0 2px 6px oklch(0% 0 0 / 0.6); }
+.gap__fill--back { box-shadow: 0 0 28px var(--glow), 0 5px 10px -2px oklch(0% 0 0 / 0.7); }
+@media (prefers-reduced-motion: reduce) { .gap { transform: none; } .tiltwrap > .pair__card { transform: none; } }
 
 /* embedded views */
 .frame { margin-bottom: var(--s-6); border: 1px solid var(--line-2); border-radius: 2px; overflow: clip; background: var(--ink); }
