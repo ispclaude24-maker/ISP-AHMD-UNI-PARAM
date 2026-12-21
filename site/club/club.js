@@ -15,6 +15,12 @@ const onScroll = () => {
 };
 addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
+// headings arrive word by word, each rising out of a mask
+if (!reduced) document.querySelectorAll(".scene h2.display, .close h2").forEach((h) => {
+  const words = h.textContent.trim().split(/\s+/); h.textContent = "";
+  words.forEach((t, i) => { const w = document.createElement("span"), s = document.createElement("span"); w.className = "w"; s.textContent = t; s.style.setProperty("--wi", i); w.append(s); h.append(w, i < words.length - 1 ? " " : ""); });
+});
+
 // reveals: single blocks fade up, lists arrive one item after another
 document.querySelectorAll("[data-stagger]").forEach((g) => [...g.children].forEach((c, i) => c.style.setProperty("--i", i)));
 const seen = new IntersectionObserver((entries) => {
@@ -24,6 +30,12 @@ document.querySelectorAll("[data-reveal], [data-stagger], .gap").forEach((el) =>
 
 // the two figures: claimed and backed, from the sample run
 function countUp(root, instant) {
+  root.parentElement?.querySelectorAll("[data-pct]").forEach((el) => {
+    const to = Number(el.dataset.pct);
+    if (instant) { el.textContent = to; return; }
+    const t0 = performance.now() + 500, step = (now) => { const k = Math.max(0, Math.min((now - t0) / 1400, 1)); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 4))); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
   root.querySelectorAll("[data-count]").forEach((el) => {
     const to = Number(el.dataset.count), fmt = (n) => "Rs " + Math.round(n).toLocaleString("en-IN");
     if (instant) { el.textContent = fmt(to); return; }
