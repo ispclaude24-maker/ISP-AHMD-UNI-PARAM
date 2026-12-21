@@ -152,9 +152,9 @@ if (canvas) {
     ctx.clearRect(0, 0, w, h);
     const brass = token("--tower"), brassHi = token("--tower-hi"), brassDeep = token("--tower-deep"), ink = token("--ink"), line2 = token("--line-2"), ink2 = token("--ink-2"), alert = token("--tower-alert");
     // the drawing lives below the buttons, never behind them
-    const floor = h - 158, top = cta.getBoundingClientRect().bottom - canvas.getBoundingClientRect().top + 40;
-    const maxH = Math.max(86, floor - top - 30), n = claimed.length;
-    const span = Math.min(w * 0.8, 1040), gap = span / n, bw = Math.min(gap * 0.44, 74);
+    const floor = h - 140, top = cta.getBoundingClientRect().bottom - canvas.getBoundingClientRect().top + 30;
+    const maxH = Math.max(120, floor - top - 26), n = claimed.length;
+    const span = Math.min(w * 0.9, 1180), gap = span / n, bw = Math.min(gap * 0.58, 110); // wide, tall blocks: the drawing is the picture
     const intro = reduced ? 1 : 1 - Math.pow(1 - Math.min(1, grow * 1.15), 3);
     const turn = reduced ? 0 : (now / 1000) * (Math.PI * 2 / 28); // a slow, endless turn: one full revolution every 28 seconds
     const spin = reduced ? 0 : Math.min(scrollY, 900) / 900 * 0.9; // the drawing turns as the page scrolls away
@@ -217,7 +217,7 @@ if (canvas) {
       if (ease > 0.95) {
         const pct = Math.round((claimed[i] / backed[i] - 1) * 100), small = pct < 10;
         const [tx, ty] = P(px, hc, 0), fade = Math.min(1, (ease - 0.95) / 0.05);
-        const size = last ? Math.min(34, w * 0.045) : Math.min(19, Math.max(12, w * 0.024));
+        const size = last ? Math.min(28, Math.max(16, w * 0.032)) : Math.min(16, Math.max(11, w * 0.017));
         ctx.save(); ctx.textAlign = "center"; ctx.textBaseline = "bottom"; ctx.globalAlpha = fade * (last ? 1 : 0.9);
         ctx.fillStyle = small ? ink2 : alert; ctx.shadowColor = small ? "transparent" : alert; ctx.shadowBlur = last ? 22 : 10;
         ctx.font = `800 ${Math.round(size)}px ${token("--font-display")}`; ctx.fillText(`+${pct}%`, tx, ty - (last ? 14 : 9)); ctx.restore();

@@ -113,10 +113,10 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
 .hero__stage { position: absolute; inset: 0; z-index: -2; }
 .hero__stage canvas { width: 100%; height: 100%; }
 .hero__veil { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 46% 42% at var(--mx) var(--my), color-mix(in oklab, var(--brass) 13%, transparent), transparent 70%); }
-.hero h1 { font-size: var(--t-hero); max-width: 11ch; background: linear-gradient(180deg, var(--ink) 30%, color-mix(in oklab, var(--ink) 78%, var(--brass)) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero h1 { font-size: clamp(2.5rem, 6.2vw, 6rem); max-width: 14ch; background: linear-gradient(180deg, var(--ink) 30%, color-mix(in oklab, var(--ink) 78%, var(--brass)) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 /* the word that matters takes the chart's blue: blue means backed */
 .hero__accent { background: linear-gradient(100deg, var(--tower-hi) 0%, var(--tower) 55%, oklch(70% 0.13 240) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 22px color-mix(in oklab, var(--tower) 45%, transparent)); }
-.hero > p:not(.hero__note) { margin: var(--s-5) auto 0; max-width: 44ch; color: var(--ink-2); font-size: var(--t-lead); }
+.hero > p:not(.hero__note) { margin: var(--s-4) auto 0; max-width: 44ch; color: var(--ink-2); font-size: clamp(1rem, 0.4vw + 0.9rem, 1.2rem); }
 .hero .actions { margin-top: var(--s-6); display: flex; flex-wrap: wrap; gap: var(--s-3); justify-content: center; }
 .hero .hero__note { position: absolute; left: var(--gutter); right: var(--gutter); bottom: var(--s-5); margin: 0 auto; max-width: 64ch; text-align: center; color: var(--muted); font-size: var(--t-sm); }
 .js .hero h1, .js .hero > p, .js .hero .actions { animation: rise 1100ms var(--ease) both; }
