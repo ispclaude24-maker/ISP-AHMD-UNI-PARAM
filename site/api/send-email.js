@@ -26,7 +26,7 @@ module.exports = async function handler(req, res) {
   const key = `${user.id}:${new Date().toISOString().slice(0, 10)}`;
   if ((sentToday.get(key) || 0) >= DAILY_LIMIT) return fail(429, "daily sending limit reached");
 
-  const { to, subject, body } = req.body || {};
+  const { to, subject, body, run_id, supplier_gstin } = req.body || {};
   if (typeof to !== "string" || !/^[^@\s,;<>]+@[^@\s,;<>]+\.[^@\s,;<>]+$/.test(to)) return fail(400, "one valid recipient address is required");
   if (typeof subject !== "string" || !subject.trim() || subject.length > 200 || /[\r\n]/.test(subject)) return fail(400, "subject is missing or too long");
   if (typeof body !== "string" || !body.trim() || body.length > 6000) return fail(400, "message is missing or too long");
@@ -42,7 +42,17 @@ module.exports = async function handler(req, res) {
       text: `${body}\n\n--\nSent through LedgerLens on behalf of ${user.email}.`,
     }),
   });
-  if (!out.ok) return fail(502, "the mail provider rejected the message");
+  // Keep a record in the user's own account (row-level security limits it to them). A logging failure never blocks the send.
+  const log = async (status, extra) => {
+    try {
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/sent_emails`, { method: "POST", headers: { apikey: SUPABASE_ANON_KEY, authorization: `Bearer ${token}`, "content-type": "application/json" },
+        body: JSON.stringify({ run_id: /^[0-9a-f-]{36}$/i.test(run_id || "") ? run_id : null, supplier_gstin: typeof supplier_gstin === "string" ? supplier_gstin.slice(0, 15) : null, to_email: to, subject, body, status, ...extra }) });
+      return r.ok;
+    } catch { return false; }
+  };
+  if (!out.ok) { await log("failed", { error: `provider answered ${out.status}` }); return fail(502, "the mail provider rejected the message"); }
+  const sent = await out.json().catch(() => ({}));
+  const logged = await log("sent", { provider_id: sent.id || null });
   sentToday.set(key, (sentToday.get(key) || 0) + 1);
-  return res.status(200).json({ ok: true });
+  return res.status(200).json({ ok: true, logged });
 }

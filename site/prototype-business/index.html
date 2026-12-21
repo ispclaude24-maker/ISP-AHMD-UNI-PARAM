@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LedgerLens – ITC reconciliation (business side)</title>
-<link rel="icon" href="../site/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="../img/logo.svg" type="image/svg+xml">
 <style>
 *{box-sizing:border-box}
 :root{--ink:#1F1F1F;--soft:#5E5E5E;--line:#D9D9D9;--bg:#F2F2F2;--panel:#FFFFFF;--dark:#2B2B2B;--tint:#F0F0F0;--warn:#8A5A00;--bad:#9B1C1C;--good:#1E6B3A}
@@ -966,6 +966,16 @@ function takeFile(kind, file){
 
 /* ---------- events ---------- */
 
+/* ---------- saving each run to the signed-in user's account (Supabase, owner-only) ---------- */
+async function saveRun(){
+  if (!window.LL_db || !S.run) return;
+  const st = stats(), co = COMPANY && S.g2b && COMPANY.gstin === S.g2b.gstin ? COMPANY.name : null;
+  const rows = S.run.rows.slice(0, 5000).map(r => { const x = r.b || r.t; return [r.status, supG(r), x.inv, isNaN(x.ms) ? null : new Date(x.ms).toISOString().slice(0, 10), r.b ? r.b.taxable : null, r.b ? r.b.tax : null, r.t ? r.t.taxable : null, r.t ? r.t.tax : null]; });
+  const saved = await window.LL_db("reconciliation_runs", { company_name:co, company_gstin:S.g2b ? S.g2b.gstin : null, period:S.period, books_count:S.run.books, g2b_count:S.run.g2b,
+    summary:{ counts:st.c, claim:Math.round(st.claim), risk:Math.round(st.risk), suppliers_to_chase:st.sups, columns:["status","gstin","invoice","date","books_taxable","books_tax","2b_taxable","2b_tax"] }, rows });
+  if (saved && saved.id){ S.runId = saved.id; toast("Run saved to your account."); }
+}
+
 /* ---------- sending supplier emails (needs sign-in and /api/send-email; otherwise approvals are only logged) ---------- */
 const hhmm = () => new Date().toLocaleTimeString("en-IN", { hour:"2-digit", minute:"2-digit" });
 async function sendSupplierMail(s){
@@ -974,7 +984,7 @@ async function sendSupplierMail(s){
   const token = window.LL_getToken ? await window.LL_getToken() : null;
   if (!token) return { ok:false, soft:true, why:"sign in to send for real" };
   try {
-    const r = await fetch("/api/send-email", { method:"POST", headers:{ "content-type":"application/json", authorization:"Bearer " + token }, body:JSON.stringify({ to:s.email, subject:d.subj, body }) });
+    const r = await fetch("/api/send-email", { method:"POST", headers:{ "content-type":"application/json", authorization:"Bearer " + token }, body:JSON.stringify({ to:s.email, subject:d.subj, body, run_id:S.runId || null, supplier_gstin:s.g }) });
     const j = await r.json().catch(() => ({}));
     if (r.ok) return { ok:true };
     return { ok:false, soft:r.status === 503 || r.status === 404, why:j.error || ("the mail service answered " + r.status) };
@@ -1005,7 +1015,7 @@ document.addEventListener("click", e => {
   const a = el.dataset.act;
   if (a === "sample"){ loadSample(); S.run = null; render(); toast("Sample files loaded. Check the results, then run."); }
   else if (a === "dl-sample"){ const SAMPLE = sampleFor(S.demo); download("purchase_register_nov.csv", SAMPLE.csv, "text/csv"); setTimeout(() => download("GSTR2B_" + COMPANY.gstin + "_112026.json", SAMPLE.json, "application/json"), 300); }
-  else if (a === "run"){ if (!canRun()) return; S.run = reconcile(); S.decisions = {}; S.mail = {}; S.mailNote = {}; S.approval = null; S.answer = null; go("reconcile"); }
+  else if (a === "run"){ if (!canRun()) return; S.run = reconcile(); S.decisions = {}; S.mail = {}; S.mailNote = {}; S.approval = null; S.answer = null; S.runId = null; go("reconcile"); saveRun(); }
   else if (a === "rerun"){ S.run = reconcile(); render(); toast("Re-ran with the current rules. Your decisions were kept."); }
   else if (a === "more"){ S.shown += 50; render(); }
   else if (a === "xls" || a === "xls-report"){
@@ -1048,6 +1058,15 @@ render();
 <script type="module">
   // Gives the page the signed-in user's access token (from the shared Supabase client) so it can call /api/send-email.
   import { getClient } from "../js/auth.js";
+  import { SUPABASE_URL, SUPABASE_ANON_KEY } from "../js/config.js";
+  window.LL_db = async (table, row) => {
+    const c = await getClient(); if (!c) return null;
+    const { data } = await c.auth.getSession(); if (!data.session) return null;
+    try {
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, { method: "POST", headers: { apikey: SUPABASE_ANON_KEY, authorization: `Bearer ${data.session.access_token}`, "content-type": "application/json", prefer: "return=representation" }, body: JSON.stringify(row) });
+      return r.ok ? (await r.json())[0] : null;
+    } catch { return null; }
+  };
   window.LL_getToken = async () => { const c = await getClient(); if (!c) return null; const { data } = await c.auth.getSession(); return data.session ? data.session.access_token : null; };
 </script>
 </body>
