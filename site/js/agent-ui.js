@@ -159,7 +159,7 @@ $("recon-csv")?.addEventListener("click", () => {
 
 // ------------------------------------------------------------- supplier emails
 // For each supplier whose invoices GSTR-2B does not back: a Polite, Firm or Last warning draft the person can edit.
-// Nothing is sent from the site. "open in my email app" hands the draft to the person's own mail program.
+// "send email now" sends through /api/send-email (signed-in users). "open in my email app" hands the draft to the person's own mail program.
 
 const mail = { queue: [], sel: null, tone: {}, to: {}, edits: {}, done: {}, preset: {} };
 const inrText = (n) => "Rs " + Math.round(n).toLocaleString("en-IN");
@@ -206,6 +206,23 @@ const mailReady = () => {
   if (!isEmail(to)) { $("mail-to").setAttribute("aria-invalid", "true"); $("mail-to").focus(); mailSay("Add a valid email address in To first.", true); return null; }
   return to;
 };
+$("mail-send")?.addEventListener("click", async () => {
+  const to = mailReady(); if (!to) return;
+  const btn = $("mail-send"); btn.disabled = true;
+  try {
+    const client = await getClient();
+    const { data } = client ? await client.auth.getSession() : { data: {} };
+    const token = data?.session?.access_token;
+    if (!token) { mailSay("Sign in first, then you can send the email from here. Or use “open in my email app”.", true); return; }
+    const r = await fetch("/api/send-email", { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
+      body: JSON.stringify({ to, subject: $("mail-subject").value, body: $("mail-body").value }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { mailSay(`Not sent: ${j.error || "the mail service answered " + r.status}.`, true); return; }
+    if (mail.sel) mail.done[mail.sel] = true;
+    renderMail(); mailSay(`Sent to ${to}. Replies go to the address you are signed in with.`);
+  } catch { mailSay("Not sent: could not reach the mail service.", true); }
+  finally { btn.disabled = false; }
+});
 $("mail-open")?.addEventListener("click", () => {
   const to = mailReady(); if (!to) return;
   window.location.href = mailtoUrl(to, $("mail-subject").value, $("mail-body").value);

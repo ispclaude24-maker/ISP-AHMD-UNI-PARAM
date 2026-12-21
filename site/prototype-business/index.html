@@ -850,7 +850,7 @@ function vSuppliers(want){
         <span class="small">${x.rows.length} invoice${x.rows.length > 1 ? "s" : ""} · ${LABEL[x.type].toLowerCase().replace("gstin","GSTIN").replace("2b","2B")} · ${S.tone[x.g] || x.auto}${S.mail[x.g] ? ` · <b>${S.mail[x.g]}</b>` : ""}</span><br><span class="small">${esc(x.g)}</span></button>`).join("")}</div>
     <div class="card"><p class="lbl">Draft email ${num_(2)}</p>
       <div class="tones">Tone ${["Polite","Firm","Last warning"].map(t => `<button data-tone="${t}" aria-pressed="${tone === t}">${t}</button>`).join("")}</div>
-      <div class="mrow"><span class="k">To</span>${s.email ? `<span>${esc(s.email)}</span>` : `<span><span class="er">No email on file for ${esc(s.g)}.</span> <input type="email" id="addmail" placeholder="Add supplier email" style="max-width:320px;margin-top:6px"> <button class="btn small" data-act="addmail">Save</button></span>`}</div>
+      <div class="mrow"><span class="k">To</span>${s.email ? `<span>${esc(s.email)} ${done ? "" : `<button class="btn small" data-act="changemail">Change</button>`}</span>` : `<span><span class="er">No email on file for ${esc(s.g)}.</span> <input type="email" id="addmail" placeholder="Add supplier email" style="max-width:320px;margin-top:6px"> <button class="btn small" data-act="addmail">Save</button></span>`}</div>
       <div class="mrow"><span class="k">Subject</span><span>${esc(d.subj)}</span></div>
       ${S.editing === s.g ? `<textarea id="bodyedit" aria-label="Email text">${esc(body)}</textarea>` : `<div class="body">${esc(body)}</div>`}
       <div class="why">${num_(3)}<span>Why ${esc(tone)}: ${tone === s.auto ? esc(s.why) : "you chose this tone instead of the agent’s " + esc(s.auto) + " (" + esc(s.why) + ")"}</span></div>
@@ -859,6 +859,7 @@ function vSuppliers(want){
         <button class="btn" data-act="skip">Skip</button>
         ${S.editing === s.g ? `<button class="btn" data-act="save-edit">Save text</button>` : `<button class="btn" data-act="edit">Edit</button>`}
         <button class="btn dark" data-act="approve"${s.email ? "" : " disabled title=\"Add an email first\""}>Approve &amp; send</button>`}</div>
+      ${done ? "" : `<p class="small" style="text-align:right">To really send: <a href="../club/login.html" target="_top">sign in</a> first, and use <b>Change</b> to enter your own address. Sample .example addresses are never sent.</p>`}
       ${done && done.startsWith("Sent") ? `<p class="small" style="text-align:right">Sent to ${esc(s.email)}. Replies go to the address you are signed in with.</p>` : ""}${done && done.startsWith("Approved") ? `<p class="small" style="text-align:right">Approved but not sent: ${esc(S.mailNote[s.g] || "email sending is not connected")}.</p>` : ""}</div></div>`;
 }
 
@@ -1018,6 +1019,7 @@ document.addEventListener("click", e => {
   else if (a === "undo"){ delete S.mail[curSup]; render(); }
   else if (a === "edit"){ S.editing = curSup; render(); }
   else if (a === "save-edit"){ const s = supplierQueue().find(x => x.g === curSup); S.edits[curSup + "|" + (S.tone[curSup] || s.auto)] = $("#bodyedit").value; S.editing = null; render(); }
+  else if (a === "changemail"){ const s = supplierQueue().find(x => x.g === curSup); const v = (prompt("Send this email to which address?", s ? s.email : "") || "").trim(); if (!v) return; if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){ toast("That doesn’t look like an email address."); return; } S.emails[curSup] = v; render(); }
   else if (a === "addmail"){ const v = $("#addmail").value.trim(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){ toast("That doesn’t look like an email address."); return; } S.emails[curSup] = v; render(); }
   else if (a === "approve-report"){ if (!(S.reviewer.trim() && S.agreed)) return; const at = new Date().toLocaleString("en-IN"); S.approval = { by:S.reviewer.trim(), at, log:[`Approved by ${S.reviewer.trim()} at ${at}`] }; render(); toast("Report approved. Downloads unlocked."); }
   else if (a === "unapprove"){ S.approval = null; render(); }
