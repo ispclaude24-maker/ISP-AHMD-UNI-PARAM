@@ -31,19 +31,19 @@
   <div class="page__head">
     <h1 class="display">business view</h1>
     <p>Reconcile your purchase register against GSTR-2B, then review the email to each supplier before it goes.</p>
-    <div class="actions" style="margin-top:var(--s-5)"><a class="btn btn--solid" id="full" href="../../prototype-business/index.html">open full screen</a><a class="btn" href="lender.html">lender view</a></div>
+    <div class="actions" style="margin-top:var(--s-5)"><a class="btn btn--solid" id="full" href="../prototype-business/index.html">open full screen</a><a class="btn" href="lender.html">lender view</a></div>
   </div>
 
-  <div class="note" role="note"><b>supplier emails</b><p>For every mismatch the agent drafts an email to the supplier. Press “use sample files”, then “run reconciliation”, then open step 3, Suppliers. There you pick Polite, Firm or Last warning, read the email, edit it, add a missing address and approve it. In this prototype approved emails are logged, never sent. The “run it” page has the same three tones for any files you add.</p></div>
+  <div class="note" role="note"><b>supplier emails</b><p>For every mismatch the agent drafts an email to the supplier. Press “use sample files”, then “run reconciliation”, then open step 3, Suppliers. There you pick Polite, Firm or Last warning, read the email, edit it, add a missing address and approve it. When you are signed in and email sending is set up on the server, approving sends the email for real; otherwise it is only logged. The “run it” page has the same three tones for any files you add.</p></div>
 
   <div class="chips" role="group" aria-label="Pick a sample company">
-    <button type="button" class="chip" data-frame-src="../../prototype-business/index.html?demo=clean" aria-pressed="true">Navrang Textiles, a calm month</button>
-    <button type="button" class="chip" data-frame-src="../../prototype-business/index.html?demo=trap" aria-pressed="false">Sabarmati Foods, name traps</button>
-    <button type="button" class="chip" data-frame-src="../../prototype-business/index.html?demo=late" aria-pressed="false">Kutch Engineering, a supplier always late</button>
-    <button type="button" class="chip" data-frame-src="../../prototype-business/index.html?demo=inter" aria-pressed="false">Rajkot Auto Components, interstate</button>
-    <button type="button" class="chip" data-frame-src="../../prototype-business/index.html" aria-pressed="false">Shah Industries, 369 invoices</button>
+    <button type="button" class="chip" data-frame-src="../prototype-business/index.html?demo=clean" aria-pressed="true">Navrang Textiles, a calm month</button>
+    <button type="button" class="chip" data-frame-src="../prototype-business/index.html?demo=trap" aria-pressed="false">Sabarmati Foods, name traps</button>
+    <button type="button" class="chip" data-frame-src="../prototype-business/index.html?demo=late" aria-pressed="false">Kutch Engineering, a supplier always late</button>
+    <button type="button" class="chip" data-frame-src="../prototype-business/index.html?demo=inter" aria-pressed="false">Rajkot Auto Components, interstate</button>
+    <button type="button" class="chip" data-frame-src="../prototype-business/index.html" aria-pressed="false">Shah Industries, 369 invoices</button>
   </div>
-  <div class="frame"><iframe id="biz" src="../../prototype-business/index.html?demo=clean" title="LedgerLens business version" loading="lazy"></iframe></div>
+  <div class="frame"><iframe id="biz" src="../prototype-business/index.html?demo=clean" title="LedgerLens business version" loading="lazy"></iframe></div>
 
   <section class="section-gap" aria-labelledby="files-h">
     <h2 id="files-h" class="display" style="font-size:var(--t-title)">test it with real files</h2>
