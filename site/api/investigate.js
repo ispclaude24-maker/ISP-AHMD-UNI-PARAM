@@ -1,7 +1,7 @@
 // Vercel serverless function: the "get Claude's answer now" button posts the agent's evidence here.
 // It checks the visitor is signed in, adds the fixed instructions, asks Claude and returns the answer text.
 // The API key lives only in a server environment variable. Never in the browser or the repository.
-// Providers are tried in this order: Claude (ANTHROPIC_API_KEY), Groq (GROQ_API_KEY, GROQ_API_KEY_2), Gemini (GEMINI_API_KEY).
+// Providers are tried in this order: Claude (ANTHROPIC_API_KEY), Groq (GROQ_API_KEY, GROQ_API_KEY_2), Gemini (GEMINI_API_KEY, GEMINI_API_KEY_2).
 // A provider that is busy, too small for the case or refused is skipped and the next one is tried.
 const agent = require("./_agent.json");
 
@@ -54,8 +54,8 @@ module.exports = async function handler(req, res) {
 
   const key = process.env.ANTHROPIC_API_KEY;
   const groqKeys = [process.env.GROQ_API_KEY, process.env.GROQ_API_KEY_2].filter(Boolean);
-  const geminiKey = process.env.GEMINI_API_KEY;
-  if (!key && !groqKeys.length && !geminiKey) return res.status(503).json({ error: "not_configured", message: "Instant answers are not switched on yet. Use the free paste steps." });
+  const geminiKeys = [process.env.GEMINI_API_KEY, process.env.GEMINI_API_KEY_2].filter(Boolean);
+  if (!key && !groqKeys.length && !geminiKeys.length) return res.status(503).json({ error: "not_configured", message: "Instant answers are not switched on yet. Use the free paste steps." });
 
   let user = null;
   if (REQUIRE_SIGNIN) {
@@ -99,9 +99,9 @@ module.exports = async function handler(req, res) {
       if (c?.finish_reason === "length") return { status: 200, fail: "cut_off" };
       return { status: 200, text: c?.message?.content || "", model: d?.model || GROQ_MODEL };
     };
-    const gemini = async () => {
+    const gemini = (gk) => async () => {
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`, { method: "POST", signal: ctl.signal,
-        headers: { "content-type": "application/json", "x-goog-api-key": geminiKey },
+        headers: { "content-type": "application/json", "x-goog-api-key": gk },
         body: JSON.stringify({ systemInstruction: { parts: [{ text: agent.system }] }, contents: [{ role: "user", parts: [{ text: user_message }] }],
           generationConfig: { maxOutputTokens: 8000, temperature: 0, responseMimeType: "application/json" } }) });
       const d = await r.json().catch(() => null);
@@ -113,7 +113,7 @@ module.exports = async function handler(req, res) {
     const chain = [
       ...(key ? [["claude", claude]] : []),
       ...groqKeys.map((gk, i) => [`groq${i + 1}`, groq(gk)]),
-      ...(geminiKey ? [["gemini", gemini]] : []),
+      ...geminiKeys.map((gk, i) => [`gemini${i + 1}`, gemini(gk)]),
     ];
     let last = { status: 502 };
     for (const [name, ask] of chain) {
