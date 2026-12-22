@@ -6,58 +6,29 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 document.documentElement.classList.add("js");
 
-// the moving backdrop: a fixed layer behind every page, built from the stuff of GST work.
-// Columns of ledger entries (invoice numbers, GSTINs, rupee amounts, matched and unmatched marks) roll past at different depths,
-// a "GSTR-2B matched" seal turns, a ruled ledger floor runs toward you and two glows drift, all driven by scrolling.
+// one soft, still glow behind every page
 const backdrop = document.createElement("div");
 backdrop.className = "backdrop"; backdrop.setAttribute("aria-hidden", "true");
-let seed = 2026; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-const pick = (a) => a[Math.floor(rnd() * a.length)];
-const digits = (n) => Array.from({ length: n }, () => Math.floor(rnd() * 10)).join("");
-const letters = (n) => Array.from({ length: n }, () => "ABCDEFGHJKLMNPQRSTUVWXYZ"[Math.floor(rnd() * 24)]).join("");
-const rupees = () => "₹" + Math.round(800 + rnd() * rnd() * 480000).toLocaleString("en-IN") + ".00";
-const gstin = () => pick(["24", "27", "29", "33", "07", "09"]) + letters(5) + digits(4) + letters(1) + "1Z" + pick(["K", "5", "Y", "N", "Q", "G"]);
-const inv = () => "INV/26-27/" + digits(4);
-const mark = () => { const r = rnd(); return r < 0.62 ? '<b class="ok">✓ matched</b>' : r < 0.84 ? '<b class="warn">• in 2B next month</b>' : '<b class="bad">✗ not in 2B</b>'; };
-const kinds = [
-  () => `${inv()}   ${rupees().padStart(13)}   ${mark()}`,
-  () => `${gstin()}   ${rupees().padStart(13)}`,
-  () => `${pick(["CGST 9%", "SGST 9%", "IGST 18%", "CGST 6%", "SGST 6%", "IGST 12%"])}   ${rupees().padStart(12)}`,
-  () => `${pick(["HSN 5208", "HSN 3204", "HSN 8708", "HSN 1904", "SAC 9983", "HSN 7318"])}  ${pick(["GSTR-3B", "GSTR-2B", "GSTR-1"])}  ${pick(["Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar"])}-26`,
-  () => `ITC claimed ${rupees().padStart(13)}   backed ${rupees().padStart(13)}`,
-  () => `e-way bill ${digits(12)}   ${mark()}`,
-];
-const roll = (rows) => { const lines = Array.from({ length: rows }, () => pick(kinds)()).join("\n"); return lines + "\n" + lines; };
-// columns: left edge, text size, opacity, speed (negative rolls up) — near columns are bigger, fainter and faster
-const cols = [[2, 12, 0.12, -0.35], [19, 14, 0.08, 0.55], [38, 11, 0.13, -0.25], [55, 17, 0.06, 0.8], [72, 12, 0.11, -0.45], [86, 13, 0.08, 0.4]];
-const ring = "GSTR-2B MATCHED · ITC VERIFIED · GSTIN CHECKED · E-WAY BILL ON FILE · ";
-backdrop.innerHTML =
-  '<i class="bd__orb bd__orb--a"></i><i class="bd__orb bd__orb--b"></i><i class="bd__orb bd__orb--c"></i><i class="bd__grid"></i>' +
-  cols.map(([x, size, o], i) => `<div class="bd__col${i % 2 ? " bd__col--far" : ""}" style="--x:${x}%;--size:${size}px;--o:${o}"><pre class="bd__roll">${roll(46)}</pre></div>`).join("") +
-  `<svg class="bd__seal" viewBox="0 0 400 400"><defs><path id="bd-ring" d="M200,200 m-160,0 a160,160 0 1,1 320,0 a160,160 0 1,1 -320,0"/></defs>` +
-  `<circle cx="200" cy="200" r="182" class="bd__seal-line"/><circle cx="200" cy="200" r="136" class="bd__seal-line"/><circle cx="200" cy="200" r="128" class="bd__seal-dash"/>` +
-  `<text class="bd__seal-text"><textPath href="#bd-ring" textLength="1000">${ring}${ring}</textPath></text>` +
-  `<text x="200" y="232" text-anchor="middle" class="bd__seal-rupee">₹</text></svg>`;
 document.body.prepend(backdrop);
-const rolls = [...backdrop.querySelectorAll(".bd__roll")], halves = [];
-addEventListener("resize", () => (halves.length = 0));
-const moveBackdrop = () => {
-  const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  backdrop.style.setProperty("--sp", scrollY.toFixed(1));
-  backdrop.style.setProperty("--sy", Math.min(1, scrollY / max).toFixed(4));
-  backdrop.style.setProperty("--gy", ((scrollY * 0.9) % 60).toFixed(1));
-  rolls.forEach((r, i) => {
-    const half = halves[i] || (halves[i] = r.scrollHeight / 2) || 1, speed = cols[i][3];
-    let y = (scrollY * speed) % half; if (y > 0) y -= half;   // loops seamlessly: the content is written twice
-    r.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
-  });
-};
-if (!reduced) {
-  let bdRaf = 0;
-  addEventListener("scroll", () => { if (!bdRaf) bdRaf = requestAnimationFrame(() => { bdRaf = 0; moveBackdrop(); }); }, { passive: true });
-  addEventListener("resize", moveBackdrop);
+
+// phones: the links fold behind a menu button (without this script they stay visible as a scrolling row)
+const menuBar = document.querySelector(".bar"), nav = menuBar?.querySelector(".links");
+if (nav) {
+  nav.id = "site-links";
+  const toggle = document.createElement("button");
+  toggle.type = "button"; toggle.className = "menu"; toggle.innerHTML = "<i></i><i></i>";
+  toggle.setAttribute("aria-controls", nav.id);
+  const setOpen = (open) => {
+    menuBar.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+  setOpen(false);
+  nav.before(toggle);
+  toggle.addEventListener("click", () => setOpen(!menuBar.classList.contains("is-open")));
+  nav.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && menuBar.classList.contains("is-open")) { setOpen(false); toggle.focus(); } });
 }
-moveBackdrop();
 
 // the bar gets a backdrop once the page moves; a brass hairline shows how far down you are
 const bar = document.querySelector(".bar");
@@ -67,25 +38,6 @@ const onScroll = () => {
   if (progress) progress.style.transform = `scaleX(${Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight))})`;
 };
 addEventListener("scroll", onScroll, { passive: true }); onScroll();
-
-// scroll-linked motion: every section gets --p, its distance from the middle of the screen (-1 above, 0 centred, 1 below),
-// and the hero gets --hp, how far it has been scrolled away (0 to 1). The CSS turns these into parallax, tilt and scale.
-const scrubbed = [...document.querySelectorAll(".hero, .scene, .close")];
-let scrubRaf = 0;
-const scrub = () => {
-  scrubRaf = 0;
-  const vh = innerHeight;
-  for (const el of scrubbed) {
-    const r = el.getBoundingClientRect();
-    if (r.bottom < -vh || r.top > vh * 2) continue;
-    if (el.matches(".hero")) el.style.setProperty("--hp", Math.max(0, Math.min(1, -r.top / Math.max(1, r.height))).toFixed(3));
-    else el.style.setProperty("--p", Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh)).toFixed(3));
-  }
-};
-if (!reduced) {
-  addEventListener("scroll", () => { if (!scrubRaf) scrubRaf = requestAnimationFrame(scrub); }, { passive: true });
-  addEventListener("resize", scrub); scrub();
-}
 
 // headings arrive word by word, each rising out of a mask
 if (!reduced) document.querySelectorAll(".scene h2.display, .close h2").forEach((h) => {
@@ -109,7 +61,7 @@ function countUp(root, instant) {
     requestAnimationFrame(step);
   });
   root.querySelectorAll("[data-count]").forEach((el) => {
-    const to = Number(el.dataset.count), fmt = (n) => "Rs " + Math.round(n).toLocaleString("en-IN");
+    const to = Number(el.dataset.count), fmt = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
     if (instant) { el.textContent = fmt(to); return; }
     const t0 = performance.now(), dur = 1500;
     const step = (now) => { const k = Math.min((now - t0) / dur, 1), e = 1 - Math.pow(1 - k, 4); el.textContent = fmt(to * e); if (k < 1) requestAnimationFrame(step); };
@@ -126,140 +78,161 @@ buttons.forEach((b) => b.addEventListener("click", () => {
 }));
 buttons[0]?.setAttribute("aria-expanded", "true");
 
-// the hero: six months of one sample borrower. Outline: credit claimed. Solid blue: what GSTR-2B backs.
-// Magenta hatching between them is the part nobody can vouch for.
+// the hero: six months of one sample borrower. Gold: what GSTR-2B backs. Red hatching: claimed, but backed by nobody.
 const canvas = document.getElementById("stage");
 if (canvas) {
-  const hero = canvas.closest(".hero"), cta = hero.querySelector(".actions");
   const ctx = canvas.getContext("2d");
-  const months = ["Oct", "Nov", "Dec", "Jan", "Feb", "Mar"];
   const claimed = [405, 418, 520, 640, 730, 855], backed = [398, 410, 425, 432, 438, 441];
-  const max = Math.max(...claimed);
-  let w = 0, h = 0, dpr = 1, grow = reduced ? 1 : 0, mx = 0, mxTarget = 0, raf = 0, visible = true, hatch = null;
+  const max = Math.max(...claimed), n = claimed.length;
+  const YAW = 0.46, SWING = 0.16, PITCH = 0.25, TURN = 32;   // one full turn every 32 seconds; the layout fits every angle
+  let w = 0, h = 0, grow = reduced ? 1 : 0, mx = 0, mxTarget = 0, raf = 0, turn = 0, before = 0, visible = true, hatch = null;
+
+  function draw() {
+    if (!w || !h) return;
+    ctx.clearRect(0, 0, w, h);
+    const gold = token("--brass"), goldHi = token("--brass-hi"), goldDeep = token("--brass-deep"), alert = token("--alert"), ink2 = token("--ink-2");
+    const span = Math.min(w * 0.96, 760), gap = span / n, bw = gap * 0.56;
+    const rise = (span / 2) * PITCH;                                  // the furthest the row can climb, seen end on
+    const floor = h - rise - 8, maxH = Math.max(60, floor - rise - 52);
+    const yaw = YAW + turn + mx * SWING, ca = Math.cos(yaw), sa = Math.sin(yaw);
+    const P = (x, y, z) => [w / 2 + x * ca + z * sa, floor + (-x * sa + z * ca) * PITCH - y];
+    const path = (pts) => { ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(...p) : ctx.moveTo(...p))); ctx.closePath(); };
+    // the walls facing the viewer, each with how much light it catches (from the right), so shading glides as the row turns
+    const walls = (px, y0, y1) => {
+      const a = px - bw / 2, b = px + bw / 2, r = bw / 2;
+      return [[0, 1, a, r, b, r], [1, 0, b, r, b, -r], [0, -1, b, -r, a, -r], [-1, 0, a, -r, a, r]]
+        .filter(([nx, nz]) => -nx * sa + nz * ca > 0.001)
+        .map(([nx, nz, x0, z0, x1, z1]) => ({ lit: 0.5 + 0.5 * (nx * ca + nz * sa), pts: [P(x0, y0, z0), P(x1, y0, z1), P(x1, y1, z1), P(x0, y1, z0)] }));
+    };
+    const lid = (px, y) => { const a = px - bw / 2, b = px + bw / 2, r = bw / 2; return [P(a, y, r), P(b, y, r), P(b, y, -r), P(a, y, -r)]; };
+    const labels = [];
+    const order = [...Array(n).keys()]; if (sa > 0) order.reverse();   // back to front
+    for (const i of order) {
+      const ease = Math.max(0, Math.min(1, grow * 1.5 - i * 0.1)), e = 1 - Math.pow(1 - ease, 4);
+      const hc = (claimed[i] / max) * maxH * e, hb = (backed[i] / max) * maxH * e, px = (i - (n - 1) / 2) * gap, last = i === n - 1;
+      for (const { lit, pts } of walls(px, 0, hb)) {
+        ctx.globalAlpha = 1; ctx.fillStyle = goldDeep; path(pts); ctx.fill();
+        const g = ctx.createLinearGradient(0, pts[2][1], 0, pts[0][1]); g.addColorStop(0, gold); g.addColorStop(1, goldDeep);
+        ctx.globalAlpha = lit; ctx.fillStyle = g; ctx.fill();
+      }
+      ctx.globalAlpha = 1; ctx.fillStyle = goldHi; path(lid(px, hb)); ctx.fill();
+      if (hc > hb + 1) {
+        ctx.strokeStyle = alert; ctx.lineWidth = 1; ctx.lineJoin = "round";
+        for (const { lit, pts } of walls(px, hb, hc)) {
+          path(pts);
+          ctx.globalAlpha = 0.18; ctx.fillStyle = alert; ctx.fill();
+          ctx.globalAlpha = lit * (last ? 0.75 : 0.5); ctx.fillStyle = hatch; ctx.fill();
+          ctx.globalAlpha = last ? 1 : 0.7; ctx.stroke();
+        }
+        path(lid(px, hc)); ctx.globalAlpha = 0.34; ctx.fillStyle = alert; ctx.fill(); ctx.globalAlpha = last ? 1 : 0.7; ctx.stroke();
+      }
+      labels.push({ i, last, ease, head: P(px, hc, 0) });
+    }
+    // seen end on, the towers line up behind each other: the smaller figures fade out there and only the headline one stays
+    const side = w < 300 ? 0 : Math.max(0, Math.min(1, (Math.abs(ca) - 0.55) / 0.2));   // too narrow for six figures: headline only
+    ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+    for (const { i, last, ease, head } of labels) {
+      const pct = Math.round((claimed[i] / backed[i] - 1) * 100);
+      ctx.globalAlpha = Math.max(0, (ease - 0.8) / 0.2) * (last ? 1 : side);
+      ctx.fillStyle = last ? alert : ink2;
+      ctx.font = last ? `800 ${Math.round(Math.min(34, Math.max(26, w * 0.055)))}px ${token("--font-display")}` : `500 14px ${token("--font-body")}`;
+      const half = ctx.measureText(`+${pct}%`).width / 2 + 2;            // never past the edge of the drawing
+      ctx.fillText(`+${pct}%`, Math.max(half, Math.min(w - half, head[0])), head[1] - bw * PITCH * 0.7 - 8);
+    }
+    ctx.globalAlpha = 1;
+  }
   const resize = () => {
-    dpr = Math.min(devicePixelRatio || 1, 2);
+    const dpr = Math.min(devicePixelRatio || 1, 2);
     w = canvas.clientWidth; h = canvas.clientHeight;
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const t = document.createElement("canvas"); t.width = t.height = 8;
-    const x = t.getContext("2d"); x.strokeStyle = token("--tower-alert"); x.globalAlpha = 0.85; x.lineWidth = 1.2;
-    x.beginPath(); x.moveTo(-2, 10); x.lineTo(10, -2); x.moveTo(-2, 6); x.lineTo(6, -2); x.moveTo(2, 10); x.lineTo(10, 2); x.stroke();
+    const x = t.getContext("2d"); x.strokeStyle = token("--alert"); x.lineWidth = 1.2;
+    x.beginPath(); x.moveTo(-2, 10); x.lineTo(10, -2); x.moveTo(-2, 2); x.lineTo(2, -2); x.moveTo(6, 10); x.lineTo(10, 6); x.stroke();
     hatch = ctx.createPattern(t, "repeat");
-    draw(performance.now());
+    draw();
   };
-  // Six prisms in a turning, lit space: pointer and scroll move the camera, never the data.
-  function draw(now) {
-    ctx.clearRect(0, 0, w, h);
-    const brass = token("--tower"), brassHi = token("--tower-hi"), brassDeep = token("--tower-deep"), ink = token("--ink"), line2 = token("--line-2"), ink2 = token("--ink-2"), alert = token("--tower-alert");
-    // the drawing lives below the buttons, never behind them
-    const floor = h - 140, top = cta.offsetTop + cta.offsetHeight + 30;
-    const maxH = Math.max(120, floor - top - 26), n = claimed.length;
-    const span = Math.min(w * 0.9, 1180), gap = span / n, bw = Math.min(gap * 0.58, 110); // wide, tall blocks: the drawing is the picture
-    const intro = reduced ? 1 : 1 - Math.pow(1 - Math.min(1, grow * 1.15), 3);
-    const turn = reduced ? 0 : (now / 1000) * (Math.PI * 2 / 28); // a slow, endless turn: one full revolution every 28 seconds
-    const spin = reduced ? 0 : Math.min(scrollY, 900) / 900 * 0.9; // the drawing turns as the page scrolls away
-    const yaw = 0.52 + mx * 0.5 + (1 - intro) * 0.75 + turn + spin;
-    const pitch = 0.36 - Math.min(scrollY, 600) / 600 * 0.14;
-    const ca = Math.cos(yaw), sa = Math.sin(yaw), cx = w / 2;
-    const P = (x, y, z) => { const X = x * ca + z * sa, Z = -x * sa + z * ca, k = 1 + Z * 0.00035; return [cx + X * k, floor + Z * pitch * k - y * k]; };
-    const prism = (px, y0, y1, ww) => {
-      const x0 = px - ww / 2, x1 = px + ww / 2, z0 = -ww / 2, z1 = ww / 2, f = [];
-      const quad = (id, nx, nz, pts) => { if (id === "top" || -nx * sa + nz * ca > 0) f.push({ id, pts: pts.map((p) => P(...p)) }); };
-      quad("front", 0, 1, [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]]);
-      quad("back", 0, -1, [[x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0]]); // seen once the drawing has turned past 90 degrees
-      quad("left", -1, 0, [[x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]]);
-      quad("right", 1, 0, [[x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1]]);
-      quad("top", 0, 0, [[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]]);
-      return f;
-    };
-    const path = (pts) => { ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath(); };
-    // floor: a quiet grid in the same perspective
-    ctx.save(); ctx.strokeStyle = line2; ctx.lineWidth = 1;
-    for (let j = -3; j <= 3; j++) { const a = P(-span / 2 - 50, 0, j * 70), b = P(span / 2 + 50, 0, j * 70); ctx.globalAlpha = 0.34 - Math.abs(j) * 0.07; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
-    for (let i = 0; i <= n; i++) { const x = (i - n / 2) * gap, a = P(x, 0, -210), b = P(x, 0, 210); ctx.globalAlpha = 0.2; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
-    ctx.restore();
-    ctx.font = `700 15px ${token("--font-body")}`; ctx.textAlign = "center"; ctx.textBaseline = "top";
-    const order = [...Array(n).keys()].sort((p, q) => (-(p - (n - 1) / 2) * gap * sa) - (-(q - (n - 1) / 2) * gap * sa));
-    for (const i of order) {
-      const ease = Math.max(0, Math.min(1, grow * 1.5 - i * 0.1)), e = 1 - Math.pow(1 - ease, 4);
-      const breathe = reduced ? 0 : Math.sin(now / 1900 + i * 0.9) * 0.01;
-      const hc = (claimed[i] / max) * maxH * e * (1 + breathe), hb = (backed[i] / max) * maxH * e * (1 + breathe);
-      const px = (i - (n - 1) / 2) * gap, last = i === n - 1;
-      // pool of light under each block
-      const [gx, gy] = P(px, 0, 0); ctx.save(); ctx.translate(gx, gy); ctx.scale(1, 0.32);
-      const pool = ctx.createRadialGradient(0, 0, 0, 0, 0, bw * 1.5); pool.addColorStop(0, brass); pool.addColorStop(1, "transparent");
-      ctx.globalAlpha = (last ? 0.3 : 0.18) * ease; ctx.fillStyle = pool; ctx.beginPath(); ctx.arc(0, 0, bw * 1.5, 0, 7); ctx.fill(); ctx.restore();
-      // backed: lit brass block, front brightest, sides falling into shade
-      const body = prism(px, 0, hb, bw);
-      for (const fc of body) {
-        const ys = fc.pts.map((p) => p[1]), yt = Math.min(...ys), yb = Math.max(...ys);
-        ctx.save();
-        if (fc.id === "front" || fc.id === "back") { const g = ctx.createLinearGradient(0, yt, 0, yb); g.addColorStop(0, brassHi); g.addColorStop(0.3, brass); g.addColorStop(1, brassDeep); ctx.fillStyle = g; ctx.shadowColor = brass; ctx.shadowBlur = last ? 34 : 18; }
-        else if (fc.id === "top") ctx.fillStyle = brassHi;
-        else if (fc.id === "left") { const g = ctx.createLinearGradient(0, yt, 0, yb); g.addColorStop(0, brass); g.addColorStop(1, brassDeep); ctx.fillStyle = g; }
-        else ctx.fillStyle = brassDeep;
-        path(fc.pts); ctx.fill(); ctx.restore();
-      }
-      // the unbacked part: red hatching on the face the viewer sees, tinted sides
-      if (hc > hb + 1) for (const fc of prism(px, hb, hc, bw)) {
-        ctx.save(); path(fc.pts);
-        if (fc.id === "front" || fc.id === "back") { ctx.globalAlpha = 0.14 + (last ? 0.08 : 0); ctx.fillStyle = alert; ctx.fill(); ctx.globalAlpha = 0.5 + (last ? 0.25 : 0); ctx.fillStyle = hatch; ctx.fill(); }
-        else { ctx.globalAlpha = fc.id === "top" ? 0.32 : 0.2; ctx.fillStyle = alert; ctx.fill(); }
-        ctx.restore();
-      }
-      // claimed: thin outline over the whole prism
-      ctx.save(); ctx.strokeStyle = ink; ctx.globalAlpha = last ? 0.9 : 0.5; ctx.lineWidth = 1; ctx.lineJoin = "round";
-      for (const fc of prism(px, 0, hc, bw)) { path(fc.pts); ctx.stroke(); }
-      ctx.restore();
-      // month, on the floor in front of its block
-      const [mxp, myp] = P(px, 0, bw / 2 + 14); ctx.fillStyle = ink2; ctx.globalAlpha = ease; ctx.fillText(months[i], mxp, myp); ctx.globalAlpha = 1;
-      // a callout on every month: how much more was claimed than GSTR-2B backs. The last month is the headline figure.
-      if (ease > 0.95) {
-        const pct = Math.round((claimed[i] / backed[i] - 1) * 100), small = pct < 10;
-        const [tx, ty] = P(px, hc, 0), fade = Math.min(1, (ease - 0.95) / 0.05);
-        const size = last ? Math.min(28, Math.max(16, w * 0.032)) : Math.min(16, Math.max(11, w * 0.017));
-        ctx.save(); ctx.textAlign = "center"; ctx.textBaseline = "bottom"; ctx.globalAlpha = fade * (last ? 1 : 0.9);
-        ctx.fillStyle = small ? ink2 : alert; ctx.shadowColor = small ? "transparent" : alert; ctx.shadowBlur = last ? 22 : 10;
-        ctx.font = `800 ${Math.round(size)}px ${token("--font-display")}`; ctx.fillText(`+${pct}%`, tx, ty - (last ? 14 : 9)); ctx.restore();
-      }
-    }
-  }
+  // turns slowly while on screen, rests when scrolled away
   const frame = (now) => {
+    const dt = Math.min(50, now - (before || now)) / 1000; before = now;
+    grow = Math.min(1, grow + dt * 0.66);
+    turn = (turn + (dt * Math.PI * 2) / TURN) % (Math.PI * 2);
+    mx += (mxTarget - mx) * 0.07;
+    draw();
     raf = visible ? requestAnimationFrame(frame) : 0;
-    if (grow < 1) grow = Math.min(1, grow + 0.0065);
-    mx += (mxTarget - mx) * 0.07; // ease the camera toward the pointer instead of snapping to it
-    draw(now);
   };
+  const wake = () => { if (!raf && visible) { before = 0; raf = requestAnimationFrame(frame); } };
   new ResizeObserver(resize).observe(canvas); resize();
-  if (document.fonts?.ready) document.fonts.ready.then(() => draw(performance.now()));
+  document.fonts?.ready.then(draw);
   if (!reduced) {
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(frame); }).observe(canvas);
-    addEventListener("pointermove", (e) => {
-      mxTarget = e.clientX / innerWidth - 0.5;
-      hero.style.setProperty("--mx", `${(e.clientX / innerWidth) * 100}%`);
-      hero.style.setProperty("--my", `${Math.min(70, (e.clientY / innerHeight) * 100)}%`);
-    }, { passive: true });
-    raf = requestAnimationFrame(frame);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); }).observe(canvas);
+    addEventListener("pointermove", (e) => { mxTarget = e.clientX / innerWidth - 0.5; }, { passive: true });
+    wake();
   }
 }
 
-// depth on the cards: the card tilts toward the pointer inside a still frame, so its edge never slides out from under the pointer
-if (!reduced && matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  document.querySelectorAll(".pair__card").forEach((card) => {
-    const wrap = document.createElement("div"); wrap.className = "tiltwrap";
-    card.replaceWith(wrap); wrap.append(card);
-    wrap.addEventListener("pointermove", (e) => {
-      const r = wrap.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      card.style.setProperty("--ry", `${((x - 0.5) * 7).toFixed(2)}deg`);
-      card.style.setProperty("--rx", `${((0.5 - y) * 6).toFixed(2)}deg`);
-      card.style.setProperty("--sx", `${(x * 100).toFixed(1)}%`); card.style.setProperty("--sy", `${(y * 100).toFixed(1)}%`);
-    });
-    wrap.addEventListener("pointerleave", () => { card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg"); });
+// the closing piece: gold dust that settles into a shape, parts around the pointer and flows into the next shape on a click.
+// Three shapes: a rupee sign, the logo, a tick.
+const dust = document.getElementById("dust");
+if (dust) {
+  const cv = dust.querySelector("canvas"), ctx = cv.getContext("2d"), N = innerWidth < 640 ? 1500 : 2600;
+  const inks = [token("--brass-hi"), token("--brass"), token("--brass-deep")];
+  const names = ["a rupee sign", "the LedgerLens logo", "a tick"];
+  // each shape is painted small and off screen, then its painted pixels become places for particles (0 to 1, centred on 0)
+  const S = 240;
+  const inkOf = (r, g, b) => (g < 128 ? 2 : r < 128 ? 0 : b < 128 ? 1 : -1);   // white: any gold
+  const sample = (paint) => {
+    const c = document.createElement("canvas"); c.width = c.height = S;
+    const g = c.getContext("2d", { willReadFrequently: true }); g.lineCap = g.lineJoin = "round"; g.strokeStyle = g.fillStyle = "#fff"; paint(g);
+    const px = g.getImageData(0, 0, S, S).data, spots = [];
+    for (let y = 0; y < S; y += 2) for (let x = 0; x < S; x += 2) { const k = (y * S + x) * 4; if (px[k + 3] > 128) spots.push([x / S - 0.5, y / S - 0.5, inkOf(px[k], px[k + 1], px[k + 2])]); }
+    return Array.from({ length: N }, () => { const p = spots[Math.floor(Math.random() * spots.length)]; return [p[0] + (Math.random() - 0.5) / 110, p[1] + (Math.random() - 0.5) / 110, p[2]]; });
+  };
+  const shapes = [
+    (g) => { g.lineWidth = 17; g.beginPath(); g.moveTo(66, 46); g.lineTo(176, 46); g.moveTo(66, 88); g.lineTo(176, 88); g.moveTo(66, 46); g.lineTo(98, 46); g.bezierCurveTo(160, 46, 160, 130, 98, 130); g.lineTo(70, 130); g.lineTo(148, 204); g.stroke(); },
+    (g) => { // the logo: three gold panels, each cut clear of the one in front. Blue, yellow and cyan stand for the deep, mid and light gold
+      const panel = (x, y, color) => {
+        g.globalCompositeOperation = "destination-out"; g.beginPath(); g.roundRect(x - 6, y - 6, 134, 134, 40); g.fill();
+        g.globalCompositeOperation = "source-over"; g.fillStyle = color; g.beginPath(); g.roundRect(x, y, 122, 122, 35); g.fill();
+      };
+      panel(100, 18, "#00f"); panel(59, 59, "#ff0"); panel(18, 100, "#0ff"); },
+    (g) => { g.lineWidth = 10; g.beginPath(); g.arc(120, 120, 88, 0, 7); g.stroke(); g.lineWidth = 20; g.beginPath(); g.moveTo(78, 124); g.lineTo(108, 154); g.lineTo(164, 90); g.stroke(); },
+  ].map(sample);
+  const dots = Array.from({ length: N }, () => {
+    const a = Math.random() * Math.PI * 2, r = 0.2 + Math.random() * 0.5;
+    return { x: Math.cos(a) * r, y: Math.sin(a) * r, vx: 0, vy: 0, z: Math.random() - 0.5, s: 0.7 + Math.random() * 1.3, ink: Math.random() < 0.3 ? 0 : Math.random() < 0.75 ? 1 : 2, k: 0.012 + Math.random() * 0.02, ph: Math.random() * 6.3 };
   });
-  // the gap figure leans back as it leaves the screen
-  const gapEl = document.querySelector(".gap");
-  if (gapEl) addEventListener("scroll", () => {
-    const r = gapEl.getBoundingClientRect(), k = Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight));
-    gapEl.style.setProperty("--lean", `${(k * 7).toFixed(2)}deg`);
-  }, { passive: true });
+  let w = 0, shape = 0, px = 9, py = 9, tilt = 0, tiltTo = 0, visible = false, raf = 0, since = 0, touched = false;
+  const draw = (now) => {
+    ctx.clearRect(0, 0, w, w);
+    const to = shapes[shape], t = now / 1000, unit = w / 520;
+    const groups = [[], [], []];
+    tilt += (tiltTo - tilt) * 0.06;
+    for (let i = 0; i < N; i++) {
+      const d = dots[i], [gx, gy, own] = to[i];
+      if (reduced) { d.x = gx; d.y = gy; }
+      else {
+        d.vx += (gx + Math.sin(t * 0.9 + d.ph) * 0.003 - d.x) * d.k; d.vy += (gy + Math.cos(t * 0.8 + d.ph) * 0.003 - d.y) * d.k;
+        const dx = d.x - px, dy = d.y - py, q = dx * dx + dy * dy;
+        if (q < 0.022) { const f = (1 - q / 0.022) * 0.0075 / (Math.sqrt(q) + 0.02); d.vx += dx * f; d.vy += dy * f; }
+        d.vx *= 0.86; d.vy *= 0.86; d.x += d.vx; d.y += d.vy;
+      }
+      groups[own < 0 ? d.ink : own].push((0.5 + d.x + d.z * tilt * 0.16) * w, (0.5 + d.y) * w, d.s * unit * (1.1 + d.z * 0.5));
+    }
+    groups.forEach((g, i) => { ctx.fillStyle = inks[i]; ctx.beginPath(); for (let j = 0; j < g.length; j += 3) { ctx.moveTo(g[j] + g[j + 2], g[j + 1]); ctx.arc(g[j], g[j + 1], g[j + 2], 0, 6.3); } ctx.fill(); });
+  };
+  const next = () => { shape = (shape + 1) % shapes.length; dust.setAttribute("aria-label", `Gold particles in the shape of ${names[shape]}. Press to change the shape.`); };
+  const frame = (now) => {
+    since ||= now;
+    if (!touched && now - since > 6500) { next(); since = now; }   // changes by itself until someone clicks
+    draw(now); raf = visible ? requestAnimationFrame(frame) : 0;
+  };
+  const size = () => { const dpr = Math.min(devicePixelRatio || 1, 2); w = cv.clientWidth; cv.width = cv.height = Math.round(w * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw(performance.now()); };
+  new ResizeObserver(size).observe(cv); size();
+  dust.addEventListener("click", () => { touched = true; next(); if (reduced) draw(0); });
+  if (!reduced) {
+    dust.addEventListener("pointermove", (e) => { const r = cv.getBoundingClientRect(); px = (e.clientX - r.left) / r.width - 0.5; py = (e.clientY - r.top) / r.height - 0.5; tiltTo = px; });
+    for (const t of ["pointerleave", "pointercancel"]) dust.addEventListener(t, () => { px = py = 9; tiltTo = 0; });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; since = 0; if (visible && !raf) raf = requestAnimationFrame(frame); }).observe(dust);
+  }
 }
