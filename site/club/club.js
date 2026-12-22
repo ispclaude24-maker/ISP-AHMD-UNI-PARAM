@@ -1,10 +1,15 @@
 // The black site's behaviour: the hero drawing, scroll reveals, the figures counting up, the six explanations.
 // Everything is visible without this script; it only adds motion.
 const css = getComputedStyle(document.documentElement);
-const token = (n) => css.getPropertyValue(n).trim();
+const FALLBACK = { "--brass": "#e0a24f", "--brass-hi": "#ffdf9e", "--brass-deep": "#94591f", "--alert": "#f0786b", "--ink-2": "#c9c3b8" };
+const token = (n) => css.getPropertyValue(n).trim() || FALLBACK[n] || "sans-serif";
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 document.documentElement.classList.add("js");
+
+// Safari runs this script without waiting for the stylesheet, and the drawings need its colours and sizes
+const styles = document.querySelector('link[rel="stylesheet"][href$="club.css"]');
+if (styles && !styles.sheet) await new Promise((go) => { for (const t of ["load", "error"]) styles.addEventListener(t, go, { once: true }); setTimeout(go, 4000); });
 
 // one soft, still glow behind every page
 const backdrop = document.createElement("div");
