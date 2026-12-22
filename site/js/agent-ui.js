@@ -377,26 +377,31 @@ async function fetchText(url) {
     for (const c of list) group.append(new Option(c.label, c.id));
     $("sample").append(group);
   }
+  let latest = 0; // each pick gets a number, so a slow earlier load can never overwrite a newer one
   $("sample").addEventListener("change", async () => {
     const c = manifest.find((m) => m.id === $("sample").value);
     if (!c) return;
-    say("error", ""); status("Loading the sample…");
+    const mine = ++latest;
+    say("error", ""); status("Loading the sample…"); $("run").disabled = true;
     try {
-      state.files = {}; state.scanFiles = [];
-      for (const key of FILES) {
-        $(`f-${key}`).value = ""; $(`o-${key}`).textContent = "";
-        if (c[key]) { state.files[key] = { name: c[key], text: await fetchText(`${BASE}${c.id}/${c[key]}`) }; $(`o-${key}`).textContent = `✓ ${c.name}: ${FILE_LABEL[key]} (sample)`; }
-      }
-      $("f-scans").value = ""; $("o-scans").textContent = "";
-      if (c.scans) {
-        state.scanFiles = await Promise.all(c.scans.map(async (n) => new File([await (await fetch(`${BASE}${c.id}/scans/${n}`)).blob()], n, { type: "image/png" })));
-        $("o-scans").textContent = `✓ ${state.scanFiles.length} photo(s) (sample)`;
-      }
+      const files = {};
+      for (const key of FILES) if (c[key]) files[key] = { name: c[key], text: await fetchText(`${BASE}${c.id}/${c[key]}`) };
+      const scanFiles = c.scans ? await Promise.all(c.scans.map(async (n) => new File([await (await fetch(`${BASE}${c.id}/scans/${n}`)).blob()], n, { type: "image/png" }))) : [];
+      if (mine !== latest) return; // a newer pick took over while this one was loading
+      state.files = files; state.scanFiles = scanFiles;
+      for (const key of FILES) { $(`f-${key}`).value = ""; $(`o-${key}`).textContent = files[key] ? `✓ ${c.name}: ${FILE_LABEL[key]} (sample)` : ""; }
+      $("f-scans").value = ""; $("o-scans").textContent = scanFiles.length ? `✓ ${scanFiles.length} photo(s) (sample)` : "";
       $("name").value = c.name || c.id;
       state.sampleReplyUrl = c.reply ? `${BASE}${c.id}/${c.reply}` : null;
       $("sample-reply").hidden = !state.sampleReplyUrl;
       status("Sample loaded. Press “run the agent”.");
-    } catch (err) { status(""); say("error", err.message); }
+    } catch (err) {
+      if (mine !== latest) return;
+      state.files = {}; state.scanFiles = [];
+      for (const key of FILES) { $(`f-${key}`).value = ""; $(`o-${key}`).textContent = ""; }
+      $("f-scans").value = ""; $("o-scans").textContent = "";
+      status(""); say("error", err.message);
+    } finally { if (mine === latest) $("run").disabled = false; }
   });
   $("sample-reply").addEventListener("click", async () => { try { $("reply").value = await fetchText(state.sampleReplyUrl); } catch (err) { say("error2", err.message); } });
 })();

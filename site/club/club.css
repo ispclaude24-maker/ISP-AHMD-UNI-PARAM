@@ -107,6 +107,8 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
   .links a, .links .who { flex: none; }
   .links .btn { order: -1; margin-left: auto; position: absolute; right: var(--gutter); top: var(--s-4); }
 }
+@media (max-width: 520px) { .links { gap: var(--s-4); } .links a:not(.btn), .links .who { font-size: 0.8125rem; } }
+@media (max-width: 360px) { .links { gap: 0.5rem; } .links a:not(.btn), .links .who { font-size: 0.75rem; } }
 
 /* hero */
 .hero { position: relative; min-height: 100svh; display: grid; align-content: start; justify-items: center; padding: max(13svh, 132px) var(--gutter) calc(clamp(380px, 42vw, 600px) + 140px); text-align: center; isolation: isolate; overflow: clip; --mx: 50%; --my: 30%; }
