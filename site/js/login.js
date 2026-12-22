@@ -13,6 +13,8 @@ const query = new URLSearchParams(location.search);
 const authError = hash.get("error_description") || query.get("error_description") || query.get("error");
 if (authError) say(authError.replace(/\+/g, " "), true);
 
+if (query.get("needed") && !authError) say("Please sign in to open that page.");
+
 if (!configured) {
   button.disabled = true;
   say("Sign-in is not configured. Please contact the LedgerLens administrator.", true);

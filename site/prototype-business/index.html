@@ -114,6 +114,9 @@ textarea{min-height:280px}
 @media (max-width:1150px){.wrap{grid-template-columns:1fr}.notes{position:static}.kpis{grid-template-columns:repeat(2,1fr)}.two,.q,.cols2,.k3,.rules,.decide{grid-template-columns:1fr}header.top{grid-template-columns:1fr;padding:12px 18px}.co{justify-self:start}.wrap{padding:24px 18px}}
 @media print{header.top,.notes,.no-print,#toast{display:none!important}.wrap{display:block;padding:0}.card{border:none}body{background:#fff}}
 </style>
+<style>html.gated body{visibility:hidden}</style>
+<script>document.documentElement.classList.add('gated');setTimeout(function(){if(document.documentElement.classList.contains('gated'))location.replace('../club/login.html?needed=1')},10000)</script>
+<script type="module" src="../js/gate.js"></script>
 </head>
 <body>
 <header class="top">

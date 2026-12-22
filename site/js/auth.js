@@ -41,3 +41,21 @@ export async function showWho() {
 }
 
 showWho();
+
+// After sign-in, go back to the page the visitor first asked for (set by gate.js, valid for 10 minutes).
+async function resumeNext() {
+  let want = null;
+  try { want = JSON.parse(localStorage.getItem("ll_next") || "null"); } catch { /* ignore */ }
+  if (!want) return;
+  if (Date.now() - want.t > 600_000 || !/^\/[^\/\\]/.test(want.p || "")) { localStorage.removeItem("ll_next"); return; }
+  const client = await getClient();
+  if (!client) return;
+  const go = (session) => {
+    if (!session) return;
+    localStorage.removeItem("ll_next");
+    if (want.p !== location.pathname + location.search) location.replace(want.p);
+  };
+  go((await client.auth.getSession()).data.session);
+  client.auth.onAuthStateChange((_event, session) => go(session));
+}
+resumeNext();
