@@ -1,7 +1,8 @@
 // Vercel serverless function: the "get Claude's answer now" button posts the agent's evidence here.
 // It checks the visitor is signed in, adds the fixed instructions, asks Claude and returns the answer text.
 // The API key lives only in a server environment variable. Never in the browser or the repository.
-// Claude is used when ANTHROPIC_API_KEY is set. If it is not, a free Groq key (GROQ_API_KEY) is used as a fallback.
+// Providers are tried in this order: Claude (ANTHROPIC_API_KEY), Groq (GROQ_API_KEY, GROQ_API_KEY_2), Gemini (GEMINI_API_KEY).
+// A provider that is busy, too small for the case or refused is skipped and the next one is tried.
 const agent = require("./_agent.json");
 
 const SUPABASE_URL = process.env.SUPABASE_URL || "https://fxygmofitimyyotpsiac.supabase.co";
@@ -10,6 +11,7 @@ const API_URL = process.env.ANTHROPIC_API_URL || "https://api.anthropic.com/v1/m
 const MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5";
 const GROQ_URL = process.env.GROQ_API_URL || "https://api.groq.com/openai/v1/chat/completions";
 const GROQ_MODEL = process.env.GROQ_MODEL || "openai/gpt-oss-120b";
+const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.1-flash-lite";
 const REQUIRE_SIGNIN = process.env.REQUIRE_SIGNIN !== "0";
 const MAX_MESSAGE = 80000;
 const LIMIT = { count: Number(process.env.RATE_LIMIT_PER_HOUR || 12), windowMs: 3600_000 };
@@ -51,8 +53,9 @@ module.exports = async function handler(req, res) {
   if (origin && !allowed) return res.status(403).json({ error: "origin", message: "This site may not use the endpoint." });
 
   const key = process.env.ANTHROPIC_API_KEY;
-  const groqKeys = [process.env.GROQ_API_KEY, process.env.GROQ_API_KEY_2].filter(Boolean); // the second one is only tried if the first is busy
-  if (!key && !groqKeys.length) return res.status(503).json({ error: "not_configured", message: "Instant answers are not switched on yet. Use the free paste steps." });
+  const groqKeys = [process.env.GROQ_API_KEY, process.env.GROQ_API_KEY_2].filter(Boolean);
+  const geminiKey = process.env.GEMINI_API_KEY;
+  if (!key && !groqKeys.length && !geminiKey) return res.status(503).json({ error: "not_configured", message: "Instant answers are not switched on yet. Use the free paste steps." });
 
   let user = null;
   if (REQUIRE_SIGNIN) {
@@ -75,52 +78,58 @@ module.exports = async function handler(req, res) {
   const user_message = `${message}\n\n${agent.pasteInstructions.replace("{schema}", schema)}`;
   const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 55_000);
   try {
-    const useClaude = !!key;
-    const r = useClaude
-      ? await fetch(API_URL, {
-          method: "POST", signal: ctl.signal,
-          headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
-          body: JSON.stringify({ model: MODEL, max_tokens: 8000, system: agent.system, messages: [{ role: "user", content: user_message }] }),
-        })
-      : await (async () => {
-          let last;
-          for (const gk of groqKeys) {
-            last = await fetch(GROQ_URL, {
-              method: "POST", signal: ctl.signal,
-              headers: { "content-type": "application/json", authorization: `Bearer ${gk}` },
-              body: JSON.stringify({ model: GROQ_MODEL, max_tokens: 8000, temperature: 0, response_format: { type: "json_object" },
-                messages: [{ role: "system", content: agent.system }, { role: "user", content: user_message }] }),
-            });
-            if (last.status !== 429 && last.status < 500) break; // busy or down: try the next key
-          }
-          return last;
-        })();
-    const data = await r.json().catch(() => null);
-    const who = useClaude ? "Claude" : "The free model";
-    if (!r.ok) {
-      console.error(useClaude ? "anthropic error" : "groq error", r.status, data?.error?.type || data?.error?.code);
-      const msg = r.status === 429 || r.status === 529 ? `${who} is busy right now. Try again in a minute, or use the free paste steps.`
-        : r.status === 413 ? "That case is too large for the free model. Use the free paste steps."
-        : r.status === 401 || r.status === 403 ? "The server's AI key was refused. Use the free paste steps and tell the site owner."
-        : `${who} could not answer this time. Try again, or use the free paste steps.`;
-      return res.status(502).json({ error: "upstream", message: msg });
+    const claude = async () => {
+      const r = await fetch(API_URL, { method: "POST", signal: ctl.signal,
+        headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
+        body: JSON.stringify({ model: MODEL, max_tokens: 8000, system: agent.system, messages: [{ role: "user", content: user_message }] }) });
+      const d = await r.json().catch(() => null);
+      if (!r.ok) return { status: r.status };
+      if (d.stop_reason === "refusal") return { status: 200, fail: "refused" };
+      if (d.stop_reason === "max_tokens") return { status: 200, fail: "cut_off" };
+      return { status: 200, text: (d.content || []).filter((x) => x.type === "text").map((x) => x.text).join(""), model: d.model || MODEL };
+    };
+    const groq = (gk) => async () => {
+      const r = await fetch(GROQ_URL, { method: "POST", signal: ctl.signal,
+        headers: { "content-type": "application/json", authorization: `Bearer ${gk}` },
+        body: JSON.stringify({ model: GROQ_MODEL, max_tokens: 8000, temperature: 0, response_format: { type: "json_object" },
+          messages: [{ role: "system", content: agent.system }, { role: "user", content: user_message }] }) });
+      const d = await r.json().catch(() => null);
+      if (!r.ok) return { status: r.status };
+      const c = d?.choices?.[0];
+      if (c?.finish_reason === "length") return { status: 200, fail: "cut_off" };
+      return { status: 200, text: c?.message?.content || "", model: d?.model || GROQ_MODEL };
+    };
+    const gemini = async () => {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`, { method: "POST", signal: ctl.signal,
+        headers: { "content-type": "application/json", "x-goog-api-key": geminiKey },
+        body: JSON.stringify({ systemInstruction: { parts: [{ text: agent.system }] }, contents: [{ role: "user", parts: [{ text: user_message }] }],
+          generationConfig: { maxOutputTokens: 8000, temperature: 0, responseMimeType: "application/json" } }) });
+      const d = await r.json().catch(() => null);
+      if (!r.ok) return { status: r.status };
+      const c = d?.candidates?.[0];
+      if (c?.finishReason === "MAX_TOKENS") return { status: 200, fail: "cut_off" };
+      return { status: 200, text: (c?.content?.parts || []).map((x) => x.text || "").join(""), model: GEMINI_MODEL };
+    };
+    const chain = [
+      ...(key ? [["claude", claude]] : []),
+      ...groqKeys.map((gk, i) => [`groq${i + 1}`, groq(gk)]),
+      ...(geminiKey ? [["gemini", gemini]] : []),
+    ];
+    let last = { status: 502 };
+    for (const [name, ask] of chain) {
+      try { last = await ask(); } catch (e) { if (e?.name === "AbortError") throw e; last = { status: 502 }; }
+      if (last.text && last.text.trim()) return res.status(200).json({ text: last.text, model: last.model });
+      console.error(`${name} failed`, last.status, last.fail || "");
     }
-    let text, model;
-    if (useClaude) {
-      if (data.stop_reason === "refusal") return res.status(502).json({ error: "refused", message: "Claude declined to analyse this case." });
-      if (data.stop_reason === "max_tokens") return res.status(502).json({ error: "cut_off", message: "Claude's answer was cut off. Try again, or use the free paste steps." });
-      text = (data.content || []).filter((b) => b.type === "text").map((b) => b.text).join("");
-      model = data.model || MODEL;
-    } else {
-      const choice = data?.choices?.[0];
-      if (choice?.finish_reason === "length") return res.status(502).json({ error: "cut_off", message: "The answer was cut off. Try again, or use the free paste steps." });
-      text = choice?.message?.content || "";
-      model = data?.model || GROQ_MODEL;
-    }
-    if (!text.trim()) return res.status(502).json({ error: "empty", message: `${who} returned no answer. Try again.` });
-    return res.status(200).json({ text, model });
+    const msg = last.fail === "cut_off" ? "The answer was cut off. Try again, or use the free paste steps."
+      : last.fail === "refused" ? "The model declined to analyse this case."
+      : last.status === 429 || last.status === 529 ? "The AI is busy right now. Try again in a minute, or use the free paste steps."
+      : last.status === 413 ? "That case is too large for the free models. Use the free paste steps."
+      : last.status === 401 || last.status === 403 ? "The server's AI key was refused. Use the free paste steps and tell the site owner."
+      : "The AI could not answer this time. Try again, or use the free paste steps.";
+    return res.status(502).json({ error: "upstream", message: msg });
   } catch (err) {
     const timedOut = err?.name === "AbortError";
-    return res.status(timedOut ? 504 : 502).json({ error: timedOut ? "timeout" : "network", message: timedOut ? "Claude took too long. Try again, or use the free paste steps." : "Could not reach Claude. Try again, or use the free paste steps." });
+    return res.status(timedOut ? 504 : 502).json({ error: timedOut ? "timeout" : "network", message: timedOut ? "The AI took too long. Try again, or use the free paste steps." : "Could not reach the AI. Try again, or use the free paste steps." });
   } finally { clearTimeout(timer); }
 };
