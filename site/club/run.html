@@ -7,7 +7,7 @@
 <meta name="description" content="Run LedgerLens on borrower GST files, save case records securely to Supabase, and analyse them with the LedgerLens agent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&amp;family=Geist:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&amp;family=Geist:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="club.css">
 <script>document.documentElement.classList.add('js');</script>
@@ -38,7 +38,7 @@
     <h2>1. The case</h2>
     <div class="agent__row">
       <div class="field"><label for="sample">Start from a sample</label><select id="sample"><option value="">Choose a sample case</option></select></div>
-      <div class="field"><label for="name">Borrower name</label><input id="name" type="text" value="my_case" autocomplete="off"></div>
+      <div class="field"><label for="name">Borrower name</label><input id="name" type="text" value="My firm" autocomplete="off"></div>
     </div>
     <div class="agent__files">
       <div class="field"><label for="f-figures">figures.csv, required</label><input id="f-figures" type="file" accept=".csv,text/csv"><small>Columns: month, itc_claimed_3b, itc_available_2b, output_tax, purchases (6 months or more)</small><output id="o-figures"></output></div>

@@ -11,6 +11,7 @@ import * as recon from "./reconcile-view.js";
 
 const $ = (id) => document.getElementById(id);
 const FILES = ["figures", "evidence", "register", "gstr2b"];
+const FILE_LABEL = { figures: "figures", evidence: "evidence", register: "purchase register", gstr2b: "GSTR-2B" };
 const state = { files: {}, scanFiles: [], prepared: null, result: null, sampleReplyUrl: null, backend: null, savedReport: null, persisting: false, resultBy: null };
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -384,14 +385,14 @@ async function fetchText(url) {
       state.files = {}; state.scanFiles = [];
       for (const key of FILES) {
         $(`f-${key}`).value = ""; $(`o-${key}`).textContent = "";
-        if (c[key]) { state.files[key] = { name: c[key], text: await fetchText(`${BASE}${c.id}/${c[key]}`) }; $(`o-${key}`).textContent = `✓ ${c[key]} (sample)`; }
+        if (c[key]) { state.files[key] = { name: c[key], text: await fetchText(`${BASE}${c.id}/${c[key]}`) }; $(`o-${key}`).textContent = `✓ ${c.name}: ${FILE_LABEL[key]} (sample)`; }
       }
       $("f-scans").value = ""; $("o-scans").textContent = "";
       if (c.scans) {
         state.scanFiles = await Promise.all(c.scans.map(async (n) => new File([await (await fetch(`${BASE}${c.id}/scans/${n}`)).blob()], n, { type: "image/png" })));
         $("o-scans").textContent = `✓ ${state.scanFiles.length} photo(s) (sample)`;
       }
-      $("name").value = c.id;
+      $("name").value = c.name || c.id;
       state.sampleReplyUrl = c.reply ? `${BASE}${c.id}/${c.reply}` : null;
       $("sample-reply").hidden = !state.sampleReplyUrl;
       status("Sample loaded. Press “run the agent”.");

@@ -152,7 +152,7 @@ if (canvas) {
     ctx.clearRect(0, 0, w, h);
     const brass = token("--tower"), brassHi = token("--tower-hi"), brassDeep = token("--tower-deep"), ink = token("--ink"), line2 = token("--line-2"), ink2 = token("--ink-2"), alert = token("--tower-alert");
     // the drawing lives below the buttons, never behind them
-    const floor = h - 140, top = cta.getBoundingClientRect().bottom - canvas.getBoundingClientRect().top + 30;
+    const floor = h - 140, top = cta.offsetTop + cta.offsetHeight + 30;
     const maxH = Math.max(120, floor - top - 26), n = claimed.length;
     const span = Math.min(w * 0.9, 1180), gap = span / n, bw = Math.min(gap * 0.58, 110); // wide, tall blocks: the drawing is the picture
     const intro = reduced ? 1 : 1 - Math.pow(1 - Math.min(1, grow * 1.15), 3);
@@ -178,7 +178,7 @@ if (canvas) {
     for (let j = -3; j <= 3; j++) { const a = P(-span / 2 - 50, 0, j * 70), b = P(span / 2 + 50, 0, j * 70); ctx.globalAlpha = 0.34 - Math.abs(j) * 0.07; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
     for (let i = 0; i <= n; i++) { const x = (i - n / 2) * gap, a = P(x, 0, -210), b = P(x, 0, 210); ctx.globalAlpha = 0.2; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
     ctx.restore();
-    ctx.font = `400 13px ${token("--font-body")}`; ctx.textAlign = "center"; ctx.textBaseline = "top";
+    ctx.font = `700 15px ${token("--font-body")}`; ctx.textAlign = "center"; ctx.textBaseline = "top";
     const order = [...Array(n).keys()].sort((p, q) => (-(p - (n - 1) / 2) * gap * sa) - (-(q - (n - 1) / 2) * gap * sa));
     for (const i of order) {
       const ease = Math.max(0, Math.min(1, grow * 1.5 - i * 0.1)), e = 1 - Math.pow(1 - ease, 4);
