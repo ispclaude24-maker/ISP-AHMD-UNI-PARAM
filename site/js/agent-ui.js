@@ -166,7 +166,7 @@ $("recon-csv")?.addEventListener("click", () => {
 });
 
 // ------------------------------------------------------------- supplier emails
-// For each supplier whose invoices GSTR-2B does not back: a Polite, Firm or Last warning draft the person can edit.
+// For each supplier whose invoices GSTR-2B does not back: a Polite, Firm or Final warning draft the person can edit.
 // "send email now" sends through /api/send-email (signed-in users). "open in my email app" hands the draft to the person's own mail program.
 
 const mail = { queue: [], sel: null, tone: {}, to: {}, edits: {}, done: {}, preset: {} };
@@ -199,7 +199,7 @@ function showMail(p) {
   $("s-mail").hidden = !mail.queue.length; mailSay("");
   if (!mail.queue.length) return;
   const total = mail.queue.reduce((a, s) => a + s.risk, 0);
-  $("mail-intro").textContent = `${mail.queue.length} supplier${mail.queue.length > 1 ? "s have" : " has"} invoices that GSTR-2B does not back, ${inrText(total)} of credit in all. Pick a tone, check the text, then open it in your own email app. Nothing is sent from this site.`;
+  $("mail-intro").textContent = `${mail.queue.length} supplier${mail.queue.length > 1 ? "s have" : " has"} invoices that GSTR-2B does not back, ${inrText(total)} of credit in all. Pick a tone and check the text, then send it from here or from your own email app. Nothing is sent until you press send.`;
   renderMail();
 }
 

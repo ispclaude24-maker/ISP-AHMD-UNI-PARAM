@@ -1,9 +1,9 @@
 // Supplier follow-up emails: for every supplier whose invoices the purchase register claims but GSTR-2B does not back,
-// draft a Polite, Firm or Last warning email. Pure functions (no page code), so they can be tested on their own.
-// The site never sends mail: the person reviews the draft, then opens it in their own email app or copies it.
+// draft a Polite, Firm or Final warning email. Pure functions (no page code), so they can be tested on their own.
+// Nothing is sent from here: the page shows the draft, and the person sends, opens or copies it.
 import { AMOUNT_MISMATCH, MISSING_IN_2B, WRONG_GSTIN, parseCsv } from "./agent.js";
 
-export const TONES = ["Polite", "Firm", "Last warning"];
+export const TONES = ["Polite", "Firm", "Final warning"];
 const FIRM_AT = 25000, MANY_INVOICES = 3;
 
 const inr = (n) => "Rs " + Math.round(n).toLocaleString("en-IN");
@@ -32,7 +32,7 @@ export function buildQueue(results) {
 /** The tone LedgerLens suggests, and why. The person can always switch. */
 export function autoTone(s) {
   if (s.rows.length >= MANY_INVOICES)
-    return { auto: "Last warning", why: `${s.rows.length} invoices from this supplier are not backed by GSTR-2B at the same time, ${inr(s.risk)} in all, so a first nudge is not enough.` };
+    return { auto: "Final warning", why: `${s.rows.length} invoices from this supplier are not backed by GSTR-2B at the same time, ${inr(s.risk)} in all, so a first nudge is not enough.` };
   if (s.type === "wronggstin" || s.risk >= FIRM_AT)
     return { auto: "Firm", why: s.type === "wronggstin" ? "the invoice was filed under a different GSTIN, which the supplier has to correct." : `${inr(s.risk)} of credit is at risk.` };
   return { auto: "Polite", why: "a small amount and few invoices, so a friendly first reminder fits." };
@@ -64,11 +64,11 @@ export function makeDraft(s, tone, ctx = {}) {
     ask = "Could you please check the amounts you filed in GSTR-1 and amend them, or send a credit note if the invoice changed?";
   }
   const opening = tone === "Polite" ? "We hope you are well. A quick check from our side:\n\n"
-    : tone === "Last warning" ? "This is our last warning on the matter below. Please treat it as urgent.\n\n" : "";
+    : tone === "Final warning" ? "This is our final warning on the matter below. Please treat it as urgent.\n\n" : "";
   const closing = tone === "Polite" ? "Thank you for your help."
     : tone === "Firm" ? "Please reply within 7 days so we can include this credit in our return."
     : "If this is not corrected before we file our return, we will have to hold back payment for these invoices until it is.";
-  if (tone === "Last warning") subject = "Last warning: " + subject;
+  if (tone === "Final warning") subject = "Final warning: " + subject;
   return { subject, body: `Dear ${first} team,\n\n${opening}${fact}\n\n${ask}\n\n${closing}\n\nRegards,\nAccounts team\n${company}` };
 }
 

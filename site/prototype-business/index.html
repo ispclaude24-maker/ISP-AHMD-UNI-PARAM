@@ -626,7 +626,7 @@ function supplierQueue(){
     s.type = types.has("wronggstin") ? "wronggstin" : types.has("invalid") ? "invalid" : types.has("missing2b") ? "missing2b" : "mismatch";
     const months = issueMonthsFor(s.g), hist = (MASTER[s.g] && MASTER[s.g].hist) || [], m6 = lastMonths(S.period);
     const priorSame = hist.findIndex(h => h === (s.type === "wronggstin" ? "gstin" : s.type === "missing2b" ? "late" : "mismatch"));
-    if (months >= 3){ s.auto = "Last warning"; s.why = `late or wrong in ${months} of the last 6 months.`; }
+    if (months >= 3){ s.auto = "Final warning"; s.why = `late or wrong in ${months} of the last 6 months.`; }
     else if (s.type === "wronggstin" || s.type === "invalid" || s.risk >= 25000){ s.auto = "Firm"; s.why = (s.risk === top ? "largest amount at risk this month" : `${inr(s.risk)} at risk`) + (priorSame >= 0 ? `, and a similar issue in ${m6[priorSame]}.` : "."); }
     else { s.auto = "Polite"; s.why = "small amount and no repeat issue, so a friendly first reminder."; }
     s.email = S.emails[s.g] !== undefined ? S.emails[s.g] : ((MASTER[s.g] && MASTER[s.g].email) || "");
@@ -652,7 +652,7 @@ function draft(s, tone){
     const r = s.rows[0];
     fact = `Invoice ${r.b.inv} shows GST of ${inr(r.b.tax)} in our books, but ${inr(r.t.tax)} in our GSTR-2B (filed as ${r.t.inv}). The difference of ${inr(s.risk)} is on hold.`;
     ask = "Could you please check the amounts filed in your GSTR-1 and amend them, or send a credit note if the invoice changed?"; }
-  const open = tone === "Polite" ? "We hope you are well. A quick check from our side:\n\n" : tone === "Last warning" ? "This is our last warning on the matter below, which has now come up in several months.\n\n" : "";
+  const open = tone === "Polite" ? "We hope you are well. A quick check from our side:\n\n" : tone === "Final warning" ? "This is our final warning on the matter below, which has now come up in several months.\n\n" : "";
   const close = tone === "Polite" ? "Thank you for your help." : tone === "Firm" ? "Please reply by the 20th so we can include this credit in our return." : "If this is not corrected before we file our return, we will have to hold back future payments for these invoices until it is.";
   return { subj, body:`Dear ${first} team,\n\n${open}${fact}\n\n${ask}\n\n${close}\n\nRegards,\nAccounts team\n${COMPANY.name}` };
 }
@@ -852,7 +852,7 @@ function vSuppliers(want){
       ${Q.map(x => `<button class="qi" data-sup="${esc(x.g)}"${x.g === s.g ? ' aria-current="true"' : ""}><span class="t"><span>${esc(x.name)}</span><span>${inr(x.risk)}</span></span>
         <span class="small">${x.rows.length} invoice${x.rows.length > 1 ? "s" : ""} · ${LABEL[x.type].toLowerCase().replace("gstin","GSTIN").replace("2b","2B")} · ${S.tone[x.g] || x.auto}${S.mail[x.g] ? ` · <b>${S.mail[x.g]}</b>` : ""}</span><br><span class="small">${esc(x.g)}</span></button>`).join("")}</div>
     <div class="card"><p class="lbl">Draft email ${num_(2)}</p>
-      <div class="tones">Tone ${["Polite","Firm","Last warning"].map(t => `<button data-tone="${t}" aria-pressed="${tone === t}">${t}</button>`).join("")}</div>
+      <div class="tones">Tone ${["Polite","Firm","Final warning"].map(t => `<button data-tone="${t}" aria-pressed="${tone === t}">${t}</button>`).join("")}</div>
       <div class="mrow"><span class="k">To</span>${s.email ? `<span>${esc(s.email)} ${done ? "" : `<button class="btn small" data-act="changemail">Change</button>`}</span>` : `<span><span class="er">No email on file for ${esc(s.g)}.</span> <input type="email" id="addmail" placeholder="Add supplier email" style="max-width:320px;margin-top:6px"> <button class="btn small" data-act="addmail">Save</button></span>`}</div>
       <div class="mrow"><span class="k">Subject</span><span>${esc(d.subj)}</span></div>
       ${S.editing === s.g ? `<textarea id="bodyedit" aria-label="Email text">${esc(body)}</textarea>` : `<div class="body">${esc(body)}</div>`}

@@ -82,7 +82,8 @@
   <div class="mail">
     <div class="mail__queue" id="mail-queue" aria-label="Suppliers to email"></div>
     <div class="mail__draft">
-      <div class="chips" id="mail-tones" role="group" aria-label="Tone of the email"></div>
+      <p class="muted" id="mail-tone-h">Choose the tone</p>
+      <div class="chips" id="mail-tones" role="group" aria-labelledby="mail-tone-h"></div>
       <div class="field"><label for="mail-to">To</label><input id="mail-to" type="text" inputmode="email" autocomplete="off" spellcheck="false" placeholder="supplier@example.com"><small id="mail-to-note"></small></div>
       <div class="field"><label for="mail-subject">Subject</label><input id="mail-subject" type="text" autocomplete="off"></div>
       <div class="field"><label for="mail-body">Email text, edit it if you like</label><textarea id="mail-body" rows="15"></textarea></div>
