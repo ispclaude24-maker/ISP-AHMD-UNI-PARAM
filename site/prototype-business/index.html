@@ -979,19 +979,14 @@ async function saveRun(){
   if (saved && saved.id){ S.runId = saved.id; toast("Run saved to your account."); }
 }
 
-/* ---------- sending supplier emails (needs sign-in and /api/send-email; otherwise approvals are only logged) ---------- */
+/* ---------- sending supplier emails from the person's own Gmail; on a copy without that module, approvals are only logged ---------- */
 const hhmm = () => new Date().toLocaleTimeString("en-IN", { hour:"2-digit", minute:"2-digit" });
 async function sendSupplierMail(s){
   const tone = S.tone[s.g] || s.auto, d = draft(s, tone), body = S.edits[s.g + "|" + tone] || d.body;
   if (/\.(example|test|invalid|localhost)$/i.test(s.email.split("@")[1] || "")) return { ok:false, soft:true, why:"sample address, not a real mailbox" };
-  const token = window.LL_getToken ? await window.LL_getToken() : null;
-  if (!token) return { ok:false, soft:true, why:"sign in to send for real" };
-  try {
-    const r = await fetch("/api/send-email", { method:"POST", headers:{ "content-type":"application/json", authorization:"Bearer " + token }, body:JSON.stringify({ to:s.email, subject:d.subj, body, run_id:S.runId || null, supplier_gstin:s.g }) });
-    const j = await r.json().catch(() => ({}));
-    if (r.ok) return { ok:true };
-    return { ok:false, soft:r.status === 503 || r.status === 404, why:j.error || ("the mail service answered " + r.status) };
-  } catch { return { ok:false, soft:true, why:"could not reach the mail service" }; }
+  if (!window.LL_send) return { ok:false, soft:true, why:"sending is not available here" };
+  try { await window.LL_send({ to:s.email, subject:d.subj, body, run_id:S.runId || null, supplier_gstin:s.g }); return { ok:true }; }
+  catch (err) { return { ok:false, why:err.message }; }
 }
 async function approveOne(g){
   const s = supplierQueue().find(x => x.g === g); if (!s) return;
@@ -1059,9 +1054,11 @@ document.addEventListener("drop", e => { const d = e.target.closest("[data-drop]
 render();
 </script>
 <script type="module">
-  // Gives the page the signed-in user's access token (from the shared Supabase client) so it can call /api/send-email.
+  // Gives the page a way to save runs to the signed-in account, and the Gmail sender.
   import { getClient } from "../js/auth.js";
   import { SUPABASE_URL, SUPABASE_ANON_KEY } from "../js/config.js";
+  import { sendWithGmail } from "../js/gmail-send.js";
+  window.LL_send = sendWithGmail;
   window.LL_db = async (table, row) => {
     const c = await getClient(); if (!c) return null;
     const { data } = await c.auth.getSession(); if (!data.session) return null;
@@ -1070,7 +1067,6 @@ render();
       return r.ok ? (await r.json())[0] : null;
     } catch { return null; }
   };
-  window.LL_getToken = async () => { const c = await getClient(); if (!c) return null; const { data } = await c.auth.getSession(); return data.session ? data.session.access_token : null; };
 </script>
 </body>
 </html>

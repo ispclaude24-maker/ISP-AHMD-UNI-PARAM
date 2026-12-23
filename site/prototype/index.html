@@ -443,6 +443,7 @@ function renderReport() {
 // ---- drafting and sending an email
 const TONES = ["Polite", "Firm", "Final warning"];
 const mail = {who: null, tone: "Polite", to: {}, edits: {}};
+const gmailModule = import("../js/gmail-send.js"); gmailModule.catch(() => {}); // loaded early so the pop-up is not blocked
 const toKey = () => state.case + "|" + mail.who, draftKey = () => toKey() + "|" + mail.tone;
 function makeDraft() {
   const qs = CASES[state.case].questions[mail.who];
@@ -479,16 +480,12 @@ $("mailGmail").addEventListener("click", () => { const m = mailReady(); if (!m) 
 $("mailCopy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(`To: ${$("mailTo").value.trim()}\nSubject: ${$("mailSubject").value}\n\n${$("mailBody").value}`); mailSay("Copied. Paste it into any email."); } catch { mailSay("Select the text and copy it."); } });
 $("mailSend").addEventListener("click", async () => {
   const m = mailReady(); if (!m) return;
-  const btn = $("mailSend"); btn.disabled = true; mailSay("Sending…");
+  const btn = $("mailSend"); btn.disabled = true; mailSay("Sending from your Gmail. If a Google window opens, choose your account and allow sending.");
   try {
-    const {getClient} = await import("../js/auth.js"), client = await getClient();
-    const token = client && (await client.auth.getSession()).data.session?.access_token;
-    if (!token) throw new Error("sign in first");
-    const r = await fetch("/api/send-email", {method: "POST", headers: {"content-type": "application/json", authorization: "Bearer " + token}, body: JSON.stringify(m)});
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(j.error || "the mail service answered " + r.status);
-    mailSay(`Sent to ${m.to}. Replies go to the address you are signed in with.`);
-  } catch (err) { mailSay(`Not sent: ${err instanceof TypeError ? "the mail service could not be reached" : err.message}. You can send it yourself with “Open in Gmail”.`); }
+    const {sendWithGmail} = await gmailModule;
+    await sendWithGmail(m);
+    mailSay(`Sent to ${m.to} from your Gmail.`);
+  } catch (err) { mailSay(`Not sent: ${err instanceof TypeError ? "sending is not available on this copy of the page" : err.message}. You can send it yourself with “Open in Gmail”.`); }
   finally { btn.disabled = false; }
 });
 
