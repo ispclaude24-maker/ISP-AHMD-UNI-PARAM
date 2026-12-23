@@ -1,6 +1,8 @@
 // The report chatbot: sends the visitor's question, the report on screen and the last few turns to /api/chat.
+// If the online AI cannot answer, chat-local.js answers from the report instead, so a question never ends in an error.
 import { getClient } from "./auth.js";
 import { parseReport, toHtml } from "./report-view.js";
+import { answerLocally } from "./chat-local.js";
 
 const $ = (id) => document.getElementById(id);
 let report = "", history = [], round = 0; // round changes with each new report, so a late answer to an old one is dropped
@@ -27,32 +29,48 @@ export function setChatReport(text) {
   report = text; history = []; round++;
   $("chat-log").replaceChildren(); $("chat-q").value = ""; busy(false);
   $("s-chat").hidden = !text;
-  if (text) add("bot", "Ask me anything about this report, or what a GST term means.");
+  if (text) add("bot", "Ask me anything: this report, GST, or something else.");
+}
+
+// the online answer. A dropped connection is tried once more; any other failure is thrown with its reason
+async function askOnline(question) {
+  const client = await getClient();
+  const token = client && (await client.auth.getSession()).data.session?.access_token;
+  if (!token) throw new Error("Sign in again to use the online AI.");
+  const send = () => fetch("/api/chat", { method: "POST", signal: AbortSignal.timeout?.(30_000),
+    headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
+    body: JSON.stringify({ question, report, history }) });
+  let r;
+  try { r = await send(); }
+  catch (err) {
+    if (err.name === "TimeoutError") throw new Error("The online AI took too long.");
+    await new Promise((go) => setTimeout(go, 800));
+    try { r = await send(); } catch { throw new Error("The online AI could not be reached."); }
+  }
+  const d = await r.json().catch(() => null);
+  if (!r.ok || !d?.answer) throw new Error(d?.message || "The online AI could not be reached.");
+  return d.answer;
 }
 
 async function ask(question) {
   if (!question || !report || $("chat-send").disabled) return;
   const mine = round;
-  const asked = add("user", question);
+  add("user", question);
   $("chat-q").value = ""; busy(true);
   const wait = add("wait", "Thinking…");
   try {
-    const client = await getClient();
-    const token = client && (await client.auth.getSession()).data.session?.access_token;
-    if (!token) throw new Error("Sign in to use the chatbot.");
-    const r = await fetch("/api/chat", { method: "POST",
-      headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
-      body: JSON.stringify({ question, report, history }) });
-    const d = await r.json().catch(() => null);
-    if (!r.ok || !d?.answer) throw new Error(d?.message || "The chatbot could not be reached. Try again.");
+    let answer, why = "";
+    try { answer = await askOnline(question); }
+    catch (err) { console.warn("chat: answered from the report instead:", err); why = err instanceof TypeError ? "The online AI could not be reached." : err.message; answer = answerLocally(question, report); }
     if (mine !== round) return;
-    wait.remove(); add("bot", d.answer);
-    history = [...history, { role: "user", content: question }, { role: "assistant", content: d.answer }].slice(-6);
-  } catch (err) {
-    if (mine !== round) return;
-    wait.remove(); asked.remove();
-    add("error", err instanceof TypeError ? "The chatbot could not be reached. Check your connection and try again." : err.message);
-    $("chat-q").value ||= question; // keep the question so it can be sent again
+    wait.remove();
+    const item = add("bot", answer);
+    if (why) {
+      const note = document.createElement("p"); note.className = "chat__note";
+      note.textContent = `Built-in answer, from this report and a GST glossary. ${why}`;
+      item.append(note); $("chat-log").scrollTop = $("chat-log").scrollHeight;
+    }
+    history = [...history, { role: "user", content: question }, { role: "assistant", content: answer }].slice(-6);
   } finally { if (mine === round) busy(false); }
 }
 
