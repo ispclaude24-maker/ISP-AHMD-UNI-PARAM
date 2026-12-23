@@ -1,0 +1,6 @@
+{
+  "name": "ledgerlens-site",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "dependencies": { "nodemailer": "11.1.0" }
+}
