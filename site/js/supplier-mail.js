@@ -38,8 +38,30 @@ export function autoTone(s) {
   return { auto: "Polite", why: "a small amount and few invoices, so a friendly first reminder fits." };
 }
 
-/** The email for one supplier in one tone. `ctx` = { company, companyGstin }. */
+/** The borrower's entry, so every case has an email to send: the report's questions, or a short note when nothing looked odd. */
+export function borrowerEntry(name, result) {
+  const questions = result.analysis?.questions.get("Borrower") ?? [], level = result.rating.level;
+  const pick = !questions.length ? { auto: "Polite", tones: ["Polite"], why: "nothing needs an answer, so this is a short closing note." }
+    : level === "High" ? { auto: "Firm", tones: TONES, why: "the case is rated High, so the answers are needed soon." }
+    : { auto: "Polite", tones: TONES, why: `the case is rated ${level}, so a friendly first request fits.` };
+  return { gstin: "BORROWER", type: "borrower", name, rows: [], risk: 0, questions, ...pick };
+}
+
+function borrowerDraft(s, tone) {
+  const sign = "\n\nRegards,\nCredit team";
+  if (!s.questions.length) return { subject: "Your GST records review",
+    body: `Dear ${s.name} team,\n\nWe have finished checking the GST records you shared, and we have no questions about them. You do not need to send anything more for this check.\n\nThis is not a decision on any loan.\n\nThank you for your help.${sign}` };
+  const open = tone === "Polite" ? "We hope you are well. " : tone === "Final warning" ? "This is our final request for the information below. " : "";
+  const close = tone === "Polite" ? "A reply when convenient would be a great help. Thank you."
+    : tone === "Firm" ? "Please reply within 7 days, with copies of any supporting documents."
+    : "If we do not hear from you within 3 days, we will not be able to take our review further.";
+  return { subject: `${tone === "Final warning" ? "Final warning: " : ""}Information needed for our GST review`,
+    body: `Dear ${s.name} team,\n\n${open}We are reviewing the GST records you shared and need your help with the following:\n\n${s.questions.map((q, i) => `${i + 1}. ${q}`).join("\n")}\n\n${close}${sign}` };
+}
+
+/** The email for one supplier, or the borrower, in one tone. `ctx` = { company, companyGstin }. */
 export function makeDraft(s, tone, ctx = {}) {
+  if (s.type === "borrower") return borrowerDraft(s, tone);
   const company = (ctx.company || "").trim() || "our company";
   const ours = ctx.companyGstin ? ` under our GSTIN ${ctx.companyGstin}` : " under our GSTIN";
   const names = s.name.trim().split(/\s+/);

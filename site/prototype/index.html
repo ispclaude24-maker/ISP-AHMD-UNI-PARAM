@@ -272,14 +272,12 @@ ol.q{margin:0;padding-left:20px;font-size:14px;display:flex;flex-direction:colum
     <div class="top">
       <div>
         <h1>Draft and send an email</h1>
-        <p class="sub">The report's questions, written as an email. Check it before you send it.</p>
+        <p class="sub">Every case gets a draft, written from its report. Check it before you send it.</p>
       </div>
       <button class="btn ghost" data-go="report">← Back to report</button>
     </div>
 
-    <div class="empty" id="mailNone" hidden>No red flags, so there is nothing to ask this borrower.</div>
-
-    <section class="card" id="mailCard">
+    <section class="card">
       <p class="lbl"><span class="b">1</span>Who to write to</p>
       <div class="seg" id="mailWho" role="group" aria-label="Who to write to"></div>
       <p class="lbl" style="margin-top:20px"><span class="b">2</span>Tone</p>
@@ -447,7 +445,9 @@ const TONES = ["Polite", "Firm", "Final warning"];
 const mail = {who: null, tone: "Polite", to: {}, edits: {}};
 const toKey = () => state.case + "|" + mail.who, draftKey = () => toKey() + "|" + mail.tone;
 function makeDraft() {
-  const qs = CASES[state.case].questions[mail.who], borrower = mail.who === "Borrower";
+  const qs = CASES[state.case].questions[mail.who];
+  if (!qs) return {subject: "Your GST records review", body: "Dear Sir or Madam,\n\nWe have finished checking the GST records you shared, and we have no questions about them. You do not need to send anything more for this check.\n\nThis is not a decision on any loan.\n\nThank you for your help.\n\nRegards,\nCredit team"};
+  const borrower = mail.who === "Borrower";
   const open = {Polite: "We hope you are well. ", Firm: "", "Final warning": "This is our final request for the information below. "}[mail.tone];
   const about = borrower ? "We are reviewing the GST records you shared with us and need your help with the following:" : "We are reviewing GST records that include invoices from your business and need your help with the following:";
   const close = {Polite: "A reply when convenient would be a great help. Thank you.", Firm: "Please reply within 7 days, with copies of any supporting documents.",
@@ -457,12 +457,11 @@ function makeDraft() {
 }
 function mailSay(text) { $("mailMsg").textContent = text; }
 function renderEmail() {
-  const people = Object.keys(CASES[state.case].questions);
-  $("mailNone").hidden = people.length > 0; $("mailCard").hidden = !people.length; mailSay("");
-  if (!people.length) return;
+  const asked = Object.keys(CASES[state.case].questions), people = asked.length ? asked : ["Borrower"]; // a clean case still gets a closing note
+  mailSay(""); if (!asked.length) mail.tone = "Polite";
   if (!people.includes(mail.who)) mail.who = people[0];
   const buttons = (list, on) => list.map(x => `<button type="button" data-v="${x}" aria-pressed="${x === on}">${x}</button>`).join("");
-  $("mailWho").innerHTML = buttons(people, mail.who); $("mailTone").innerHTML = buttons(TONES, mail.tone);
+  $("mailWho").innerHTML = buttons(people, mail.who); $("mailTone").innerHTML = buttons(asked.length ? TONES : ["Polite"], mail.tone);
   const d = mail.edits[draftKey()] || makeDraft();
   $("mailTo").value = mail.to[toKey()] || ""; $("mailSubject").value = d.subject; $("mailBody").value = d.body;
 }

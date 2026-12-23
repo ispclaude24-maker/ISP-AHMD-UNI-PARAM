@@ -4,7 +4,7 @@ import { AgentError, prepare, finish, extractInvoice, borrowerGstin } from "./ag
 import { parseReport, toHtml } from "./report-view.js";
 import { getClient } from "./auth.js";
 import { syncCaseToSupabase, saveAnalysis } from "./backend.js";
-import { buildQueue, makeDraft, TONES, isEmail, parseEmails, mailtoUrl, gmailUrl } from "./supplier-mail.js";
+import { buildQueue, borrowerEntry, makeDraft, TONES, isEmail, parseEmails, mailtoUrl, gmailUrl } from "./supplier-mail.js";
 import { analyseLocally, BY_RULES } from "./local-analyst.js";
 import * as recon from "./reconcile-view.js";
 
@@ -120,10 +120,10 @@ function showPrepared(p) {
   if (p.scanNotes.length) $("flags").innerHTML += `<h3>invoice photos</h3><ul>${p.scanNotes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`;
   $("s-flags").hidden = false;
   $("s-report").hidden = true; setChatReport("");
-  showMail(p); showRecon(p.results);
+  showMail(p, p.result); showRecon(p.results);
   if (p.prompt) {
     // the answer comes at once from the built-in rules
-    try { showReport(finish(p, JSON.stringify(analyseLocally(p)), BY_RULES), BY_RULES); }
+    try { const result = finish(p, JSON.stringify(analyseLocally(p)), BY_RULES); showMail(p, result); showReport(result, BY_RULES); }
     catch (err) { console.error(err); say("error", "The built-in analysis could not finish. Check the files and try again."); }
   } else showReport(p.result);
 }
@@ -173,25 +173,27 @@ function renderMail() {
   const s = curSupplier(); if (!s) return;
   const tone = curTone(s), d = curDraft(s);
   $("mail-queue").innerHTML = mail.queue.map((x) => `<button type="button" class="mailq" data-g="${esc(x.gstin)}"${x.gstin === s.gstin ? ' aria-current="true"' : ""}>
-    <span class="mailq__t"><span>${esc(x.name)}</span><span>${inrText(x.risk)}</span></span>
-    <span class="mailq__s">${x.rows.length} invoice${x.rows.length > 1 ? "s" : ""}, ${esc(mail.tone[x.gstin] || x.auto)}${mail.done[x.gstin] ? ", handled" : ""}</span>
-    <span class="mailq__s">${esc(x.gstin)}</span></button>`).join("");
-  $("mail-tones").innerHTML = TONES.map((t) => `<button type="button" class="chip" data-tone="${esc(t)}" aria-pressed="${t === tone}">${esc(t)}</button>`).join("");
+    <span class="mailq__t"><span>${esc(x.name)}</span><span>${x.type === "borrower" ? "Borrower" : inrText(x.risk)}</span></span>
+    <span class="mailq__s">${x.type === "borrower" ? `${x.questions.length || "no"} question${x.questions.length === 1 ? "" : "s"}` : `${x.rows.length} invoice${x.rows.length > 1 ? "s" : ""}`}, ${esc(mail.tone[x.gstin] || x.auto)}${mail.done[x.gstin] ? ", handled" : ""}</span>
+    ${x.type === "borrower" ? "" : `<span class="mailq__s">${esc(x.gstin)}</span>`}</button>`).join("");
+  $("mail-tones").innerHTML = (s.tones || TONES).map((t) => `<button type="button" class="chip" data-tone="${esc(t)}" aria-pressed="${t === tone}">${esc(t)}</button>`).join("");
   const to = mail.to[s.gstin] ?? mail.preset[s.gstin] ?? "";
   $("mail-to").value = to; $("mail-to").removeAttribute("aria-invalid");
-  $("mail-to-note").textContent = to ? "" : "No email on file for this supplier. Type it here, or load a list of supplier emails below.";
+  $("mail-to-note").textContent = to ? "" : s.type === "borrower" ? "Type the borrower's email address here." : "No email on file for this supplier. Type it here, or load a list of supplier emails below.";
   $("mail-subject").value = d.subject; $("mail-body").value = d.body;
   $("mail-why").textContent = tone === s.auto ? `Why ${tone}: ${s.why}` : `You chose ${tone} instead of the suggested ${s.auto}. (${s.why})`;
   $("mail-done").textContent = mail.done[s.gstin] ? "mark as not handled" : "mark as handled";
 }
 
-function showMail(p) {
-  mail.queue = p.results ? buildQueue(p.results) : []; mail.sel = mail.queue[0]?.gstin ?? null;
+// Suppliers come first, then the borrower, who is in the list for every case with a report.
+function showMail(p, result) {
+  const suppliers = p.results ? buildQueue(p.results) : [];
+  mail.queue = result ? [...suppliers, borrowerEntry(p.name, result)] : suppliers; mail.sel = mail.queue[0]?.gstin ?? null;
   mail.tone = {}; mail.to = {}; mail.edits = {}; mail.done = {};
   $("s-mail").hidden = !mail.queue.length; mailSay("");
   if (!mail.queue.length) return;
-  const total = mail.queue.reduce((a, s) => a + s.risk, 0);
-  $("mail-intro").textContent = `${mail.queue.length} supplier${mail.queue.length > 1 ? "s have" : " has"} invoices that GSTR-2B does not back, ${inrText(total)} of credit in all. Pick a tone and check the text, then send it from here or from your own email app. Nothing is sent until you press send.`;
+  const total = suppliers.reduce((a, s) => a + s.risk, 0);
+  $("mail-intro").textContent = `${suppliers.length ? `${suppliers.length} supplier${suppliers.length > 1 ? "s have" : " has"} invoices that GSTR-2B does not back, ${inrText(total)} of credit in all.` : "No supplier needs chasing here, so the email goes to the borrower."} Pick a tone and check the text, then send it from here or from your own email app. Nothing is sent until you press send.`;
   renderMail();
 }
 
