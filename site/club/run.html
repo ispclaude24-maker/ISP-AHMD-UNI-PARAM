@@ -35,7 +35,7 @@
     <p>The real agent, in your browser. Add any borrower’s GST files and get the report.</p>
   </div>
 
-  <div class="note" role="note"><b>Your original files stay on this device</b><p>LedgerLens reads the files in this page. When you are signed in and press “Run the agent”, the extracted case records — monthly figures, evidence text, supplier details and invoice fields — are saved to your private Supabase account. The original CSV, JSON and invoice photos are not uploaded or stored. If you request Claude’s second opinion, the saved case records are read by the authenticated LedgerLens backend and sent to Anthropic for that answer. You can still run the local analysis without signing in, but it will not be saved.</p></div>
+  <div class="note" role="note"><b>Your original files stay on this device</b><p>LedgerLens reads the files in this page. When you are signed in and press “Run the agent”, the extracted case records — monthly figures, evidence text, supplier details and invoice fields — are saved to your private Supabase account. The original CSV, JSON and invoice photos are not uploaded or stored. If you ask the chatbot a question, the report is sent to a free AI service for that answer. You can still run the local analysis without signing in, but it will not be saved.</p></div>
 
   <form id="case" class="panel" novalidate>
     <h2>1. The case</h2>
@@ -77,7 +77,7 @@
 </div></section>
 
 <section id="s-mail" class="section-gap" hidden><div class="mailwrap">
-  <div class="head"><h2>5. Email the suppliers</h2></div>
+  <div class="head"><h2>5. Draft and send supplier emails</h2></div>
   <p class="lead" id="mail-intro"></p>
   <div class="mail">
     <div class="mail__queue" id="mail-queue" aria-label="Suppliers to email"></div>
@@ -109,26 +109,6 @@
       <button class="btn btn--solid" id="chat-send" type="submit">Ask</button>
     </form>
     <p class="muted">Each question sends this report, including the business name and invoice details, to a free AI service: Groq, or Google Gemini as backup. Google may use free-tier content to improve its products, so use sample or synthetic data only. The chatbot can be wrong; check it against the report.</p>
-  </section>
-
-  <section id="s-ask" class="panel" hidden>
-    <h2>7. A second opinion from Claude, optional</h2>
-    <p class="muted">The report above is already complete. Ask Claude for a deeper read of the evidence, here or by hand for free.</p>
-    <div class="actions"><button class="btn btn--solid" id="auto" type="button">Get Claude’s second opinion</button></div>
-    <p id="auto-status" class="muted" role="status"></p>
-    <p id="error4" class="agent__error" role="alert" hidden></p>
-    <p class="muted">Pressing the button asks the authenticated Supabase backend to read this saved borrower’s records and send the relevant structured data to Claude. It needs a signed-in account and a configured Anthropic API key. Do not use real borrower data unless you are authorised to share it with the service. The free steps below send nothing until you paste.</p>
-    <h3 class="rpt-label">Or do it by hand, free</h3>
-    <ol class="steps">
-      <li>Copy the question. <button class="btn" id="copy" type="button">Copy the question</button> <a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">Open claude.ai</a></li>
-      <li>In claude.ai start a new chat and paste it as one message. The free plan works.</li>
-      <li>Copy Claude’s whole reply and paste it below.</li>
-    </ol>
-    <label for="prompt" class="visually-hidden">The question for Claude</label>
-    <textarea id="prompt" class="agent__box" rows="6" readonly></textarea>
-    <div class="field"><label for="reply">Claude’s reply</label><textarea id="reply" class="agent__box" rows="8" placeholder='{"evidence_origins": ...}'></textarea></div>
-    <div class="actions"><button class="btn btn--solid" id="finish" type="button">Finish the report</button><button class="btn" id="sample-reply" type="button" hidden>Paste the sample reply</button></div>
-    <p id="error2" class="agent__error" role="alert" hidden></p>
   </section>
 </div></main>
 

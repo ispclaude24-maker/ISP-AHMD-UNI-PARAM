@@ -324,7 +324,7 @@ html:not(.js) .dust { display: none; }
 @media (max-width: 900px) { .mail { grid-template-columns: minmax(0, 1fr); } }
 
 @media print {
-  .bar, .foot, .progress, .skip, body::after, .page__head, .note, #case, #s-flags, #s-ask, #s-chat, #s-mail, #s-recon .actions, #s-report .actions { display: none !important; }
+  .bar, .foot, .progress, .skip, body::after, .page__head, .note, #case, #s-flags, #s-chat, #s-mail, #s-recon .actions, #s-report .actions { display: none !important; }
   html, body, .page, .section-gap { background: var(--paper) !important; color: var(--print-ink) !important; }
   .page { padding-top: 0; }
   .rating b, .agent__report * { color: var(--print-ink) !important; background: transparent !important; text-shadow: none; }

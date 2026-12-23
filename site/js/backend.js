@@ -99,20 +99,6 @@ export async function syncCaseToSupabase(prepared, rawFiles) {
   return { client, borrowerId, userId: user.id };
 }
 
-export async function askSupabaseAgent(client, borrowerId, question) {
-  const { data, error } = await client.functions.invoke("ledgerlens-agent", {
-    body: { borrower_id: borrowerId, question },
-  });
-  if (error) {
-    let detail = null;
-    try { detail = await error.context?.clone?.().json(); } catch {}
-    throw new Error(detail?.setup || detail?.error || error.message || "Could not reach the LedgerLens Supabase agent.");
-  }
-  if (data?.error) throw new Error(data.setup || data.error);
-  if (!data?.answer) throw new Error("The LedgerLens backend returned no answer.");
-  return data.answer;
-}
-
 export async function saveAnalysis(client, borrowerId, prepared, result, model = "local-rules") {
   const { data: run, error } = await client.from("analysis_runs").insert({
     borrower_id: borrowerId, status: "completed",

@@ -94,8 +94,8 @@ ol.q{margin:0;padding-left:20px;font-size:14px;display:flex;flex-direction:colum
   <nav aria-label="Steps">
     <button class="pill" data-go="case">1 Case</button>
     <button class="pill" data-go="flags">2 Red flags</button>
-    <button class="pill" data-go="ask">3 Ask Claude</button>
-    <button class="pill" data-go="report">4 Report</button>
+    <button class="pill" data-go="report">3 Report</button>
+    <button class="pill" data-go="email">4 Draft email</button>
   </nav>
   <span class="who">Credit analyst · Lender desk</span>
 </header>
@@ -144,17 +144,6 @@ ol.q{margin:0;padding-left:20px;font-size:14px;display:flex;flex-direction:colum
       </table></div>
     </section>
 
-    <section class="card">
-      <p class="lbl"><span class="b">4</span>How to ask Claude</p>
-      <div class="grid2">
-        <label class="opt"><input type="radio" name="mode" value="free" checked><span><strong>Free: paste into claude.ai</strong><br><span class="dim" style="font-size:13px">Copy the question, paste the reply back. No API key.</span></span></label>
-        <label class="opt"><input type="radio" name="mode" value="api"><span><strong>Automatic: Claude API (paid)</strong><br><span class="dim" style="font-size:13px">Needs ANTHROPIC_API_KEY. Skips the copy-paste.</span></span></label>
-      </div>
-      <label class="f" id="modelWrap" hidden style="margin-top:14px;max-width:360px">Claude model
-        <select><option>claude-sonnet-5-5 (default)</option><option>claude-opus-5-5 (hard cases)</option></select>
-      </label>
-    </section>
-
     <div class="row"><button class="btn primary" id="investigate">Investigate →</button></div>
   </div>
   <aside>
@@ -162,7 +151,7 @@ ol.q{margin:0;padding-left:20px;font-size:14px;display:flex;flex-direction:colum
     <div class="n"><span class="b">1</span><span>One folder per borrower. Three synthetic samples ship with the app.</span></div>
     <div class="n"><span class="b">2</span><span>figures.csv needs at least 6 months. Register + GSTR-2B JSON are optional and switch on invoice matching.</span></div>
     <div class="n"><span class="b">3</span><span>Each item is tagged on load: anything the borrower or a supplier says is a Statement and carries no weight.</span></div>
-    <div class="n"><span class="b">4</span><span>Free mode is the default. A borrower with no red flags is rated Low without asking Claude.</span></div>
+    <div class="n"><span class="b">4</span><span>A borrower with no red flags is rated Low straight away.</span></div>
   </aside>
 </main>
 
@@ -176,7 +165,7 @@ ol.q{margin:0;padding-left:20px;font-size:14px;display:flex;flex-direction:colum
       </div>
       <div class="row">
         <button class="btn ghost" data-go="case">← Change case</button>
-        <button class="btn primary" id="toNext"></button>
+        <button class="btn primary" id="toNext">See report →</button>
       </div>
     </div>
 
@@ -225,57 +214,7 @@ ol.q{margin:0;padding-left:20px;font-size:14px;display:flex;flex-direction:colum
   </aside>
 </main>
 
-<!-- 3 ASK -->
-<main id="ask" hidden>
-  <div class="col">
-    <div class="top">
-      <div>
-        <h1>Ask Claude for free</h1>
-        <p class="sub">Claude tests every explanation against the evidence. The code then checks its reply and applies the rating rules.</p>
-      </div>
-      <a class="btn ghost" href="https://claude.ai/new" target="_blank" rel="noopener">Open claude.ai ↗</a>
-    </div>
-
-    <div class="empty" id="askSkip" hidden></div>
-
-    <section class="card askStep">
-      <p class="lbl"><span class="b">1</span>Three steps</p>
-      <ol class="steps">
-        <li>Copy the question below.</li>
-        <li>Open claude.ai, start a new chat and paste it as one message. The free plan works.</li>
-        <li>Copy Claude's whole reply and paste it in the box below.</li>
-      </ol>
-    </section>
-
-    <section class="card askStep">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
-        <p class="lbl" style="margin:0"><span class="b">2</span>The question</p>
-        <button class="btn ghost" id="copyBtn" style="min-height:36px;padding:0 14px;font-size:13px">Copy question</button>
-      </div>
-      <pre id="prompt"></pre>
-    </section>
-
-    <section class="card askStep">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
-        <p class="lbl" style="margin:0"><span class="b">3</span>Claude's reply</p>
-        <button class="btn ghost" id="exampleBtn" style="min-height:36px;padding:0 14px;font-size:13px">Paste example reply</button>
-      </div>
-      <label for="reply" class="dim" style="font-size:13px">Paste the whole reply, JSON included</label>
-      <textarea id="reply" rows="8" style="width:100%;margin-top:6px" placeholder='{"evidence_origins": ...}'></textarea>
-      <p class="dim" id="checkMsg" style="font-size:13px;margin:10px 0 0"></p>
-    </section>
-
-    <div class="row"><button class="btn ghost" data-go="flags">← Back</button><button class="btn primary" id="finish">Finish report →</button></div>
-  </div>
-  <aside>
-    <strong>Notes</strong>
-    <div class="n"><span class="b">1</span><span>Free by default: no API key, no cost. Automatic mode skips this screen.</span></div>
-    <div class="n"><span class="b">2</span><span>The question lists the figures, red flags, evidence and six known patterns to test.</span></div>
-    <div class="n"><span class="b">3</span><span>A malformed reply is rejected with the reason; the analyst can paste again.</span></div>
-  </aside>
-</main>
-
-<!-- 4 REPORT -->
+<!-- 3 REPORT -->
 <main id="report" hidden>
   <div class="col">
     <div class="top">
@@ -285,7 +224,8 @@ ol.q{margin:0;padding-left:20px;font-size:14px;display:flex;flex-direction:colum
       </div>
       <div class="row">
         <button class="btn ghost" data-go="case">New case</button>
-        <button class="btn primary" id="dl">Download report</button>
+        <button class="btn ghost" id="dl">Download report</button>
+        <button class="btn primary" data-go="email">Draft email →</button>
       </div>
     </div>
 
@@ -312,7 +252,7 @@ ol.q{margin:0;padding-left:20px;font-size:14px;display:flex;flex-direction:colum
         <div id="questions" style="display:flex;flex-direction:column;gap:12px"></div>
       </section>
     </div>
-    <p class="disclaimer">Academic prototype on synthetic data. Verdicts shown are illustrative, not a live Claude run. Not credit or tax advice.</p>
+    <p class="disclaimer">Academic prototype on synthetic data. Verdicts shown are illustrative, not a live run. Not credit or tax advice.</p>
   </div>
   <aside>
     <strong>Notes</strong>
@@ -320,6 +260,46 @@ ol.q{margin:0;padding-left:20px;font-size:14px;display:flex;flex-direction:colum
     <div class="n"><span class="b">2</span><span>Statements never appear as evidence for or against a verdict.</span></div>
     <div class="n"><span class="b">3</span><span>Each check says which explanations it settles.</span></div>
     <div class="n"><span class="b">4</span><span>Split between the borrower and named suppliers; written to test claims, not invite a story.</span></div>
+  </aside>
+</main>
+
+<!-- 4 EMAIL -->
+<main id="email" hidden>
+  <div class="col">
+    <div class="top">
+      <div>
+        <h1>Draft and send an email</h1>
+        <p class="sub">The report's questions, written as an email. Check it before you send it.</p>
+      </div>
+      <button class="btn ghost" data-go="report">← Back to report</button>
+    </div>
+
+    <div class="empty" id="mailNone" hidden>No red flags, so there is nothing to ask this borrower.</div>
+
+    <section class="card" id="mailCard">
+      <p class="lbl"><span class="b">1</span>Who to write to</p>
+      <div class="seg" id="mailWho" role="group" aria-label="Who to write to"></div>
+      <p class="lbl" style="margin-top:20px"><span class="b">2</span>Tone</p>
+      <div class="seg" id="mailTone" role="group" aria-label="Tone of the email"></div>
+      <p class="lbl" style="margin-top:20px"><span class="b">3</span>The email</p>
+      <div style="display:grid;gap:14px">
+        <label class="f">To<input type="text" inputmode="email" id="mailTo" autocomplete="off" spellcheck="false" placeholder="name@example.com"></label>
+        <label class="f">Subject<input type="text" id="mailSubject" autocomplete="off" maxlength="200"></label>
+        <label class="f">Message<textarea id="mailBody" rows="15" maxlength="6000" style="width:100%"></textarea></label>
+      </div>
+      <div class="row" style="margin-top:16px;flex-wrap:wrap">
+        <button class="btn primary" id="mailSend">Send email now</button>
+        <button class="btn ghost" id="mailGmail">Open in Gmail</button>
+        <button class="btn ghost" id="mailCopy">Copy the email</button>
+      </div>
+      <p id="mailMsg" role="status" style="font-size:14px;margin:12px 0 0"></p>
+    </section>
+  </div>
+  <aside>
+    <strong>Notes</strong>
+    <div class="n"><span class="b">1</span><span>The borrower, or a supplier named in the report.</span></div>
+    <div class="n"><span class="b">2</span><span>Changing the tone rewrites the draft. Your edits to each draft are kept until you reload the page.</span></div>
+    <div class="n"><span class="b">3</span><span>Nothing is sent until you press send. These sample cases are made up, so test with your own address.</span></div>
   </aside>
 </main>
 
@@ -386,8 +366,8 @@ const label = m => new Date(m + "-01").toLocaleString("en-IN", {month:"short", y
 const pct = (p, w) => w === 0 ? (p > 0 ? Infinity : 0) : p / w * 100;
 const $ = id => document.getElementById(id);
 
-const state = {case: "fake_invoices", mode: "free"};
-const ORDER = ["case","flags","ask","report"];
+const state = {case: "fake_invoices"};
+const ORDER = ["case","flags","report","email"];
 
 function measure(c) {
   const m = c.months.map(([mo,cl,av,out,pu]) => ({mo, cl, av, out, pu, gap: cl - av, gp: pct(cl - av, av), cov: pct(cl, out)}));
@@ -411,15 +391,14 @@ function go(screen) {
   if (!ORDER.includes(screen)) screen = "case";
   renderCase();
   if (screen !== "case") renderFlags();
-  if (screen === "ask") renderAsk();
   if (screen === "report") renderReport();
+  if (screen === "email") renderEmail();
   ORDER.forEach(s => $(s).hidden = s !== screen);
   document.querySelectorAll(".pill").forEach(b => b.dataset.go === screen ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"));
   const h = state.case + "/" + screen;
   if (location.hash.slice(1) !== h) { try { history.replaceState(null, "", "#" + h); } catch {} }
   window.scrollTo(0, 0);
 }
-function skipAsk() { return state.mode === "api" || measure(CASES[state.case]).flags.length === 0; }
 function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("on"); setTimeout(() => el.classList.remove("on"), 1800); }
 
 function renderCase() {
@@ -442,43 +421,16 @@ function renderFlags() {
   $("kpis").innerHTML = [["Credit claimed (3B)", lakh(r.cl), ""],["Backed by GSTR-2B", lakh(r.av), ""],["ITC gap", lakh(r.cl - r.av), `${r.tot.toFixed(1)}% of backed`],["Red flags", r.flags.length, r.flags.length ? "need explaining" : "none"]]
     .map(([k,v,s],i) => `<div class="kpi ${i===2 && r.tot > 5 ? "em" : ""}"><span>${k}</span><b>${v}</b><span>${s}</span></div>`).join("");
   $("flagList").innerHTML = r.flags.length ? r.flags.map((f,i) => `<div class="flag"><span class="chip solid" style="flex:none;align-self:flex-start">Flag ${i+1}</span><span>${f}</span></div>`).join("")
-    : `<div class="empty">No red flags in the GST figures. LedgerLens rates this borrower Low without asking Claude.</div>`;
+    : `<div class="empty">No red flags in the GST figures. LedgerLens rates this borrower Low straight away.</div>`;
   const max = Math.max(...r.m.map(x => Math.max(x.cl, x.av)));
   $("bars").innerHTML = r.m.map(x => `<div class="bar"><span>${label(x.mo)}</span><div class="track" role="img" aria-label="${label(x.mo)}: claimed ${rs(x.cl)}, backed ${rs(x.av)}"><i class="c" style="width:${x.cl/max*100}%"></i><i class="a" style="width:${Math.min(x.cl,x.av)/max*100}%"></i></div><span class="num">${x.gp > 0 ? x.gp.toFixed(0) + "%" : "—"}</span></div>`).join("");
   $("monthBody").innerHTML = r.m.map(x => `<tr><td>${label(x.mo)}</td><td class="num">${rs(x.cl)}</td><td class="num">${rs(x.av)}</td><td class="num">${rs(x.gap)}</td><td class="num ${x.gp > 10 ? "hit" : ""}">${x.gp.toFixed(1)}%</td><td class="num ${x.cov > 90 ? "hit" : ""}">${x.cov.toFixed(1)}%</td></tr>`).join("");
   $("matchCard").hidden = state.case !== "fake_invoices";
-  $("toNext").textContent = skipAsk() ? "See report →" : "Ask Claude →";
-}
-
-function renderAsk() {
-  const c = CASES[state.case], r = measure(c);
-  $("prompt").textContent =
-`You are helping a bank's credit analyst understand why an MSME borrower's GST input tax credit looks odd.
-
-Borrower: ${state.case}
-Red flags:
-${r.flags.map(f => "- " + f).join("\n")}
-
-Monthly figures (claimed in 3B / backed by 2B / output tax):
-${r.m.map(x => `- ${x.mo}: ${x.cl} / ${x.av} / ${x.out}`).join("\n")}
-
-Evidence:
-${c.evidence.map(([id,s,f]) => `- ${id} (${s}): ${f}`).join("\n")}
-
-Test each known pattern (timing gap, clerical error, supplier not filing, blocked or ineligible credit, fake invoices, circular trading) and any you add. Statements by the borrower or a supplier never count as evidence. Answer in the JSON format below…`;
-  $("reply").value = ""; $("checkMsg").textContent = "";
-  const skip = skipAsk();
-  document.querySelectorAll(".askStep").forEach(s => s.hidden = skip);
-  $("askSkip").hidden = !skip;
-  $("askSkip").textContent = state.mode === "api"
-    ? "Automatic mode asks Claude through the API, so there is nothing to copy or paste. Go straight to the report."
-    : "No red flags in the GST figures, so LedgerLens rates this borrower Low without asking Claude.";
-  $("finish").textContent = skip ? "See report →" : "Finish report →";
 }
 
 function renderReport() {
   const c = CASES[state.case];
-  $("repSub").textContent = `${state.case} · ${state.mode === "api" ? "automatic mode" : "free paste mode"} · ${new Date().toLocaleDateString("en-IN", {day:"numeric", month:"short", year:"numeric"})}`;
+  $("repSub").textContent = `${state.case} · ${new Date().toLocaleDateString("en-IN", {day:"numeric", month:"short", year:"numeric"})}`;
   $("level").textContent = c.level; $("level").className = "big " + c.level;
   $("reason").textContent = c.reason;
   $("hypCard").hidden = $("actCards").hidden = c.hyps.length === 0;
@@ -486,6 +438,57 @@ function renderReport() {
   $("checks").innerHTML = c.checks.map(x => `<li>${x}</li>`).join("");
   $("questions").innerHTML = Object.entries(c.questions).map(([who, qs]) => `<div><b style="font-size:14px">${who}</b><ol class="q" style="margin-top:6px">${qs.map(q => `<li>${q}</li>`).join("")}</ol></div>`).join("");
 }
+
+// ---- drafting and sending an email
+const TONES = ["Polite", "Firm", "Final warning"];
+const mail = {who: null, tone: "Polite", to: {}, edits: {}};
+const toKey = () => state.case + "|" + mail.who, draftKey = () => toKey() + "|" + mail.tone;
+function makeDraft() {
+  const qs = CASES[state.case].questions[mail.who], borrower = mail.who === "Borrower";
+  const open = {Polite: "We hope you are well. ", Firm: "", "Final warning": "This is our final request for the information below. "}[mail.tone];
+  const about = borrower ? "We are reviewing the GST records you shared with us and need your help with the following:" : "We are reviewing GST records that include invoices from your business and need your help with the following:";
+  const close = {Polite: "A reply when convenient would be a great help. Thank you.", Firm: "Please reply within 7 days, with copies of any supporting documents.",
+    "Final warning": borrower ? "If we do not hear from you within 3 days, we will not be able to take our review further." : "If we do not hear from you within 3 days, we will complete our review without your answer."}[mail.tone];
+  return {subject: (mail.tone === "Final warning" ? "Final warning: " : "") + "Information needed for our GST review",
+    body: `Dear ${borrower ? "Sir or Madam" : mail.who + " team"},\n\n${open}${about}\n\n${qs.map((q, i) => `${i + 1}. ${q}`).join("\n")}\n\n${close}\n\nRegards,\nCredit team`};
+}
+function mailSay(text) { $("mailMsg").textContent = text; }
+function renderEmail() {
+  const people = Object.keys(CASES[state.case].questions);
+  $("mailNone").hidden = people.length > 0; $("mailCard").hidden = !people.length; mailSay("");
+  if (!people.length) return;
+  if (!people.includes(mail.who)) mail.who = people[0];
+  const buttons = (list, on) => list.map(x => `<button type="button" data-v="${x}" aria-pressed="${x === on}">${x}</button>`).join("");
+  $("mailWho").innerHTML = buttons(people, mail.who); $("mailTone").innerHTML = buttons(TONES, mail.tone);
+  const d = mail.edits[draftKey()] || makeDraft();
+  $("mailTo").value = mail.to[toKey()] || ""; $("mailSubject").value = d.subject; $("mailBody").value = d.body;
+}
+function mailReady() {
+  const to = $("mailTo").value.trim();
+  if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/.test(to)) { mailSay("Add a valid email address in To first."); $("mailTo").focus(); return null; }
+  return {to, subject: $("mailSubject").value, body: $("mailBody").value};
+}
+for (const [id, key] of [["mailWho", "who"], ["mailTone", "tone"]]) $(id).addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (b) { mail[key] = b.dataset.v; renderEmail(); } });
+$("mailTo").addEventListener("input", () => { mail.to[toKey()] = $("mailTo").value; });
+for (const id of ["mailSubject", "mailBody"]) $(id).addEventListener("input", () => { mail.edits[draftKey()] = {subject: $("mailSubject").value, body: $("mailBody").value}; });
+$("mailGmail").addEventListener("click", () => { const m = mailReady(); if (!m) return;
+  window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(m.to)}&su=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`, "_blank", "noopener");
+  mailSay("Opened in Gmail in a new tab. Check it there and press send."); });
+$("mailCopy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(`To: ${$("mailTo").value.trim()}\nSubject: ${$("mailSubject").value}\n\n${$("mailBody").value}`); mailSay("Copied. Paste it into any email."); } catch { mailSay("Select the text and copy it."); } });
+$("mailSend").addEventListener("click", async () => {
+  const m = mailReady(); if (!m) return;
+  const btn = $("mailSend"); btn.disabled = true; mailSay("Sending…");
+  try {
+    const {getClient} = await import("../js/auth.js"), client = await getClient();
+    const token = client && (await client.auth.getSession()).data.session?.access_token;
+    if (!token) throw new Error("sign in first");
+    const r = await fetch("/api/send-email", {method: "POST", headers: {"content-type": "application/json", authorization: "Bearer " + token}, body: JSON.stringify(m)});
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || "the mail service answered " + r.status);
+    mailSay(`Sent to ${m.to}. Replies go to the address you are signed in with.`);
+  } catch (err) { mailSay(`Not sent: ${err instanceof TypeError ? "the mail service could not be reached" : err.message}. You can send it yourself with “Open in Gmail”.`); }
+  finally { btn.disabled = false; }
+});
 
 // wiring
 document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => go(b.dataset.go)));
@@ -495,19 +498,8 @@ document.querySelectorAll("[data-src]").forEach(b => b.addEventListener("click",
   $("sampleWrap").hidden = b.dataset.src === "upload";
   if (b.dataset.src === "upload") toast("Uploads work in the Streamlit app; this prototype uses the samples.");
 }));
-document.querySelectorAll("input[name=mode]").forEach(r => r.addEventListener("change", () => { state.mode = r.value; $("modelWrap").hidden = r.value !== "api"; }));
 $("investigate").addEventListener("click", () => go("flags"));
-$("toNext").addEventListener("click", () => go(skipAsk() ? "report" : "ask"));
-$("copyBtn").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("prompt").textContent); toast("Question copied"); } catch { toast("Select the text and copy it"); } });
-$("exampleBtn").addEventListener("click", () => { $("reply").value = '{"evidence_origins": {...}, "hypotheses": [...], "next_checks": [...], "questions": [...]}'; $("reply").dispatchEvent(new Event("input")); });
-$("reply").addEventListener("input", () => { $("checkMsg").textContent = $("reply").value.trim() ? "Reply received. The code will check it and apply the rating rules." : ""; });
-$("finish").addEventListener("click", () => {
-  if (!skipAsk() && !$("reply").value.trim()) {
-    $("checkMsg").textContent = "Paste Claude's reply first, or click “Paste example reply” to try the demo.";
-    $("reply").focus(); return;
-  }
-  go("report");
-});
+$("toNext").addEventListener("click", () => go("report"));
 $("dl").addEventListener("click", () => {
   const c = CASES[state.case];
   const md = `# LedgerLens report: ${state.case}\n\n## Risk rating\n\n**${c.level}**: ${c.reason}\n\n## Explanations tested\n\n${c.hyps.map(h => `- ${h[0]} (${h[1]}): ${h[2]}. ${h[4]}`).join("\n") || "None."}\n\n## Next checks\n\n${c.checks.map((x,i) => `${i+1}. ${x}`).join("\n") || "None."}\n`;

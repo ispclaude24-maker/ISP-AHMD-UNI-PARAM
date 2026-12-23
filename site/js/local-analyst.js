@@ -5,8 +5,7 @@
 // checks (a statement can never support or contradict anything) and the same rating rules.
 //
 // It reads evidence text for known signs, so it is only as good as the wording it is given. It never invents
-// evidence, and when the signs are thin it says "untested" rather than guessing. Claude is the optional,
-// deeper second opinion.
+// evidence, and when the signs are thin it says "untested" rather than guessing.
 import DATA from "./agent-data.js";
 import { MATCHED, MISSING_IN_2B, AMOUNT_MISMATCH, WRONG_GSTIN } from "./agent.js";
 
