@@ -9,6 +9,9 @@ import { buildQueue, makeDraft, TONES, isEmail, parseEmails, mailtoUrl } from ".
 import { analyseLocally, BY_RULES } from "./local-analyst.js";
 import * as recon from "./reconcile-view.js";
 
+// the older page (agent.html) has no chat section
+const { setChatReport } = document.getElementById("s-chat") ? await import("./chat.js") : { setChatReport() {} };
+
 const $ = (id) => document.getElementById(id);
 const FILES = ["figures", "evidence", "register", "gstr2b"];
 const FILE_LABEL = { figures: "figures", evidence: "evidence", register: "purchase register", gstr2b: "GSTR-2B" };
@@ -87,6 +90,7 @@ function showReport(result, by = null) {
     : by ? `Answered on the spot by ${by}, no AI involved. Press “get Claude's second opinion” below for a deeper read.` : "";
   $("report").innerHTML = toHtml(parseReport(full));
   $("s-report").hidden = false;
+  setChatReport(full);
   state.resultBy = by;
   void persistReport();
   $("s-report").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -120,7 +124,7 @@ function showPrepared(p) {
   if (p.scanNotes.length) $("flags").innerHTML += `<h3>invoice photos</h3><ul>${p.scanNotes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`;
   $("s-flags").hidden = false;
   $("s-ask").hidden = !p.prompt;
-  $("s-report").hidden = true;
+  $("s-report").hidden = true; setChatReport("");
   showMail(p); showRecon(p.results);
   if (p.prompt) {
     $("prompt").value = p.prompt;
@@ -354,6 +358,7 @@ $("startover").addEventListener("click", () => {
   $("case").reset(); state.files = {}; state.scanFiles = []; state.prepared = state.result = null; state.backend = null;
   document.querySelectorAll("#case output").forEach((o) => (o.textContent = ""));
   for (const id of ["s-flags", "s-ask", "s-report", "s-recon", "s-mail"]) $(id).hidden = true;
+  setChatReport("");
   mail.queue = []; mail.sel = null; $("o-mails").textContent = ""; mailSay("");
   say("error", ""); status("");
 });

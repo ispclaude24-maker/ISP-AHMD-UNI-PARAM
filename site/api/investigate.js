@@ -133,3 +133,5 @@ module.exports = async function handler(req, res) {
     return res.status(timedOut ? 504 : 502).json({ error: timedOut ? "timeout" : "network", message: timedOut ? "The AI took too long. Try again, or use the free paste steps." : "Could not reach the AI. Try again, or use the free paste steps." });
   } finally { clearTimeout(timer); }
 };
+module.exports.whoIs = whoIs; // shared with chat.js
+module.exports.ORIGINS = ORIGINS;

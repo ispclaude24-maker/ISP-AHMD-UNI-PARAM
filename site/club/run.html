@@ -94,8 +94,24 @@
   <div class="field mail__list"><label for="f-mails">Optional: supplier emails, a CSV with GSTIN and email columns</label><input id="f-mails" type="file" accept=".csv,text/csv"><output id="o-mails"></output></div>
 </div></section>
 
+  <section id="s-chat" class="panel" aria-labelledby="chat-h" hidden>
+    <h2 id="chat-h">6. Ask the chatbot</h2>
+    <p class="muted">Free answers about this report, in plain words.</p>
+    <div id="chat-log" class="chat__log" role="log" aria-label="Conversation" tabindex="0"></div>
+    <div class="chips" role="group" aria-label="Suggested questions">
+      <button class="chip" type="button" data-ask>Why did it get this rating?</button>
+      <button class="chip" type="button" data-ask>What should I check first?</button>
+      <button class="chip" type="button" data-ask>What is GSTR-2B?</button>
+    </div>
+    <form id="chat-form" class="chat__form">
+      <div class="field"><label for="chat-q">Your question</label><input id="chat-q" type="text" maxlength="1000" autocomplete="off" required></div>
+      <button class="btn btn--solid" id="chat-send" type="submit">Ask</button>
+    </form>
+    <p class="muted">Each question sends this report, including the business name and invoice details, to a free AI service: Groq, or Google Gemini as backup. Google may use free-tier content to improve its products, so use sample or synthetic data only. The chatbot can be wrong; check it against the report.</p>
+  </section>
+
   <section id="s-ask" class="panel" hidden>
-    <h2>6. A second opinion from Claude, optional</h2>
+    <h2>7. A second opinion from Claude, optional</h2>
     <p class="muted">The report above is already complete. Ask Claude for a deeper read of the evidence, here or by hand for free.</p>
     <div class="actions"><button class="btn btn--solid" id="auto" type="button">Get Claude’s second opinion</button></div>
     <p id="auto-status" class="muted" role="status"></p>

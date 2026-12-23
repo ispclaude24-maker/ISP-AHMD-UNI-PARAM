@@ -324,7 +324,7 @@ html:not(.js) .dust { display: none; }
 @media (max-width: 900px) { .mail { grid-template-columns: minmax(0, 1fr); } }
 
 @media print {
-  .bar, .foot, .progress, .skip, body::after, .page__head, .note, #case, #s-flags, #s-ask, #s-mail, #s-recon .actions, #s-report .actions { display: none !important; }
+  .bar, .foot, .progress, .skip, body::after, .page__head, .note, #case, #s-flags, #s-ask, #s-chat, #s-mail, #s-recon .actions, #s-report .actions { display: none !important; }
   html, body, .page, .section-gap { background: var(--paper) !important; color: var(--print-ink) !important; }
   .page { padding-top: 0; }
   .rating b, .agent__report * { color: var(--print-ink) !important; background: transparent !important; text-shadow: none; }
@@ -452,6 +452,18 @@ html:not(.js) .rail__dot { left: 90%; } html:not(.js) .rail .rail__hit { color: 
 .agent__report td[data-tone=""] { background: none; font-weight: inherit; }
 .agent__flag { border-left: 4px solid var(--mid); background: color-mix(in oklab, var(--mid) 7%, var(--night)); }
 .agent__clear { padding: var(--s-3) var(--s-4); border: 1px solid var(--ok); border-left-width: 4px; border-radius: 2px; color: var(--ok); background: color-mix(in oklab, var(--ok) 8%, var(--night)); }
+
+/* the report chatbot */
+.chat__log { display: flex; flex-direction: column; gap: var(--s-3); max-height: 420px; overflow-y: auto; margin-block: var(--s-4); padding: var(--s-4); border: 1px solid var(--line-2); border-radius: 2px; background: var(--void); }
+.chat__msg { max-width: min(68ch, 88%); padding: var(--s-3) var(--s-4); border-radius: 2px; overflow-wrap: anywhere; align-self: flex-start; }
+.chat__msg--bot { display: grid; gap: var(--s-2); background: var(--smoke); }
+.chat__msg--bot ul, .chat__msg--bot ol { padding-left: var(--s-5); list-style: revert; }
+.chat__msg--user { align-self: flex-end; border: 1px solid var(--brass); }
+.chat__msg--wait { color: var(--muted); }
+.chat__msg--error { border: 1px solid var(--alert); color: var(--alert); }
+.chat__form { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s-3); margin-block: var(--s-4); }
+.chat__form .field { flex: 1 1 260px; }
+.chat__form .btn { min-height: 48px; }
 
 /* the landing page keeps its lighter text; the other pages use the bolder weight */
 :root:has(.hero) body { font-weight: 400; }
