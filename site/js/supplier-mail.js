@@ -90,6 +90,11 @@ export function parseEmails(text) {
   return { map, skipped, error: null };
 }
 
+/** A Gmail compose window with the draft filled in, for people without an email app. */
+export function gmailUrl(to, subject, body) {
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(String(to).trim())}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 /** A mailto: link that opens the person's own email app with the draft filled in. */
 export function mailtoUrl(to, subject, body) {
   return `mailto:${encodeURIComponent(String(to).trim()).replace(/%40/g, "@")}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body).replace(/%0A/g, "%0D%0A")}`;

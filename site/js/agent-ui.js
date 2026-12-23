@@ -5,7 +5,7 @@ import agentData from "./agent-data.js";
 import { parseReport, toHtml } from "./report-view.js";
 import { getClient } from "./auth.js";
 import { syncCaseToSupabase, askSupabaseAgent, saveAnalysis } from "./backend.js";
-import { buildQueue, makeDraft, TONES, isEmail, parseEmails, mailtoUrl } from "./supplier-mail.js";
+import { buildQueue, makeDraft, TONES, isEmail, parseEmails, mailtoUrl, gmailUrl } from "./supplier-mail.js";
 import { analyseLocally, BY_RULES } from "./local-analyst.js";
 import * as recon from "./reconcile-view.js";
 
@@ -225,11 +225,16 @@ $("mail-send")?.addEventListener("click", async () => {
     const r = await fetch("/api/send-email", { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
       body: JSON.stringify({ to, subject: $("mail-subject").value, body: $("mail-body").value }) });
     const j = await r.json().catch(() => ({}));
-    if (!r.ok) { mailSay(`Not sent: ${j.error || "the mail service answered " + r.status}.`, true); return; }
+    if (!r.ok) { mailSay(`Not sent: ${j.error || "the mail service answered " + r.status}. You can send it yourself with “Open in Gmail”.`, true); return; }
     if (mail.sel) mail.done[mail.sel] = true;
     renderMail(); mailSay(`Sent to ${to}. Replies go to the address you are signed in with.`);
   } catch { mailSay("Not sent: could not reach the mail service.", true); }
   finally { btn.disabled = false; }
+});
+$("mail-gmail")?.addEventListener("click", () => {
+  const to = mailReady(); if (!to) return;
+  window.open(gmailUrl(to, $("mail-subject").value, $("mail-body").value), "_blank", "noopener");
+  mailSay("Opened in Gmail in a new tab. Check it there and press send.");
 });
 $("mail-open")?.addEventListener("click", () => {
   const to = mailReady(); if (!to) return;

@@ -11,6 +11,17 @@ const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || "sb_publishable_6c-zH
 const DAILY_LIMIT = 100; // per signed-in user, per server instance (best effort)
 const sentToday = new Map();
 
+// Why Resend refused, in words the visitor can act on. Its own message can name the account owner's address, so it is never passed on.
+function whyRefused(status, message) {
+  if (/testing emails|own email address/i.test(message)) return "this site's mail account is in test mode and can only email its owner, until a domain is verified in Resend";
+  if (/domain/i.test(message) && /verif|match/i.test(message)) return "the sender's domain is not verified in Resend";
+  if (status === 401 || /api key/i.test(message)) return "the mail service refused this site's key";
+  if (status === 429) return "the mail service's sending limit is reached, try again later";
+  if (/\bfrom\b/i.test(message)) return "this site's sender address is not set up correctly";
+  if (/`?\bto\b`?|recipient/i.test(message)) return "the mail service does not accept that recipient address";
+  return `the mail service refused the message (${status})`;
+}
+
 module.exports = async function handler(req, res) {
   const fail = (code, error) => res.status(code).json({ error });
   if (req.method !== "POST") return fail(405, "POST only");
@@ -50,7 +61,13 @@ module.exports = async function handler(req, res) {
       return r.ok;
     } catch { return false; }
   };
-  if (!out.ok) { await log("failed", { error: `provider answered ${out.status}` }); return fail(502, "the mail provider rejected the message"); }
+  if (!out.ok) {
+    const detail = String((await out.json().catch(() => null))?.message || "").slice(0, 300);
+    console.error("send-email: Resend refused", out.status, detail.replace(/[^\s@<("']+@[^\s@>)"']+/g, "[address]"));
+    const why = whyRefused(out.status, detail);
+    await log("failed", { error: `${out.status}: ${why}` });
+    return fail(502, why);
+  }
   const sent = await out.json().catch(() => ({}));
   const logged = await log("sent", { provider_id: sent.id || null });
   sentToday.set(key, (sentToday.get(key) || 0) + 1);
