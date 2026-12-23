@@ -459,7 +459,8 @@ html:not(.js) .rail__dot { left: 90%; } html:not(.js) .rail .rail__hit { color: 
 .chat__msg--bot { display: grid; gap: var(--s-2); background: var(--smoke); }
 .chat__msg--bot ul, .chat__msg--bot ol { padding-left: var(--s-5); list-style: revert; }
 .chat__msg--user { align-self: flex-end; border: 1px solid var(--brass); }
-.chat__msg--wait { color: var(--muted); }
+.chat__msg--wait, .chat__note { color: var(--muted); }
+.chat__note { font-size: var(--t-sm); font-weight: 400; }
 .chat__msg--error { border: 1px solid var(--alert); color: var(--alert); }
 .chat__form { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s-3); margin-block: var(--s-4); }
 .chat__form .field { flex: 1 1 260px; }
