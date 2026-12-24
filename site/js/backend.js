@@ -1,9 +1,12 @@
 // Signed-in LedgerLens persistence and Supabase Edge Function bridge.
 import { getClient } from "./auth.js";
-import { loadRegister, loadGstr2b } from "./agent.js";
+import { loadRegister, loadGstr2b, borrowerGstin } from "./agent.js";
 
 const fail = (error, where) => { if (error) throw new Error(`${where}: ${error.message || error}`); };
 const sourceKey = (v) => [v.gstin || "", v.number || "", v.date || ""].join("|").toUpperCase();
+
+// The database only accepts a 15-character GSTIN. A blank or mistyped one is saved as "none" rather than failing the whole case.
+const validGstin = (g) => (/^[0-9A-Z]{15}$/.test(g || "") ? g : null);
 
 const NO_UNIQUE_RULE = "42P10"; // Postgres: no unique constraint matches ON CONFLICT
 const PAGE = 1000; // Supabase returns at most this many rows per request
@@ -35,7 +38,7 @@ export async function syncCaseToSupabase(prepared, rawFiles) {
   if (!user) throw new Error("Sign in to save this borrower and run the connected LedgerLens agent.");
 
   const gstrText = rawFiles.gstr2b?.text;
-  const buyerGstin = gstrText ? (() => { try { return JSON.parse(gstrText)?.data?.gstin?.trim()?.toUpperCase() || null; } catch { return null; } })() : null;
+  const buyerGstin = gstrText ? validGstin(borrowerGstin(gstrText)) : null;
   let borrowerQuery = client.from("borrowers").select("id").eq("owner_id", user.id);
   borrowerQuery = buyerGstin ? borrowerQuery.eq("gstin", buyerGstin) : borrowerQuery.eq("business_name", prepared.name);
   const { data: existing, error: lookupError } = await borrowerQuery.limit(1);
@@ -76,7 +79,7 @@ export async function syncCaseToSupabase(prepared, rawFiles) {
   try { if (gstrText) portal = loadGstr2b(gstrText); } catch (e) { throw new Error(`GSTR-2B parsing failed: ${e.message}`); }
 
   const suppliersByGstin = new Map();
-  for (const inv of [...books, ...portal]) if (inv.gstin) {
+  for (const inv of [...books, ...portal]) if (validGstin(inv.gstin)) {
     const prev = suppliersByGstin.get(inv.gstin);
     if (!prev) suppliersByGstin.set(inv.gstin, { borrower_id: borrowerId, gstin: inv.gstin, supplier_name: inv.name || inv.gstin });
   }
@@ -91,9 +94,9 @@ export async function syncCaseToSupabase(prepared, rawFiles) {
     const rows = uniqueBooks.map(v => ({
       borrower_id: borrowerId, supplier_id: supplierIds.get(v.gstin) || null,
       invoice_no: v.number, invoice_date: v.date, taxable_value: v.taxable, tax_amount: v.tax,
-      supplier_name_snapshot: v.name, supplier_gstin: v.gstin, source_key: sourceKey(v),
+      supplier_name_snapshot: v.name, supplier_gstin: validGstin(v.gstin), source_key: sourceKey(v),
       matching_status: "pending", source_file: rawFiles.register?.name || "invoice scan",
-      metadata: { imported_from: rawFiles.register?.name || "invoice scan" },
+      metadata: { imported_from: rawFiles.register?.name || "invoice scan", ...(validGstin(v.gstin) ? {} : { gstin_as_written: v.gstin || "" }) },
     }));
     await saveRows(client, "invoices", rows, "source_key", "Purchase invoices could not be saved");
   }
@@ -131,7 +134,8 @@ export async function saveAnalysis(client, borrowerId, prepared, result, model =
       analysis_run_id: run.id, borrower_id: borrowerId,
       book_invoice_id: m.book ? (bookIds.get(sourceKey(m.book)) || null) : null,
       gstr2b_invoice_id: m.portal ? (portalIds.get(sourceKey(m.portal)) || null) : null,
-      classification: m.classification, itc_at_risk: Number(m.itcAtRisk || 0), reason: m.reason,
+      classification: m.classification, itc_at_risk: Math.max(0, Number(m.itcAtRisk || 0)), // a credit note missing from 2B puts no credit at risk
+      reason: m.reason,
     })).filter(m => m.book_invoice_id || m.gstr2b_invoice_id);
     if (matches.length) {
       const { error: matchError } = await client.from("invoice_matches").insert(matches);
