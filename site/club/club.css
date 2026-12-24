@@ -469,3 +469,26 @@ html:not(.js) .rail__dot { left: 90%; } html:not(.js) .rail .rail__hit { color: 
 /* the landing page keeps its lighter text; the other pages use the bolder weight */
 :root:has(.hero) body { font-weight: 400; }
 :root:has(.hero) .btn { font-weight: 500; }
+
+/* pricing page */
+.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
+.plan { display: flex; flex-direction: column; padding: clamp(24px, 2.6vw, 40px); border: 1px solid var(--line); border-radius: 2px; background: var(--night); }
+.plan--lead { border-color: var(--brass-deep); }
+.plan h2 { font: 700 1.5rem/1.2 var(--font-display); }
+.plan--lead h2 { color: var(--brass); }
+.plan__for { margin-top: var(--s-2); color: var(--ink-2); }
+.plan__price { margin-block: var(--s-5); color: var(--muted); }
+.plan__price b { font: 800 clamp(2.75rem, 5vw, 4.5rem)/1 var(--font-display); letter-spacing: -0.02em; color: var(--ink); }
+.plan__price span { white-space: nowrap; }
+.plan ul { display: grid; gap: var(--s-3); margin: 0 0 var(--s-6); padding: var(--s-5) 0 0; border-top: 1px solid var(--line); list-style: none; color: var(--ink-2); }
+.plan .btn { margin-top: auto; justify-content: center; }
+.plan--free { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-5); margin-top: var(--s-4); }
+.plan--free .btn { margin-top: 0; }
+.plans__title { margin-bottom: var(--s-5); font-size: var(--t-title); }
+.plans__table { min-width: 640px; }
+.plans__table tbody th { background: none; font-weight: 500; white-space: normal; }
+.plans__table .yes { color: var(--brass); }
+.plans__faq { display: grid; gap: var(--s-5); max-width: 68ch; margin: 0 0 var(--s-5); }
+.plans__faq dt { font-weight: 700; }
+.plans__faq dd { margin: var(--s-2) 0 0; color: var(--ink-2); }
+@media (max-width: 760px) { .plans { grid-template-columns: minmax(0, 1fr); } .plan--free .btn { width: 100%; } }
