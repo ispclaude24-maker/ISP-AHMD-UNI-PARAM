@@ -559,7 +559,7 @@ export function renderReport(name, months, flags, evidence, rating, analysis, sc
   out.push(...(flags.length ? flags.map((f) => `- ${f}`) : ["Nothing looks odd in the GST figures."]), "");
 
   out.push("## 2. Explanations tested", "");
-  if (analysis && answeredBy) out.push(`_Answered by ${answeredBy}. They read the evidence text for known signs, so write findings plainly._`, "");
+  if (analysis && answeredBy) out.push(`_Answered by ${answeredBy}.${/built-in rules/.test(answeredBy) ? " They read the evidence text for known signs, so write findings plainly." : ""}_`, "");
   if (analysis) {
     out.push("| Explanation | Severity | Verdict | Evidence | Reasoning |", "|---|---|---|---|---|");
     for (const h of [...analysis.hypotheses].sort((a, b) => (SEV_ORDER[a.severity] ?? 2) - (SEV_ORDER[b.severity] ?? 2))) {

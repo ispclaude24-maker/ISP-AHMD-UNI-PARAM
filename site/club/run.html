@@ -32,10 +32,10 @@
 <main id="main" class="page"><div class="wrap">
   <div class="page__head">
     <h1 class="display">Run it on your files</h1>
-    <p>The real agent, in your browser. Add any borrower’s GST files and get the report.</p>
+    <p>Add any borrower’s GST files. The agent tests each explanation and writes the report.</p>
   </div>
 
-  <div class="note" role="note"><b>Your original files stay on this device</b><p>LedgerLens reads the files in this page. When you are signed in and press “Run the agent”, the extracted case records — monthly figures, evidence text, supplier details and invoice fields — are saved to your private Supabase account. The original CSV, JSON and invoice photos are not uploaded or stored. If you ask the chatbot a question, the report is sent to a free AI service for that answer. You can still run the local analysis without signing in, but it will not be saved.</p></div>
+  <div class="note" role="note"><b>Your original files stay on this device</b><p>LedgerLens reads the files in this page. When you are signed in and press “Run the agent”, the extracted case records — monthly figures, evidence text, supplier details and invoice fields — are saved to your private Supabase account. The original CSV, JSON and invoice photos are not uploaded or stored. If you use the AI agent or ask the chatbot a question, the details described beside each are sent to an outside AI service. You can still run the local analysis without signing in, but it will not be saved.</p></div>
 
   <form id="case" class="panel" novalidate>
     <h2>1. The case</h2>
@@ -50,6 +50,7 @@
       <div class="field"><label for="f-gstr2b">GSTR-2B, optional, with the register or invoices</label><input id="f-gstr2b" type="file" accept=".json,application/json"><small>The JSON downloaded from the GST portal</small><output id="o-gstr2b"></output></div>
       <div class="field"><label for="f-scans">Invoice photos, optional</label><input id="f-scans" type="file" accept="image/png,image/jpeg,image/webp,image/bmp" multiple><small>Typed GST invoices as PNG or JPG, read in this page by OCR. Every doubt is listed for a person to check.</small><output id="o-scans"></output></div>
     </div>
+    <div class="useai"><input id="use-ai" type="checkbox" checked aria-describedby="use-ai-note"><div><label for="use-ai">Use the AI agent</label><p id="use-ai-note" class="muted">When something looks odd, the monthly figures, evidence text, supplier names and invoice numbers are sent to an AI service: Claude, Groq or Google Gemini, whichever is available. Google may use free-tier content to improve its products, so use sample or synthetic data only. Untick to use the built-in rules, which send nothing to AI.</p></div></div>
     <div class="actions"><button class="btn btn--solid" id="run" type="submit">Run the agent</button><button class="btn" id="startover" type="button">Start over</button></div>
     <p id="error" class="agent__error" role="alert" hidden></p>
     <p id="status" class="muted" role="status"></p>

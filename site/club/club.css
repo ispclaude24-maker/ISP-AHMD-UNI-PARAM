@@ -492,3 +492,9 @@ html:not(.js) .rail__dot { left: 90%; } html:not(.js) .rail .rail__hit { color: 
 .plans__faq dt { font-weight: 700; }
 .plans__faq dd { margin: var(--s-2) 0 0; color: var(--ink-2); }
 @media (max-width: 760px) { .plans { grid-template-columns: minmax(0, 1fr); } .plan--free .btn { width: 100%; } }
+
+/* run page: the AI agent switch */
+.useai { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-3); margin-block: var(--s-5); }
+.useai input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--brass); }
+.useai label { font-weight: 700; cursor: pointer; }
+.useai p { margin-top: var(--s-1); max-width: 72ch; font-size: var(--t-sm); }

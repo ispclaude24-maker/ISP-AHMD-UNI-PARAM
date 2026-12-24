@@ -1,12 +1,12 @@
 // The "run it" page: reads the files the visitor picks, runs the agent in agent.js, shows the result.
-// Everything happens in the page. The only network use is loading the OCR engine, when photos are added.
-import { AgentError, prepare, finish, extractInvoice, borrowerGstin } from "./agent.js";
+// Files are read in the page. When the visitor leaves "Use the AI agent" on, the figures and evidence go to /api/investigate.
+import { AgentError, prepare, extractInvoice, borrowerGstin } from "./agent.js";
 import { parseReport, toHtml } from "./report-view.js";
 import { getClient } from "./auth.js";
 import { syncCaseToSupabase, saveAnalysis } from "./backend.js";
 import { buildQueue, borrowerEntry, makeDraft, TONES, isEmail, parseEmails, mailtoUrl, gmailUrl } from "./supplier-mail.js";
 import { sendWithGmail } from "./gmail-send.js";
-import { analyseLocally, BY_RULES } from "./local-analyst.js";
+import { explain } from "./ask-ai.js";
 import * as recon from "./reconcile-view.js";
 
 // the older page (agent.html) has no chat section
@@ -78,15 +78,15 @@ async function readScans(files, gstr2bText) {
 
 // ----------------------------------------------------------------- showing results
 
-// `by` names the built-in rules when they wrote the explanations. The reconciliation tables join the report,
+// `result.note` says who wrote the explanations: the AI agent or the built-in rules. The reconciliation tables join the report,
 // so the PDF and the Markdown download carry them too.
-function showReport(result, by = null) {
+function showReport(result) {
   const full = state.prepared?.results?.length ? `${result.report}\n\n${recon.markdown(state.prepared.results)}` : result.report;
   state.result = { ...result, report: full };
   $("level").textContent = result.rating.level;
   $("level").closest(".rating")?.setAttribute("data-level", String(result.rating.level).toLowerCase()); // low / watch / high: green / yellow / red
   $("reason").textContent = result.rating.reason;
-  $("by-note").textContent = by ? `Answered on the spot by ${by}, no AI involved.` : "";
+  $("by-note").textContent = result.note || "";
   $("report").innerHTML = toHtml(parseReport(full));
   $("s-report").hidden = false;
   setChatReport(full);
@@ -101,7 +101,7 @@ async function persistReport() {
   const reportToSave = resultToSave.report;
   let saved = false;
   try {
-    await saveAnalysis(state.backend.client, state.backend.borrowerId, state.prepared, resultToSave);
+    await saveAnalysis(state.backend.client, state.backend.borrowerId, state.prepared, resultToSave, resultToSave.ai || "local-rules");
     state.savedReport = reportToSave;
     saved = true;
     status("Report and invoice matches saved to your LedgerLens database.");
@@ -114,7 +114,10 @@ async function persistReport() {
   }
 }
 
-function showPrepared(p) {
+let asking = null; // the AI request in progress; a new run or "start over" cancels it
+
+async function showPrepared(p) {
+  asking?.abort(); const mine = asking = new AbortController();
   $("flags").innerHTML = p.flags.length
     ? p.flags.map((f) => `<div class="agent__flag">${esc(f)}</div>`).join("")
     : `<p class="agent__clear">Nothing looks odd in the GST figures. LedgerLens rates this borrower Low straight away.</p>`;
@@ -123,9 +126,17 @@ function showPrepared(p) {
   $("s-report").hidden = true; setChatReport("");
   showMail(p, p.result); showRecon(p.results);
   if (p.prompt) {
-    // the answer comes at once from the built-in rules
-    try { const result = finish(p, JSON.stringify(analyseLocally(p)), BY_RULES); showMail(p, result); showReport(result, BY_RULES); }
-    catch (err) { console.error(err); say("error", "The built-in analysis could not finish. Check the files and try again."); }
+    const useAi = !!$("use-ai")?.checked; // the older page (agent.html) has no such box and stays offline
+    try {
+      if (useAi) status("The AI agent is testing each explanation against the evidence. This can take up to a minute…");
+      const client = useAi ? await getClient() : null, token = client && (await client.auth.getSession()).data.session?.access_token;
+      const result = await explain(p, { useAi, token, signal: mine.signal });
+      if (mine.signal.aborted) return;
+      status(""); showMail(p, result); showReport(result);
+    } catch (err) {
+      if (mine.signal.aborted) return;
+      console.error(err); status(""); say("error", "The analysis could not finish. Check the files and try again.");
+    }
   } else showReport(p.result);
 }
 
@@ -279,7 +290,7 @@ $("case").addEventListener("submit", async (e) => {
         }
       }
     }
-    showPrepared(state.prepared);
+    await showPrepared(state.prepared);
   } catch (err) {
     status("");
     say("error", err instanceof AgentError ? err.message : `Something unexpected went wrong: ${err.message || err}. Check the files and try again.`);
@@ -309,6 +320,7 @@ $("download-pdf")?.addEventListener("click", async () => {
 });
 
 $("startover").addEventListener("click", () => {
+  asking?.abort();
   $("case").reset(); state.files = {}; state.scanFiles = []; state.prepared = state.result = null; state.backend = null;
   document.querySelectorAll("#case output").forEach((o) => (o.textContent = ""));
   for (const id of ["s-flags", "s-report", "s-recon", "s-mail"]) $(id).hidden = true;
@@ -329,8 +341,8 @@ async function fetchText(url) {
 (async () => {
   let manifest = [];
   try { manifest = JSON.parse(await fetchText(BASE + "manifest.json")); } catch { return; }
-  // Cases with nothing odd come first. The others have red flags, which the built-in rules explain on the spot.
-  for (const [label, list] of [["nothing odd, rated Low at once", manifest.filter((c) => c.instant)], ["red flags, answered at once by the built-in rules", manifest.filter((c) => !c.instant)]]) {
+  // Cases with nothing odd come first. The others have red flags, which the AI agent or the built-in rules explain.
+  for (const [label, list] of [["nothing odd, rated Low at once", manifest.filter((c) => c.instant)], ["red flags, explanations tested", manifest.filter((c) => !c.instant)]]) {
     if (!list.length) continue;
     const group = document.createElement("optgroup"); group.label = label;
     for (const c of list) group.append(new Option(c.label, c.id));
