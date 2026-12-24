@@ -18,12 +18,12 @@ for (const s of q) for (const t of TONES) {
   check(`draft ok: ${s.name} / ${t}`, d.subject && d.body.includes("Acme Fabrics") && d.body.includes(s.rows[0].book.number) && !/undefined|NaN|\[object/.test(d.subject + d.body), d.body);
 }
 const s0 = q[0];
-check("Last warning subject is marked", makeDraft(s0, "Last warning").subject.startsWith("Last warning: "));
-check("Polite is friendly, Firm has a deadline, Last warning threatens a payment hold",
-  /hope you are well/.test(makeDraft(s0, "Polite").body) && /within 7 days/.test(makeDraft(s0, "Firm").body) && /hold back payment/.test(makeDraft(s0, "Last warning").body));
+check("Final warning subject is marked", makeDraft(s0, "Final warning").subject.startsWith("Final warning: "));
+check("Polite is friendly, Firm has a deadline, Final warning threatens a payment hold",
+  /hope you are well/.test(makeDraft(s0, "Polite").body) && /within 7 days/.test(makeDraft(s0, "Firm").body) && /hold back payment/.test(makeDraft(s0, "Final warning").body));
 check("no company given falls back to a plain phrase", makeDraft(s0, "Polite", {}).body.includes("our company"));
 check("amounts use Indian grouping", /Rs \d{1,3}(,\d{2})*,\d{3}|Rs \d{1,3}\b/.test(makeDraft(s0, "Firm").body));
-check("autoTone: 3+ invoices -> Last warning", autoTone({ rows: [1, 2, 3], risk: 5000, type: "missing2b" }).auto === "Last warning");
+check("autoTone: 3+ invoices -> Final warning", autoTone({ rows: [1, 2, 3], risk: 5000, type: "missing2b" }).auto === "Final warning");
 check("autoTone: wrong GSTIN -> Firm", autoTone({ rows: [1], risk: 900, type: "wronggstin" }).auto === "Firm");
 check("autoTone: small -> Polite", autoTone({ rows: [1], risk: 900, type: "missing2b" }).auto === "Polite");
 
